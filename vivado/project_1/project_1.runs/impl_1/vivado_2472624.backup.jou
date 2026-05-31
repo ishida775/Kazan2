@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Wed May 20 19:44:12 2026
+# Process ID         : 2472624
+# Current directory  : /home/ishida/Documents/Kazan_tmp-master/vivado/project_1/project_1.runs/impl_1
+# Command line       : vivado -log design_1_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source design_1_wrapper.tcl -notrace
+# Log file           : /home/ishida/Documents/Kazan_tmp-master/vivado/project_1/project_1.runs/impl_1/design_1_wrapper.vdi
+# Journal file       : /home/ishida/Documents/Kazan_tmp-master/vivado/project_1/project_1.runs/impl_1/vivado.jou
+# Running On         : Triton
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.4 LTS
+# Processor Detail   : AMD Ryzen 7 9700X 8-Core Processor
+# CPU Frequency      : 5359.651 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 32679 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 41269 MB
+# Available Virtual  : 29054 MB
+#-----------------------------------------------------------
+source design_1_wrapper.tcl -notrace
