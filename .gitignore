@@ -2,13 +2,13 @@
 src/log
 src/**/*.log
 
-# Vivado generated directories
-vivado/**.runs/
-vivado/**.cache/
-vivado/**.hw/
-vivado/**.sim/
-vivado/**.ip_user_files/
-vivado/**.gen/
-vivado/**.srcs/sources_1/bd/*/ip/*/synth/
-vivado/**.srcs/sources_1/bd/*/ipshared/
+# Vivado の一時ファイル
+vivado/**/*.runs/
+vivado/**/*.cache/
+vivado/**/*.hw/
+vivado/**/*.sim/
+vivado/**/*.ip_user_files/
+vivado/**/*.gen/
+vivado/**/*.srcs/sources_1/bd/*/ip/*/synth/
+vivado/**/*.srcs/sources_1/bd/*/ipshared/
 
