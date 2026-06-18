@@ -15,11 +15,13 @@ module INTPRF
     input logic reset,
 
     input vuop_front_t op_in_ari[NUM_OF_ARI_ISSUE],
+    input vuop_front_t op_in_div_cur[NUM_OF_DIV_ISSUE],
     input vuop_front_t op_in_ld_cur[NUM_OF_LD_ISSUE],
     input vuop_front_t op_in_st_amo_cur[NUM_OF_ST_AMO_ISSUE],
     input vuop_front_t op_in_csr_cur[NUM_OF_CSR_ISSUE],
 
     output vuop_back_t op_out_ari[NUM_OF_ARI_ISSUE],
+    output vuop_back_t op_out_div[NUM_OF_DIV_ISSUE],
     output vuop_back_t op_out_ld[NUM_OF_LD_ISSUE],
     output vuop_back_t op_out_st_amo[NUM_OF_ST_AMO_ISSUE],
     output vuop_back_t op_out_csr[NUM_OF_CSR_ISSUE],
@@ -29,9 +31,11 @@ module INTPRF
 
     input logic stall_in_from_ldst,
     input logic stall_in_from_csr,
+    input logic stall_in_from_div,
 
     output logic stall_out_ldst,
     output logic stall_out_csr,
+    output logic stall_out_div,
 
     input logic flush_in
 
@@ -132,12 +136,53 @@ module INTPRF
     stall_out_csr = stall_in_from_csr;
   end
 
+  // -------------------------------------------------
+  // stall_in_div
+  // -------------------------------------------------
+  vuop_front_t op_in_div[NUM_OF_DIV_ISSUE];
+
+  vuop_front_t op_in_div_pending[NUM_OF_DIV_ISSUE];
+  logic is_div_pending;
+
+  vuop_front_t op_in_div_pending_next[NUM_OF_DIV_ISSUE];
+  logic is_div_pending_next;
+
+  always_comb begin
+    is_div_pending_next = is_div_pending;
+    op_in_div_pending_next = op_in_div_pending;
+
+    if (flush_in) begin
+      op_in_div           = '{default: 0};
+      is_div_pending_next = 0;
+    end else if (stall_in_from_div && !is_div_pending) begin
+      // 新たにstallした場合.
+      op_in_div_pending_next = op_in_div_cur;
+      is_div_pending_next    = 1;
+      op_in_div              = '{default: 0};
+    end else if (stall_in_from_div) begin
+      // 継続でstallした場合.
+      op_in_div = '{default: 0};
+    end else if (is_div_pending) begin
+      // stall終了時.
+      op_in_div           = op_in_div_pending;
+      is_div_pending_next = 0;
+    end else begin
+      // 通常時.
+      op_in_div = op_in_div_cur;
+
+    end
+  end
+
+  always_comb begin
+    stall_out_div = stall_in_from_div;
+  end
+
 
 
   // --------------------------------------------------
   //パラメータ
   // --------------------------------------------------
-  localparam int unsigned NUM_OF_PHYREG_READ_PORT = NUM_OF_ARI_ISSUE * 2 +NUM_OF_LD_ISSUE +NUM_OF_ST_AMO_ISSUE*2+NUM_OF_CSR_ISSUE;
+  localparam int unsigned NUM_OF_PHYREG_READ_PORT = NUM_OF_ARI_ISSUE * 2 +NUM_OF_DIV_ISSUE*2 +NUM_OF_LD_ISSUE +NUM_OF_ST_AMO_ISSUE*2+NUM_OF_CSR_ISSUE;
   localparam int unsigned NUM_OF_PHYREG_WRITE_PORT = NUM_OF_RESULT_FEEDBACKS;
 
 
@@ -175,6 +220,7 @@ module INTPRF
   // op_in_prev
   // -----------------------------------------------------
   vuop_front_t op_in_ari_prev[NUM_OF_ARI_ISSUE];
+  vuop_front_t op_in_div_prev[NUM_OF_DIV_ISSUE];
   vuop_front_t op_in_ld_prev[NUM_OF_LD_ISSUE];
   vuop_front_t op_in_st_amo_prev[NUM_OF_ST_AMO_ISSUE];
   vuop_front_t op_in_csr_prev[NUM_OF_CSR_ISSUE];
@@ -189,21 +235,27 @@ module INTPRF
       phyreg_r_en[i*2+1] = 1;
       phyreg_r_ram_idx[i*2+1] = op_in_ari[i].rs2;
     end
+    for (int unsigned i = 0; i < NUM_OF_DIV_ISSUE; i++) begin
+      phyreg_r_en[NUM_OF_ARI_ISSUE*2+i*2] = 1;
+      phyreg_r_ram_idx[NUM_OF_ARI_ISSUE*2+i*2] = op_in_div[i].rs1;
+      phyreg_r_en[NUM_OF_ARI_ISSUE*2+i*2+1] = 1;
+      phyreg_r_ram_idx[NUM_OF_ARI_ISSUE*2+i*2+1] = op_in_div[i].rs2;
+    end
     for (int unsigned i = 0; i < NUM_OF_LD_ISSUE; i++) begin
-      phyreg_r_en[NUM_OF_ARI_ISSUE*2+i] = 1;
-      phyreg_r_ram_idx[NUM_OF_ARI_ISSUE*2+i] = op_in_ld[i].rs1;
+      phyreg_r_en[NUM_OF_ARI_ISSUE*2+NUM_OF_DIV_ISSUE*2+i] = 1;
+      phyreg_r_ram_idx[NUM_OF_ARI_ISSUE*2+NUM_OF_DIV_ISSUE*2+i] = op_in_ld[i].rs1;
       /* phyreg_r_en[NUM_OF_ARI_ISSUE*2+i*2+1] = 1;
       phyreg_r_ram_idx[NUM_OF_ARI_ISSUE*2+i*2+1] = op_in_ld[i].rs2; */
     end
     for (int unsigned i = 0; i < NUM_OF_ST_AMO_ISSUE; i++) begin
-      phyreg_r_en[NUM_OF_ARI_ISSUE*2+NUM_OF_LD_ISSUE+i*2] = 1;
-      phyreg_r_ram_idx[NUM_OF_ARI_ISSUE*2+NUM_OF_LD_ISSUE+i*2] = op_in_st_amo[i].rs1;
-      phyreg_r_en[NUM_OF_ARI_ISSUE*2+NUM_OF_LD_ISSUE+i*2+1] = 1;
-      phyreg_r_ram_idx[NUM_OF_ARI_ISSUE*2+NUM_OF_LD_ISSUE+i*2+1] = op_in_st_amo[i].rs2;
+      phyreg_r_en[NUM_OF_ARI_ISSUE*2+NUM_OF_DIV_ISSUE*2+NUM_OF_LD_ISSUE+i*2] = 1;
+      phyreg_r_ram_idx[NUM_OF_ARI_ISSUE*2+NUM_OF_DIV_ISSUE*2+NUM_OF_LD_ISSUE+i*2] = op_in_st_amo[i].rs1;
+      phyreg_r_en[NUM_OF_ARI_ISSUE*2+NUM_OF_DIV_ISSUE*2+NUM_OF_LD_ISSUE+i*2+1] = 1;
+      phyreg_r_ram_idx[NUM_OF_ARI_ISSUE*2+NUM_OF_DIV_ISSUE*2+NUM_OF_LD_ISSUE+i*2+1] = op_in_st_amo[i].rs2;
     end
     for (int unsigned i = 0; i < NUM_OF_CSR_ISSUE; i++) begin
-      phyreg_r_en[NUM_OF_ARI_ISSUE*2+NUM_OF_LD_ISSUE+NUM_OF_ST_AMO_ISSUE*2+i] = 1;
-      phyreg_r_ram_idx[NUM_OF_ARI_ISSUE*2+NUM_OF_LD_ISSUE+NUM_OF_ST_AMO_ISSUE*2+i] = op_in_csr[i].rs1;
+      phyreg_r_en[NUM_OF_ARI_ISSUE*2+NUM_OF_DIV_ISSUE*2+NUM_OF_LD_ISSUE+NUM_OF_ST_AMO_ISSUE*2+i] = 1;
+      phyreg_r_ram_idx[NUM_OF_ARI_ISSUE*2+NUM_OF_DIV_ISSUE*2+NUM_OF_LD_ISSUE+NUM_OF_ST_AMO_ISSUE*2+i] = op_in_csr[i].rs1;
       /* phyreg_r_en[NUM_OF_ARI_ISSUE*2+NUM_OF_LD_ISSUE+NUM_OF_ST_AMO_ISSUE*2+i*2+1] = 1;
       phyreg_r_ram_idx[NUM_OF_ARI_ISSUE*2+NUM_OF_LD_ISSUE+NUM_OF_ST_AMO_ISSUE*2+i*2+1] = op_in_csr[i].rs2; */
     end
@@ -232,6 +284,25 @@ module INTPRF
           actual_taken_addr: 0
       };
     end
+    for (int unsigned i = 0; i < NUM_OF_DIV_ISSUE; i++) begin
+      op_out_div[i] = '{
+          valid: op_in_div_prev[i].valid,
+          opcode: op_in_div_prev[i].opcode,
+          op_addr: op_in_div_prev[i].op_addr,
+          rs1_exist: op_in_div_prev[i].rs1_exist,
+          rs2_exist: op_in_div_prev[i].rs2_exist,
+          rd_exist: op_in_div_prev[i].rd_exist,
+          rs1: op_in_div_prev[i].rs1,
+          rs2: op_in_div_prev[i].rs2,
+          rd: op_in_div_prev[i].rd,
+          rs1_val: phyreg_r_data[NUM_OF_ARI_ISSUE*2+i*2],
+          rs2_val: phyreg_r_data[NUM_OF_ARI_ISSUE*2+i*2+1],
+          imm: op_in_div_prev[i].imm,
+          al_idx: op_in_div_prev[i].al_idx,
+          actual_taken: 0,
+          actual_taken_addr: 0
+      };
+    end
     // => op_out_ld
     for (int unsigned i = 0; i < NUM_OF_LD_ISSUE; i++) begin
       op_out_ld[i] = '{
@@ -244,7 +315,7 @@ module INTPRF
           rs1: op_in_ld_prev[i].rs1,
           rs2: op_in_ld_prev[i].rs2,
           rd: op_in_ld_prev[i].rd,
-          rs1_val: phyreg_r_data[NUM_OF_ARI_ISSUE*2+i],
+          rs1_val: phyreg_r_data[NUM_OF_ARI_ISSUE*2+NUM_OF_DIV_ISSUE*2+i],
           rs2_val: 0,
           imm: op_in_ld_prev[i].imm,
           al_idx: op_in_ld_prev[i].al_idx,
@@ -264,8 +335,8 @@ module INTPRF
           rs1: op_in_st_amo_prev[i].rs1,
           rs2: op_in_st_amo_prev[i].rs2,
           rd: op_in_st_amo_prev[i].rd,
-          rs1_val: phyreg_r_data[NUM_OF_ARI_ISSUE*2+NUM_OF_LD_ISSUE+i*2],
-          rs2_val: phyreg_r_data[NUM_OF_ARI_ISSUE*2+NUM_OF_LD_ISSUE+i*2+1],
+          rs1_val: phyreg_r_data[NUM_OF_ARI_ISSUE*2+NUM_OF_DIV_ISSUE*2+NUM_OF_LD_ISSUE+i*2],
+          rs2_val: phyreg_r_data[NUM_OF_ARI_ISSUE*2+NUM_OF_DIV_ISSUE*2+NUM_OF_LD_ISSUE+i*2+1],
           imm: op_in_st_amo_prev[i].imm,
           al_idx: op_in_st_amo_prev[i].al_idx,
           actual_taken: 0,
@@ -285,7 +356,10 @@ module INTPRF
           rs1: op_in_csr_prev[i].rs1,
           rs2: op_in_csr_prev[i].rs2,
           rd: op_in_csr_prev[i].rd,
-          rs1_val: phyreg_r_data[NUM_OF_ARI_ISSUE*2+NUM_OF_LD_ISSUE+NUM_OF_ST_AMO_ISSUE*2+i],
+          rs1_val:
+          phyreg_r_data[
+          NUM_OF_ARI_ISSUE*2+NUM_OF_DIV_ISSUE*2+NUM_OF_LD_ISSUE+NUM_OF_ST_AMO_ISSUE*2+i
+          ],
           rs2_val: 0,
           imm: op_in_csr_prev[i].imm,
           al_idx: op_in_csr_prev[i].al_idx,
@@ -324,6 +398,7 @@ module INTPRF
 
       // _prevのリセット
       op_in_ari_prev <= '{default: 0};
+      op_in_div_prev <= '{default: 0};
       op_in_ld_prev <= '{default: 0};
       op_in_st_amo_prev <= '{default: 0};
       op_in_csr_prev <= '{default: 0};
@@ -336,6 +411,7 @@ module INTPRF
 
       //
       op_in_ari_prev <= '{default: 0};
+      op_in_div_prev <= '{default: 0};
       op_in_ld_prev <= '{default: 0};
       op_in_st_amo_prev <= '{default: 0};
       op_in_csr_prev <= '{default: 0};
@@ -348,6 +424,7 @@ module INTPRF
 
       //
       op_in_ari_prev <= op_in_ari;
+      op_in_div_prev <= op_in_div;
       op_in_ld_prev <= op_in_ld;
       op_in_st_amo_prev <= op_in_st_amo;
       op_in_csr_prev <= op_in_csr;

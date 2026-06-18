@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 // 算術ユニット
-// aluを束ねてflushに対応させているだけ.
+// 乗算ユニット,除算ユニット,その他の演算処理の3つに分けている。
 
 `include "HART_DEFS.svh"
 `include "COMMON_PARAMS.svh"
@@ -12,35 +12,48 @@ module ArithmeticUnit
     input logic clock,
     input logic reset,
 
-    input  vuop_back_t   op_in [NUM_OF_ARI_ISSUE],
-    output vuop_result_t op_out[NUM_OF_ARI_ISSUE],
+    input  vuop_back_t   op_in_ari [NUM_OF_ARI_ISSUE],
+    output vuop_result_t op_out_ari[NUM_OF_ARI_ISSUE],
+
+    input  vuop_back_t   op_in_div [NUM_OF_DIV_ISSUE],
+    output vuop_result_t op_out_div[NUM_OF_DIV_ISSUE],
+
+    output stall_out_div,
 
     input logic flush_in
 );
 
 
-  vuop_result_t op_out_next[NUM_OF_ARI_ISSUE];
 
 
-  genvar alu_idx;
+  genvar balu_idx;
   generate
-    for (alu_idx = 0; alu_idx < NUM_OF_ARI_ISSUE; alu_idx++) begin : gen_alu
-      ALU alu (
-          .op_in (op_in[alu_idx]),
-          .op_out(op_out_next[alu_idx])
+    for (balu_idx = 0; balu_idx < NUM_OF_ARI_ISSUE; balu_idx++) begin : gen_alu
+      ALU basic_alu (
+          .clock(clock),
+          .reset(reset),
+          .flush_in(flush_in),
+          .op_in(op_in_ari[balu_idx]),
+          .op_out(op_out_ari[balu_idx])
       );
     end
   endgenerate
 
-  always_ff @(posedge clock) begin
-    if (reset) begin
-      op_out <= '{default: 0};
-    end else if (flush_in) begin
-      op_out <= '{default: 0};
-    end else begin
-      op_out <= op_out_next;
+
+  genvar dalu_idx;
+  generate
+    for (dalu_idx = 0; dalu_idx < NUM_OF_DIV_ISSUE; dalu_idx++) begin : gen_dalu
+      Divider divider (
+          .clock(clock),
+          .reset(reset),
+          .flush_in(flush_in),
+          .op_in(op_in_div[dalu_idx]),
+          .op_out(op_out_div[dalu_idx]),
+          .stall_out(stall_out_div)
+      );
     end
-  end
+  endgenerate
+
 
 
 endmodule

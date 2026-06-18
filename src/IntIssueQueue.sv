@@ -21,6 +21,7 @@ module IntIssueQueue
 
     // 算術命令のop_out
     output vuop_front_t op_out_ari[NUM_OF_ARI_ISSUE],
+    output vuop_front_t op_out_div[NUM_OF_DIV_ISSUE],
     output vuop_front_t op_out_ld[NUM_OF_LD_ISSUE],
     output vuop_front_t op_out_st_amo[NUM_OF_ST_AMO_ISSUE],
     output vuop_front_t op_out_csr[NUM_OF_CSR_ISSUE],
@@ -46,6 +47,7 @@ module IntIssueQueue
     // stallが1の場合,次のサイクル立ち上がりでop_outを出さないようにする.
     input logic stall_in_from_ldst,
     input logic stall_in_from_csr,
+    input logic stall_in_from_div,
 
     // FORDEBUG
     input int unsigned generation
@@ -306,6 +308,7 @@ module IntIssueQueue
     // 
     begin
       automatic int unsigned ari_counter = 0;
+      automatic int unsigned div_counter = 0;
       automatic int unsigned ld_counter = 0;
       automatic int unsigned stamo_counter = 0;
       automatic int unsigned csr_counter = 0;
@@ -337,6 +340,9 @@ module IntIssueQueue
         ari_issue_ava = iiq_ent.op_type != ARITH_OPCODE || ari_counter < NUM_OF_ARI_ISSUE;
         automatic
         logic
+        div_issue_ava = iiq_ent.op_type != DIV_OPCODE || (div_counter < NUM_OF_DIV_ISSUE && !stall_in_from_div);
+        automatic
+        logic
         ld_issue_ava = iiq_ent.op_type != LD_OPCODE || (ld_counter < NUM_OF_LD_ISSUE && !stall_in_from_ldst);
         automatic
         logic
@@ -345,7 +351,7 @@ module IntIssueQueue
         logic
         csr_issue_ava = iiq_ent.op_type != CSR_OPCODE || (csr_counter < NUM_OF_CSR_ISSUE && !stall_in_from_csr) ;
 
-        if (iiq_issue_valid[bank_idx] && rs_ready_to_issue &&ari_issue_ava && ld_issue_ava && stamo_issue_ava && csr_issue_ava) begin
+        if (iiq_issue_valid[bank_idx] && rs_ready_to_issue &&ari_issue_ava && div_issue_ava && ld_issue_ava && stamo_issue_ava && csr_issue_ava) begin
           // iiq_dataの読み取り.
           iiq_data_r_en[bank_idx] = 1;
           iiq_data_r_idx[bank_idx] = iiq_issue_rp[bank_idx];
@@ -359,6 +365,9 @@ module IntIssueQueue
           case (iiq_ent.op_type)
             ARITH_OPCODE: begin
               ari_counter = ari_counter + 1;
+            end
+            DIV_OPCODE: begin
+              div_counter = div_counter + 1;
             end
             LD_OPCODE: begin
               ld_counter = ld_counter + 1;
@@ -468,10 +477,12 @@ module IntIssueQueue
   // ------------------------------------------------------------------------------------------------
   always_comb begin
     automatic int unsigned ari_counter = 0;
+    automatic int unsigned div_counter = 0;
     automatic int unsigned ld_counter = 0;
     automatic int unsigned stamo_counter = 0;
     automatic int unsigned csr_counter = 0;
     op_out_ari = '{default: 0};
+    op_out_div = '{default: 0};
     op_out_ld = '{default: 0};
     op_out_st_amo = '{default: 0};
     op_out_csr = '{default: 0};
@@ -497,6 +508,11 @@ module IntIssueQueue
             ari_counter++;
           end
 
+        end else if (op_iiq_meta[bank_idx].op_type == DIV_OPCODE) begin
+          if (div_counter < NUM_OF_DIV_ISSUE) begin
+            op_out_div[div_counter] = op;
+            div_counter++;
+          end
         end else if (op_iiq_meta[bank_idx].op_type == LD_OPCODE) begin
           if (ld_counter < NUM_OF_LD_ISSUE) begin
             op_out_ld[ld_counter] = op;
@@ -679,20 +695,6 @@ module IntIssueQueue
   endtask
 
 
-
-  // int unsigned dump_counter;
-  // always_ff @(posedge clock) begin
-  //   if (reset) begin
-  //     dump_counter <= 0;
-  //   end else begin
-  //     if (dump_counter == 10000000) begin
-  //       for (int unsigned i = 0; i < NUM_OF_PHYREGS; i++) begin
-  //         $display("[LOG][IntIssueQueue.sv] bt[%d]:%d", i, bt[i]);
-  //       end
-  //     end
-  //     dump_counter <= dump_counter + 1;
-  //   end
-  // end
 
 
 endmodule

@@ -1,4 +1,4 @@
-set_property SRC_FILE_INFO {cfile:/home/ishida/Documents/Kazan_tmp-master/kv260.xdc rfile:../../../../../kv260.xdc id:1} [current_design]
+set_property SRC_FILE_INFO {cfile:/home/ishida/Documents/Kazan2/kv260.xdc rfile:../../../../../kv260.xdc id:1} [current_design]
 set_property src_info {type:XDC file:1 line:31 export:INPUT save:INPUT read:READ} [current_design]
 set_property PACKAGE_PIN H12 [get_ports rts]
 set_property src_info {type:XDC file:1 line:34 export:INPUT save:INPUT read:READ} [current_design]

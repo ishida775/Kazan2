@@ -1,3 +1,5 @@
+# jtagで書き込む周波数を1MHzにして接続する.
+
 open_hw_manager
 connect_hw_server
 

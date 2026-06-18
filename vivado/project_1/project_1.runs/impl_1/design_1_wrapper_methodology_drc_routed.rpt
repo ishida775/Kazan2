@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-| Date         : Wed May 20 23:01:03 2026
+| Date         : Sat Jun 13 15:48:22 2026
 | Host         : Triton running 64-bit Ubuntu 24.04.4 LTS
 | Command      : report_methodology -file design_1_wrapper_methodology_drc_routed.rpt -pb design_1_wrapper_methodology_drc_routed.pb -rpx design_1_wrapper_methodology_drc_routed.rpx
 | Design       : design_1_wrapper
@@ -23,15 +23,13 @@ Table of Contents
           Floorplan: design_1
       Design limits: <entire design considered>
              Max checks: <unlimited>
-             Checks found: 73
+             Checks found: 12
 +-----------+----------+---------------------------------------------+--------+
 | Rule      | Severity | Description                                 | Checks |
 +-----------+----------+---------------------------------------------+--------+
 | LUTAR-1   | Warning  | LUT drives async reset alert                | 5      |
 | TIMING-18 | Warning  | Missing input or output delay               | 5      |
-| TIMING-20 | Warning  | Non-clocked latch                           | 60     |
 | XDCB-5    | Warning  | Runtime inefficient way to find pin objects | 2      |
-| LATCH-1   | Advisory | Existing latches in the design              | 1      |
 +-----------+----------+---------------------------------------------+--------+
 
 2. REPORT DETAILS
@@ -103,321 +101,16 @@ Missing input or output delay
 An output delay is missing on txd relative to the rising and/or falling clock edge(s) of clk_pl_0.
 Related violations: <none>
 
-TIMING-20#1 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][cause][0] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][cause][0]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#2 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][cause][1] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][cause][1]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#3 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][cause][2] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][cause][2]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#4 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][cause][3] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][cause][3]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#5 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][0] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][0]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#6 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][10] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][10]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#7 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][11] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][11]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#8 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][12] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][12]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#9 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][13] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][13]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#10 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][14] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][14]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#11 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][15] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][15]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#12 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][16] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][16]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#13 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][17] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][17]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#14 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][18] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][18]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#15 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][19] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][19]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#16 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][1] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][1]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#17 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][20] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][20]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#18 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][21] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][21]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#19 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][22] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][22]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#20 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][23] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][23]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#21 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][24] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][24]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#22 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][25] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][25]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#23 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][26] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][26]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#24 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][27] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][27]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#25 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][28] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][28]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#26 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][29] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][29]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#27 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][2] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][2]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#28 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][30] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][30]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#29 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][31] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][31]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#30 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][32] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][32]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#31 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][33] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][33]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#32 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][34] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][34]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#33 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][35] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][35]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#34 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][36] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][36]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#35 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][37] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][37]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#36 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][38] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][38]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#37 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][39] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][39]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#38 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][3] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][3]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#39 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][40] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][40]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#40 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][41] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][41]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#41 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][42] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][42]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#42 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][43] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][43]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#43 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][44] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][44]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#44 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][45] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][45]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#45 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][46] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][46]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#46 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][47] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][47]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#47 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][48] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][48]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#48 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][49] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][49]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#49 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][4] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][4]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#50 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][50] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][50]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#51 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][51] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][51]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#52 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][52] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][52]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#53 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][53] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][53]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#54 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][54] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][54]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#55 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][5] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][5]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#56 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][63] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][63]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#57 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][6] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][6]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#58 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][7] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][7]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#59 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][8] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][8]/G is not reached by a timing clock
-Related violations: <none>
-
-TIMING-20#60 Warning
-Non-clocked latch  
-The latch design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][9] cannot be properly analyzed as its control pin design_1_i/TopWrapper_0/inst/top/renamer/exception_info_reg[1][tval][9]/G is not reached by a timing clock
-Related violations: <none>
-
 XDCB-5#1 Warning
 Runtime inefficient way to find pin objects  
 The option '-from : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/allx_typeA_match_detection.ltlib_v1_0_2_allx_typeA_inst/DUT/u_srl_drive/CLK}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '85' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
-Current XDC: /home/ishida/Documents/Kazan_tmp-master/vivado/project_1/project_1.runs/impl_1/.Xil/Vivado-2396917-Triton/u_ila_0_CV.0/out/ila_early.xdc (Line: 72)
+Current XDC: /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/impl_1/.Xil/Vivado-40995-Triton/u_ila_0_CV.0/out/ila_early.xdc (Line: 72)
 Related violations: <none>
 
 XDCB-5#2 Warning
 Runtime inefficient way to find pin objects  
 The option '-to : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/yes_output_reg.dout_reg_reg/D}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '85' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
-Current XDC: /home/ishida/Documents/Kazan_tmp-master/vivado/project_1/project_1.runs/impl_1/.Xil/Vivado-2396917-Triton/u_ila_0_CV.0/out/ila_early.xdc (Line: 72)
-Related violations: <none>
-
-LATCH-1#1 Advisory
-Existing latches in the design  
-There are 60 latches found in the design. Inferred latches are often the result of HDL coding mistakes, such as incomplete if or case statements.
+Current XDC: /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/impl_1/.Xil/Vivado-40995-Triton/u_ila_0_CV.0/out/ila_early.xdc (Line: 72)
 Related violations: <none>
 
 

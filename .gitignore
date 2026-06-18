@@ -1,6 +1,7 @@
 # logs
 src/log
 src/**/*.log
+src/obj_dir
 
 # Vivado の一時ファイル
 vivado/**/*.runs/

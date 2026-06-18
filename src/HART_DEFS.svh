@@ -177,6 +177,7 @@ package HART_DEFS;
 
   typedef enum logic [2:0] {
     ARITH_OPCODE,
+    DIV_OPCODE,
     LD_OPCODE,
     STAMO_OPCODE,
     CSR_OPCODE,

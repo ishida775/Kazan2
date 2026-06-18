@@ -155,17 +155,21 @@ package COMMON_PARAMS;
   // --------------------------------------------------------------
   // 発行数
   localparam int unsigned NUM_OF_ARI_ISSUE = 1;
+  localparam int unsigned NUM_OF_DIV_ISSUE = 1;
+
   localparam int unsigned NUM_OF_CSR_ISSUE = 1;
+
   localparam int unsigned NUM_OF_LD_ISSUE = 1;
   localparam int unsigned NUM_OF_ST_AMO_ISSUE = 1;
 
   localparam int unsigned NUM_OF_LDST_ISSUE = NUM_OF_LD_ISSUE + NUM_OF_ST_AMO_ISSUE;
-  localparam int unsigned NUM_OF_ISSUE = NUM_OF_ARI_ISSUE + NUM_OF_CSR_ISSUE + NUM_OF_LDST_ISSUE;
+  localparam int unsigned NUM_OF_ISSUE = NUM_OF_ARI_ISSUE + NUM_OF_DIV_ISSUE + NUM_OF_CSR_ISSUE + NUM_OF_LDST_ISSUE;
 
   // ------------------------------------------------------------
   // 各実行ユニットの実行数
   // ------------------------------------------------------------
   localparam int unsigned NUM_OF_ARI_EXE = NUM_OF_ARI_ISSUE;
+  localparam int unsigned NUM_OF_DIV_EXE = NUM_OF_DIV_ISSUE;
   localparam int unsigned NUM_OF_CSR_EXE = NUM_OF_CSR_ISSUE;
 
   // 1サイクルにSTQから何個のst命令を実行するか.
@@ -180,7 +184,7 @@ package COMMON_PARAMS;
   // localparam int unsigned NUM_OF_MMIO_EXE = 1;
 
   // 実行ユニットの出力ポートの合計が最大のフィードバック数.
-  localparam int unsigned NUM_OF_RESULT_FEEDBACKS = NUM_OF_ARI_EXE + NUM_OF_LD_EXE + NUM_OF_ST_EXE +  NUM_OF_CSR_EXE;
+  localparam int unsigned NUM_OF_RESULT_FEEDBACKS = NUM_OF_ARI_EXE + NUM_OF_DIV_EXE + NUM_OF_LD_EXE + NUM_OF_ST_EXE +  NUM_OF_CSR_EXE;
 
 
   // ------------------------------------------------------------------------------------------

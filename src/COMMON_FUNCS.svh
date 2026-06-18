@@ -235,12 +235,18 @@ package COMMON_FUNCS;
     ADDI, SLTI, SLTIU, XORI, ORI, ANDI, SLLI, SRLI, SRAI,
     SRAIW, ADDIW, SLLIW, SRLIW,
     LUI, AUIPC,
-    MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM, REMU,
-    MULW, DIVW, DIVUW, REMW, REMUW, 
+    MUL, MULH, MULHSU, MULHU, 
+    MULW, 
     BEQ, BNE, BLT, BGE, BLTU, BGEU,
     JAL, JALR:begin
         get_opcode_type = ARITH_OPCODE;
       end
+
+      // div
+      DIV, DIVU, REM, REMU, DIVW, DIVUW, REMW, REMUW: begin
+        get_opcode_type = DIV_OPCODE;
+      end
+
       // -------------------------------
       // ロード
       // -------------------------------

@@ -291,18 +291,21 @@ module Top (
 
   // Stage6 => Stage7
   vuop_front_t issued_op_ari[NUM_OF_ARI_ISSUE];
+  vuop_front_t issued_op_div[NUM_OF_DIV_ISSUE];
   vuop_front_t issued_op_ld[NUM_OF_LD_ISSUE];
   vuop_front_t issued_op_st_amo[NUM_OF_ST_AMO_ISSUE];
   vuop_front_t issued_op_csr[NUM_OF_CSR_ISSUE];
 
   // stage7 => stage8
   vuop_back_t op_rs_ready_ari[NUM_OF_ARI_ISSUE];
+  vuop_back_t op_rs_ready_div[NUM_OF_DIV_ISSUE];
   vuop_back_t op_rs_ready_ld[NUM_OF_LD_ISSUE];
   vuop_back_t op_rs_ready_st_amo[NUM_OF_ST_AMO_ISSUE];
   vuop_back_t op_rs_ready_csr[NUM_OF_CSR_ISSUE];
 
   // stage8 => 
   vuop_result_t result_op_ari[NUM_OF_ARI_EXE];
+  vuop_result_t result_op_div[NUM_OF_DIV_EXE];
   vuop_result_t result_op_ld[NUM_OF_LD_EXE];
   vuop_result_t result_op_st[NUM_OF_ST_EXE];
   vuop_result_t result_op_mmio;
@@ -506,7 +509,10 @@ module Top (
   // stage8でari,ldst,csrのunitに分かれるが,ari,csrは詰まることが無いのでstallしなくていい.
   logic stall_from_st7_to_st6_ldst;
   logic stall_from_st7_to_st6_csr;
+  logic stall_from_st7_to_st6_div;
+
   logic stall_from_st8_to_st7_ldst;
+  logic stall_from_st8_to_st7_div;
   assign stall_from_st8_to_st7_ldst = 0;
 
   logic stall_from_st8_to_st7_csr;
@@ -776,6 +782,7 @@ module Top (
       .ld_speculative_feedback_valid(ld_speculative_feedback_valid),
       .ld_speculative_feedback_al_idx(ld_speculative_feedback_al_idx),
       .op_out_ari(issued_op_ari),
+      .op_out_div(issued_op_div),
       .op_out_ld(issued_op_ld),
       .op_out_st_amo(issued_op_st_amo),
       .op_out_csr(issued_op_csr),
@@ -784,6 +791,7 @@ module Top (
       .stall_out(stall_from_st6_to_st5),
       .stall_in_from_ldst(stall_from_st7_to_st6_ldst),
       .stall_in_from_csr(stall_from_st7_to_st6_csr),
+      .stall_in_from_div(stall_from_st7_to_st6_div),
 
       // FORDEBUG
       .generation(generation)
@@ -796,18 +804,22 @@ module Top (
       .clock(cpu_clock),
       .reset(cpu_reset),
       .op_in_ari(issued_op_ari),
+      .op_in_div_cur(issued_op_div),
       .op_in_ld_cur(issued_op_ld),
       .op_in_st_amo_cur(issued_op_st_amo),
       .op_in_csr_cur(issued_op_csr),
       .op_out_ari(op_rs_ready_ari),
+      .op_out_div(op_rs_ready_div),
       .op_out_ld(op_rs_ready_ld),
       .op_out_st_amo(op_rs_ready_st_amo),
       .op_out_csr(op_rs_ready_csr),
       .op_feedback(result_op2),
       .stall_in_from_ldst(stall_from_st8_to_st7_ldst),
       .stall_in_from_csr(stall_from_st8_to_st7_csr),
+      .stall_in_from_div(stall_from_st8_to_st7_div),
       .stall_out_ldst(stall_from_st7_to_st6_ldst),
       .stall_out_csr(stall_from_st7_to_st6_csr),
+      .stall_out_div(stall_from_st7_to_st6_div),
       .flush_in(flush_to_st7)
   );
 
@@ -817,9 +829,12 @@ module Top (
   ArithmeticUnit au (
       .clock(cpu_clock),
       .reset(cpu_reset),
-      .op_in(op_rs_ready_ari),
-      .op_out(result_op_ari),
-      .flush_in(flush_to_st8)
+      .op_in_ari(op_rs_ready_ari),
+      .op_out_ari(result_op_ari),
+      .op_in_div(op_rs_ready_div),
+      .op_out_div(result_op_div),
+      .flush_in(flush_to_st8),
+      .stall_out_div(stall_from_st8_to_st7_div)
   );
 
   LSU lsu (
@@ -890,14 +905,17 @@ module Top (
     for (int unsigned i = 0; i < NUM_OF_ARI_EXE; i++) begin
       result_op[i] = result_op_ari[i];
     end
+    for (int unsigned i = 0; i < NUM_OF_DIV_EXE; i++) begin
+      result_op[NUM_OF_ARI_EXE+i] = result_op_div[i];
+    end
     for (int unsigned i = 0; i < NUM_OF_LD_EXE; i++) begin
-      result_op[NUM_OF_ARI_EXE+i] = result_op_ld[i];
+      result_op[NUM_OF_ARI_EXE+NUM_OF_DIV_EXE+i] = result_op_ld[i];
     end
     for (int unsigned i = 0; i < NUM_OF_ST_EXE; i++) begin
-      result_op[NUM_OF_ARI_EXE+NUM_OF_LD_EXE+i] = result_op_st[i];
+      result_op[NUM_OF_ARI_EXE+NUM_OF_DIV_EXE+NUM_OF_LD_EXE+i] = result_op_st[i];
     end
     for (int unsigned i = 0; i < NUM_OF_CSR_EXE; i++) begin
-      result_op[NUM_OF_ARI_EXE+NUM_OF_LD_EXE+NUM_OF_ST_EXE+i] = result_op_csr[i];
+      result_op[NUM_OF_ARI_EXE+NUM_OF_DIV_EXE+NUM_OF_LD_EXE+NUM_OF_ST_EXE+i] = result_op_csr[i];
     end
   end
 
