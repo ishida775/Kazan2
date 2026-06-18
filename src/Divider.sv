@@ -61,8 +61,8 @@ module Divider
 
     for (int i = 0; i < PM_LEN - RADIX_BASIS; i++) begin
       // 全加算器
-      sum[i]   = a[i] ^ b[i] ^ c[i];
-      carry[i] = (a[i] & b[i]) | (b[i] & c[i]) | (c[i] & a[i]);
+      sum[i] = a[i] ^ b[i] ^ c[i];
+      carry[i+1] = (a[i] & b[i]) | (b[i] & c[i]) | (c[i] & a[i]);
     end
 
     csa = {carry, sum};
@@ -318,10 +318,10 @@ module Divider
           if (shifted_pr_negative ^ d_negative) begin
             // テーブルを引いたものを負に.
             q_negative_next[q_idx+:RADIX_BASIS] = pdtable[d_normalized_frac_sb][pr_normalized_sb];
-            pm = -pm;
           end else begin
             // テーブルを引いたものをそのまま商に.
             q_positive_next[q_idx+:RADIX_BASIS] = pdtable[d_normalized_frac_sb][pr_normalized_sb];
+            pm = -pm;
           end
         end
 
