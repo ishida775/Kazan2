@@ -9,17 +9,17 @@
 Vsim_divider_top::Vsim_divider_top(VerilatedContext* _vcontextp__, const char* _vcname__)
     : VerilatedModel{*_vcontextp__}
     , vlSymsp{new Vsim_divider_top__Syms(contextp(), _vcname__, this)}
-    , resp_value{vlSymsp->TOP.resp_value}
+    , reset{vlSymsp->TOP.reset}
     , req_valid{vlSymsp->TOP.req_valid}
     , req_opcode{vlSymsp->TOP.req_opcode}
     , req_rs1{vlSymsp->TOP.req_rs1}
     , req_rs2{vlSymsp->TOP.req_rs2}
+    , stall_out{vlSymsp->TOP.stall_out}
     , resp_valid{vlSymsp->TOP.resp_valid}
     , resp_opcode{vlSymsp->TOP.resp_opcode}
-    , stall_out{vlSymsp->TOP.stall_out}
-    , reset{vlSymsp->TOP.reset}
-    , clock{vlSymsp->TOP.clock}
+    , resp_value{vlSymsp->TOP.resp_value}
     , flush_in{vlSymsp->TOP.flush_in}
+    , clock{vlSymsp->TOP.clock}
     , rootp{&(vlSymsp->TOP)}
 {
     // Register model with the context

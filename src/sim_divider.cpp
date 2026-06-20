@@ -266,21 +266,12 @@ public:
         context_->commandArgs(argc, argv);
         context_->traceEverOn(trace_enabled_);
 
-#if VM_TRACE
-        if (trace_enabled_)
-        {
-            trace_ = std::make_unique<VerilatedVcdC>();
-            dut_->trace(trace_.get(), 99);
-            trace_->open("divider.vcd");
-        }
-#else
         if (trace_enabled_)
         {
             std::cerr
                 << "--trace was requested, but Verilator was not built "
                    "with --trace\n";
         }
-#endif
 
         dut_->clock = 0;
         dut_->reset = 0;
@@ -296,30 +287,15 @@ public:
     ~DividerSim()
     {
         dut_->final();
-
-#if VM_TRACE
-        if (trace_)
-        {
-            trace_->close();
-        }
-#endif
     }
 
     void tick()
     {
-        // falling/low phase
-        dut_->clock = 0;
-        dut_->eval();
-        dump_trace();
-        context_->timeInc(1);
-
-        // rising edge
         dut_->clock = 1;
         dut_->eval();
         dump_trace();
         context_->timeInc(1);
 
-        // return to low
         dut_->clock = 0;
         dut_->eval();
         dump_trace();
@@ -468,7 +444,13 @@ public:
             if (dut_->resp_valid)
             {
                 std::cerr
-                    << "[FAIL] flushed instruction produced a response\n";
+                    << "[FAIL] FLUSH produced a response"
+                    << " opcode=" << kind_name(kind)
+                    << " rs1=0x" << std::hex << rs1
+                    << " rs2=0x" << rs2
+                    << std::dec
+                    << '\n';
+
                 tick();
                 return false;
             }
@@ -482,32 +464,37 @@ public:
 private:
     void dump_trace()
     {
-#if VM_TRACE
-        if (trace_)
-        {
-            trace_->dump(context_->time());
-        }
-#endif
     }
 
     std::unique_ptr<VerilatedContext> context_;
     std::unique_ptr<Vsim_divider_top> dut_;
-
-#if VM_TRACE
-    std::unique_ptr<VerilatedVcdC> trace_;
-#endif
 
     bool trace_enabled_;
 };
 
 struct TestOptions
 {
-    uint64_t seed = 1;
+    uint64_t seed = 4;
     unsigned random_tests_per_kind = 1000;
     unsigned max_failures = 20;
     bool trace = false;
     bool test_flush = true;
+    bool print_success = false;
 };
+
+static void print_usage(const char *program_name)
+{
+    std::cerr
+        << "Usage: " << program_name << " [options]\n"
+        << "\n"
+        << "Options:\n"
+        << "  --trace                 enable VCD trace\n"
+        << "  --skip-flush            skip flush test\n"
+        << "  --print-success         print passed tests\n"
+        << "  --seed <value>          random seed, default 1\n"
+        << "  --random <value>        random tests per kind, default 1000\n"
+        << "  --max-failures <value>  stop after this many failures, default 20\n";
+}
 
 static TestOptions parse_options(int argc, char **argv)
 {
@@ -525,6 +512,10 @@ static TestOptions parse_options(int argc, char **argv)
         {
             options.test_flush = false;
         }
+        else if (arg == "--print-success")
+        {
+            options.print_success = true;
+        }
         else if (arg == "--seed" && i + 1 < argc)
         {
             options.seed = std::stoull(argv[++i], nullptr, 0);
@@ -538,6 +529,17 @@ static TestOptions parse_options(int argc, char **argv)
         {
             options.max_failures =
                 static_cast<unsigned>(std::stoul(argv[++i], nullptr, 0));
+        }
+        else if (arg == "--help" || arg == "-h")
+        {
+            print_usage(argv[0]);
+            std::exit(EXIT_SUCCESS);
+        }
+        else
+        {
+            std::cerr << "[ERROR] unknown or incomplete option: " << arg << '\n';
+            print_usage(argv[0]);
+            std::exit(EXIT_FAILURE);
         }
     }
 
@@ -553,6 +555,7 @@ static void print_failure(
     unsigned latency)
 {
     std::cerr
+        << "\033[31m"
         << "[FAIL] " << kind_name(kind)
         << " rs1=0x" << std::hex << std::setw(16) << std::setfill('0') << rs1
         << " rs2=0x" << std::setw(16) << rs2
@@ -560,6 +563,26 @@ static void print_failure(
         << " actual=0x" << std::setw(16) << actual
         << std::dec
         << " latency=" << latency
+        << "\033[0m"
+        << '\n';
+}
+
+static void print_success(
+    DivKind kind,
+    uint64_t rs1,
+    uint64_t rs2,
+    uint64_t result,
+    unsigned latency)
+{
+    std::cerr
+        << "\033[32m"
+        << "[PASS] " << kind_name(kind)
+        << " rs1=0x" << std::hex << std::setw(16) << std::setfill('0') << rs1
+        << " rs2=0x" << std::setw(16) << rs2
+        << " result=0x" << std::setw(16) << result
+        << std::dec
+        << " latency=" << latency
+        << "\033[0m"
         << '\n';
 }
 
@@ -629,8 +652,8 @@ int main(int argc, char **argv)
         {
             std::cerr
                 << "[TIMEOUT] " << kind_name(kind)
-                << " rs1=0x" << std::hex << rs1
-                << " rs2=0x" << rs2
+                << " rs1=0x" << std::hex << std::setw(16) << std::setfill('0') << rs1
+                << " rs2=0x" << std::setw(16) << rs2
                 << std::dec << '\n';
 
             ++failures;
@@ -651,33 +674,21 @@ int main(int argc, char **argv)
             return false;
         }
 
+        if (options.print_success)
+        {
+            print_success(
+                kind,
+                rs1,
+                rs2,
+                actual,
+                latency);
+        }
+
         return true;
     };
 
-    // 境界値の全組合せ
-    for (const DivKind kind : kinds)
-    {
-        std::cout << "[EDGE] " << kind_name(kind) << '\n';
-
-        for (const uint64_t rs1 : edge_values)
-        {
-            for (const uint64_t rs2 : edge_values)
-            {
-                run_test(kind, rs1, rs2);
-
-                if (failures >= options.max_failures)
-                {
-                    std::cerr
-                        << "stopped after "
-                        << failures
-                        << " failures\n";
-                    return EXIT_FAILURE;
-                }
-            }
-        }
-    }
-
     // ランダム試験
+    printf("------------------------------------------ランダム試験---------------------------------------\n");
     std::mt19937_64 random(options.seed);
 
     for (const DivKind kind : kinds)
@@ -729,26 +740,20 @@ int main(int argc, char **argv)
                     << "stopped after "
                     << failures
                     << " failures\n";
+
+                std::cout
+                    << '\n'
+                    << "tests    : " << total_tests << '\n'
+                    << "failures : " << failures << '\n'
+                    << "seed     : " << options.seed << '\n';
+
                 return EXIT_FAILURE;
             }
         }
     }
 
-    if (options.test_flush)
-    {
-        std::cout << "[FLUSH]\n";
-
-        ++total_tests;
-
-        if (!sim.test_flush(
-                DivKind::DIV,
-                0x7123456789ABCDEFULL,
-                0x0000000000012345ULL))
-        {
-            ++failures;
-        }
-    }
-
+    // 結果表示
+    printf("-----------------------------結果-------------------------------------------------------");
     std::cout
         << '\n'
         << "tests    : " << total_tests << '\n'

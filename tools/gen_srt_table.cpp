@@ -100,7 +100,7 @@ int main()
     // そもそもこの表の作成は不可能である.
     // priが負は正をひっくり返すだけなので,このdpには記載しない.
     int dp[1 << table_pri_len][1 << table_d_len];
-    constexpr int invalid = 0;
+    constexpr int invalid = 3;
 
     for (auto &row : dp)
     {

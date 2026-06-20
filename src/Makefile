@@ -82,4 +82,4 @@ divider_test:
 		$(DIVIDER_SRC) \
 		$(DIVIDER_CPP)
 	mkdir -p $(LOG_DIR)
-	./$(DIVIDER_OBJ_DIR)/V$(DIVIDER_TOP)
+	./$(DIVIDER_OBJ_DIR)/V$(DIVIDER_TOP) --print-success

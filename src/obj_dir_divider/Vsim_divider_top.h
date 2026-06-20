@@ -25,17 +25,17 @@ class alignas(VL_CACHE_LINE_BYTES) Vsim_divider_top VL_NOT_FINAL : public Verila
     // PORTS
     // The application code writes and reads these signals to
     // propagate new values into/out from the Verilated model.
-    VL_OUT64(&resp_value,63,0);
+    VL_IN8(&reset,0,0);
     VL_IN8(&req_valid,0,0);
     VL_IN8(&req_opcode,7,0);
     VL_IN64(&req_rs1,63,0);
     VL_IN64(&req_rs2,63,0);
+    VL_OUT8(&stall_out,0,0);
     VL_OUT8(&resp_valid,0,0);
     VL_OUT8(&resp_opcode,7,0);
-    VL_OUT8(&stall_out,0,0);
-    VL_IN8(&reset,0,0);
-    VL_IN8(&clock,0,0);
+    VL_OUT64(&resp_value,63,0);
     VL_IN8(&flush_in,0,0);
+    VL_IN8(&clock,0,0);
 
     // CELLS
     // Public to allow access to /* verilator public */ items.
