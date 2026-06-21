@@ -387,49 +387,67 @@ module INTPRF
   end
 
 
+always_ff @(posedge clock) begin
+  if (reset) begin
+    // stall
+    is_div_pending  <= 0;
+    is_ldst_pending <= 0;
+    is_csr_pending  <= 0;
 
-  always_ff @(posedge clock) begin
-    if (reset) begin
+    // pending命令保存
+    op_in_div_pending    <= '{default: 0};
+    op_in_ld_pending     <= '{default: 0};
+    op_in_st_amo_pending <= '{default: 0};
+    op_in_csr_pending    <= '{default: 0};
 
-      // stall
-      is_ldst_pending <= 0;
-      op_in_ld_pending <= '{default: 0};
-      op_in_st_amo_pending <= '{default: 0};
+    // _prevのリセット
+    op_in_ari_prev    <= '{default: 0};
+    op_in_div_prev    <= '{default: 0};
+    op_in_ld_prev     <= '{default: 0};
+    op_in_st_amo_prev <= '{default: 0};
+    op_in_csr_prev    <= '{default: 0};
 
-      // _prevのリセット
-      op_in_ari_prev <= '{default: 0};
-      op_in_div_prev <= '{default: 0};
-      op_in_ld_prev <= '{default: 0};
-      op_in_st_amo_prev <= '{default: 0};
-      op_in_csr_prev <= '{default: 0};
-    end else if (flush_in) begin
-      // stall用
-      is_ldst_pending <= 0;
-      op_in_ld_pending <= '{default: 0};
-      op_in_st_amo_pending <= '{default: 0};
-      // レジスタはflushでも削除しない
+  end else if (flush_in) begin
+    // stall用
+    is_div_pending  <= 0;
+    is_ldst_pending <= 0;
+    is_csr_pending  <= 0;
 
-      //
-      op_in_ari_prev <= '{default: 0};
-      op_in_div_prev <= '{default: 0};
-      op_in_ld_prev <= '{default: 0};
-      op_in_st_amo_prev <= '{default: 0};
-      op_in_csr_prev <= '{default: 0};
-    end else begin
-      // stall用.
-      is_ldst_pending <= is_ldst_pending_next;
-      op_in_ld_pending <= op_in_ld_pending_next;
-      op_in_st_amo_pending <= op_in_st_amo_pending_next;
+    // pending命令削除
+    op_in_div_pending    <= '{default: 0};
+    op_in_ld_pending     <= '{default: 0};
+    op_in_st_amo_pending <= '{default: 0};
+    op_in_csr_pending    <= '{default: 0};
 
+    // 物理レジスタの内容はflushでも削除しない
 
-      //
-      op_in_ari_prev <= op_in_ari;
-      op_in_div_prev <= op_in_div;
-      op_in_ld_prev <= op_in_ld;
-      op_in_st_amo_prev <= op_in_st_amo;
-      op_in_csr_prev <= op_in_csr;
-    end
+    // prevを無効化
+    op_in_ari_prev    <= '{default: 0};
+    op_in_div_prev    <= '{default: 0};
+    op_in_ld_prev     <= '{default: 0};
+    op_in_st_amo_prev <= '{default: 0};
+    op_in_csr_prev    <= '{default: 0};
+
+  end else begin
+    // stall状態更新
+    is_div_pending  <= is_div_pending_next;
+    is_ldst_pending <= is_ldst_pending_next;
+    is_csr_pending  <= is_csr_pending_next;
+
+    // pending命令更新
+    op_in_div_pending    <= op_in_div_pending_next;
+    op_in_ld_pending     <= op_in_ld_pending_next;
+    op_in_st_amo_pending <= op_in_st_amo_pending_next;
+    op_in_csr_pending    <= op_in_csr_pending_next;
+
+    // prevの保存
+    op_in_ari_prev    <= op_in_ari;
+    op_in_div_prev    <= op_in_div;
+    op_in_ld_prev     <= op_in_ld;
+    op_in_st_amo_prev <= op_in_st_amo;
+    op_in_csr_prev    <= op_in_csr;
   end
+end
 
 
   // // FOR DEBUG

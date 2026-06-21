@@ -397,17 +397,18 @@ module Top (
   // Cache, TLB, メインメモリ, bootloader
   // ------------------------------------------------------------
   // DCache
-  cache_req_t req_to_dcache[NUM_OF_REQ_TO_DCACHE];
-  cache_res_t res_from_dcache[NUM_OF_RES_FROM_DCACHE];
+  cache_req64_t req_to_dcache[NUM_OF_REQ_TO_DCACHE];
+  cache_res64_t res_from_dcache[NUM_OF_RES_FROM_DCACHE];
 
+  // dcacheは,mmuのやり取りとlsuのやり取りに分解.
   // DCache <=> MMU
-  cache_req_t req_to_dcache_from_mmu;
+  cache_req64_t req_to_dcache_from_mmu;
   // 正直そんなにmmuのリクエストがdcacheから帰ってくる頻度は高くないので,res_to_lsu_from_dcacheに合わせる
-  cache_res_t res_to_mmu_from_dcache[NUM_OF_LD_EXE];
+  cache_res64_t res_to_mmu_from_dcache[NUM_OF_LD_EXE];
 
   // DCache <=> LSU
-  cache_req_t req_to_dcache_from_lsu[NUM_OF_LD_EXE+NUM_OF_ST_EXE];
-  cache_res_t res_to_lsu_from_dcache[NUM_OF_LD_EXE];
+  cache_req64_t req_to_dcache_from_lsu[NUM_OF_LD_EXE+NUM_OF_ST_EXE];
+  cache_res64_t res_to_lsu_from_dcache[NUM_OF_LD_EXE];
   logic stall_out_from_dcache;
 
   always_comb begin
@@ -452,8 +453,8 @@ module Top (
 
 
   // ICache
-  cache_req_t req_to_icache[NUM_OF_REQ_TO_ICACHE];
-  cache_res_t res_from_icache[NUM_OF_RES_FROM_ICACHE];
+  cache_req128_t req_to_icache[NUM_OF_REQ_TO_ICACHE];
+  cache_res128_t res_from_icache[NUM_OF_RES_FROM_ICACHE];
   logic stall_out_from_icache;
 
   // Boot loader
@@ -474,13 +475,13 @@ module Top (
   ) itlb_port ();
 
   // icache <=> メインメモリ
-  mm_if #(
+  mm_icache_if #(
       .NUM_OF_REQS(NUM_OF_ICACHE_REQ_OUT),
       .NUM_OF_RES (NUM_OF_ICACHE_REQ_OUT)
   ) mm_icache_port ();
 
   // dcache <=> メインメモリ  
-  mm_if #(
+  mm_dcache_if #(
       .NUM_OF_REQS(NUM_OF_DCACHE_REQ_OUT),
       .NUM_OF_RES (NUM_OF_DCACHE_REQ_OUT)
   ) mm_dcache_port ();

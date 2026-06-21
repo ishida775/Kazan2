@@ -47,7 +47,7 @@ module pcgen
   always_comb begin
 
     automatic logic [VADDR_WIDTH-1:0] instr_vaddr = 0;
-    automatic logic [VADDR_WIDTH-1:0] instr_vaddr_dw_aligned = 0;
+    automatic logic [VADDR_WIDTH-1:0] instr_vaddr_fetch_aligned = 0;
 
     // pc_out[NUM_OF_FETCH]について,pc_out[i]は
     // 
@@ -62,29 +62,29 @@ module pcgen
       // flush_inが入ってきた場合.
       instr_vaddr = flush_in.addr;
 
-      // すべての出力はdw単位でalignされている.これはNUM_OF_FETCHが2だから32*2 bitだからである.
-      instr_vaddr_dw_aligned = {
-        flush_in.addr[VADDR_WIDTH-1:$clog2(DW_SIZE)], {$clog2(DW_SIZE) {1'b0}}
+      // すべての出力はNUM_OF_FETCH*4byte単位でalignされている.これはNUM_OF_FETCHが2だから32*2 bitだからである.
+      instr_vaddr_fetch_aligned = {
+        flush_in.addr[VADDR_WIDTH-1:FETCH_SIZE_WIDTH], {FETCH_SIZE_WIDTH{1'b0}}
       };
 
       for (int unsigned i = 0; i < NUM_OF_FETCH; i++) begin
         if (instr_vaddr[FETCH_SIZE_WIDTH-1:0] > FETCH_SIZE_WIDTH'(i) * 4) begin
           pc_out_next[i] = '{
               valid: 0,
-              vaddr: instr_vaddr_dw_aligned + i * 4,
+              vaddr: instr_vaddr_fetch_aligned + i * 4,
               fetch_id: fetch_id
           };
         end else begin
           pc_out_next[i] = '{
               valid: 1,
-              vaddr: instr_vaddr_dw_aligned + i * 4,
+              vaddr: instr_vaddr_fetch_aligned + i * 4,
               fetch_id: fetch_id
           };
         end
       end
 
       // _nextの作成
-      first_instr_vaddr_next = instr_vaddr_dw_aligned + 4 * NUM_OF_FETCH;
+      first_instr_vaddr_next = instr_vaddr_fetch_aligned + 4 * NUM_OF_FETCH;
       fetch_id_next = fetch_id + 1;
     end else if (stall_in) begin
       // 何もしない.
@@ -96,27 +96,27 @@ module pcgen
     end else begin
       // 普通に出力する場合.
       instr_vaddr = first_instr_vaddr;
-      instr_vaddr_dw_aligned = {
-        first_instr_vaddr[VADDR_WIDTH-1:$clog2(DW_SIZE)], {$clog2(DW_SIZE) {1'b0}}
+      instr_vaddr_fetch_aligned = {
+        first_instr_vaddr[VADDR_WIDTH-1:FETCH_SIZE_WIDTH], {FETCH_SIZE_WIDTH {1'b0}}
       };
       for (int unsigned i = 0; i < NUM_OF_FETCH; i++) begin
         if (instr_vaddr[FETCH_SIZE_WIDTH-1:0] > FETCH_SIZE_WIDTH'(i) * 4) begin
           pc_out_next[i] = '{
               valid: 0,
-              vaddr: instr_vaddr_dw_aligned + i * 4,
+              vaddr: instr_vaddr_fetch_aligned + i * 4,
               fetch_id: fetch_id
           };
         end else begin
           pc_out_next[i] = '{
               valid: 1,
-              vaddr: instr_vaddr_dw_aligned + i * 4,
+              vaddr: instr_vaddr_fetch_aligned + i * 4,
               fetch_id: fetch_id
           };
         end
       end
 
       // _nextの作成
-      first_instr_vaddr_next = instr_vaddr_dw_aligned + 4 * NUM_OF_FETCH;
+      first_instr_vaddr_next = instr_vaddr_fetch_aligned + 4 * NUM_OF_FETCH;
       fetch_id_next = fetch_id + 1;
     end
   end

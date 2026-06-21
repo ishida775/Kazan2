@@ -17,7 +17,7 @@ module Icache_req_arbiter
     input program_counter_t pc_in_cur[NUM_OF_FETCH],
 
     // icacheへのreqとbootloaderへのreqを分別する.
-    output cache_req_t req_to_icache[NUM_OF_REQ_TO_ICACHE],
+    output cache_req128_t req_to_icache[NUM_OF_REQ_TO_ICACHE],
     output bootloader_req_t req_to_bootloader,
 
     input int unsigned generation,
@@ -166,9 +166,10 @@ module Icache_req_arbiter
 
     begin
       automatic logic valid_exist_in_dw = 0;
+      automatic logic paddr_valid = 0;
 
       // dwの中に有効な命令が存在するか.
-      for (int unsigned i = 0; i < NUM_OF_INSTR_IN_DW; i++) begin
+      for (int unsigned i = 0; i < NUM_OF_FETCH; i++) begin
         if (pc_in[i].valid) begin
           valid_exist_in_dw = 1;
         end
@@ -186,15 +187,7 @@ module Icache_req_arbiter
           };
         end else begin
           // dram(非ブートローダー)
-          // if (priv_rval == M_MODE || satp.as_satp.MODE == 0 || MMU_DISABLED) begin
-
-          // end else begin
-          //   $display("[LOG][icache_req_arbiter.sv] icahe req (MMU)");
-          //   for (int unsigned j = 0; j < NUM_OF_FETCH; j++) begin
-          //     $display("[LOG][icache_req_arbiter.sv] valid:%b vaddr:%0h fetch_id:%0h",
-          //              pc_in[j].valid, pc_in[j].vaddr, pc_in[j].fetch_id);
-          //   end
-          // end
+          paddr_valid =  priv_rval ==  M_MODE || satp.as_satp.MODE == 0 || MMU_DISABLED?  1: 0;
           req_to_icache[0] = '{
               valid: 1,
               id:
@@ -203,34 +196,23 @@ module Icache_req_arbiter
               ].fetch_id,  // 先頭のエントリはvalidかinvalidかに関わらずvaddrとfetch_idを持っているのでそれを用いる.
               id_sub: 0,
               generation: generation,
-              req_policy: READ_DOUBLE_WORD,
+              req_policy: READ_QUAD_WORD,
               cb_req_type: READ_REQ_FROM_UPPER,
-              vaddr_dw_aligned:
+              vaddr_db_aligned:
               pc_in[
               0
               ].vaddr,  // 先頭のエントリがalignedされているので,invalidでもそれを用いる.
-              paddr_valid:
-              priv_rval
-              ==
-              M_MODE
-              ||
-              satp.as_satp.MODE
-              == 0 ||
-              MMU_DISABLED
-              ?
-              1
-              : 0,  // m_modeならアドレス変換を行わない.
+              paddr_valid: paddr_valid,  // m_modeならアドレス変換を行わない.
               // m_modeなら元からpaddrが有効
-              paddr_dw_aligned:
+              paddr_db_aligned:
               PADDR_WIDTH
               '(
               pc_in[0].vaddr
               ),
-              byte_in_dw_idx: 0,
+              byte_in_db_idx: 0,
               satp: satp,
               data: 0
           };
-
 
         end
 

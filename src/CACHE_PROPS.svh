@@ -38,11 +38,13 @@ package CACHE_PROPS;
     READ_HALF_WORD = 4'b0001,
     READ_WORD = 4'b0010,
     READ_DOUBLE_WORD = 4'b0011,
-    WRITE_BYTE = 4'b0100,
-    WRITE_HALF_WORD = 4'b0101,
-    WRITE_WORD = 4'b0110,
-    WRITE_DOUBLE_WORD = 4'b0111,
-    REQ_POLICY_NONE = 4'b1000
+    READ_QUAD_WORD,
+    WRITE_BYTE ,
+    WRITE_HALF_WORD,
+    WRITE_WORD,
+    WRITE_DOUBLE_WORD,
+    WRITE_QUAD_WORD,
+    REQ_POLICY_NONE 
   } req_policy_e;
 
 
@@ -84,11 +86,11 @@ package CACHE_PROPS;
   //   req_policy_e  req_policy;
   //   cb_req_type_e cb_req_type;
 
-  //   logic [VADDR_WIDTH-1:0] vaddr_dw_aligned;
+  //   logic [VADDR_WIDTH-1:0] vaddr_db_aligned;
   //   // piptならpaddr_valid==1でpaddrを渡す(この時vaddrは使用しない).viptならpaddr_valid==0
   //   logic paddr_valid;
-  //   logic [PADDR_WIDTH-1:0] paddr_dw_aligned;
-  //   logic [$clog2(DW_SIZE)-1:0] byte_in_dw_idx;
+  //   logic [PADDR_WIDTH-1:0] paddr_db_aligned;
+  //   logic [$clog2(DW_SIZE)-1:0] byte_in_db_idx;
 
 
   //   // viptならsatpを用いてキャッシュの内部でtlbを探索する.
@@ -110,9 +112,9 @@ package CACHE_PROPS;
   //   req_policy_e  req_policy;
   //   cb_req_type_e cb_req_type;
 
-  //   logic [VADDR_WIDTH-1:0] vaddr_dw_aligned;
-  //   logic [PADDR_WIDTH-1:0] paddr_dw_aligned;
-  //   logic [$clog2(DW_SIZE)-1:0] byte_in_dw_idx;
+  //   logic [VADDR_WIDTH-1:0] vaddr_db_aligned;
+  //   logic [PADDR_WIDTH-1:0] paddr_db_aligned;
+  //   logic [$clog2(DW_SIZE)-1:0] byte_in_db_idx;
   //   logic [63:0] data;
   // } cache_res_t;
 
@@ -136,11 +138,11 @@ package CACHE_PROPS;
     req_policy_e  req_policy;
     cb_req_type_e cb_req_type;
 
-    logic [VADDR_WIDTH-1:0] vaddr_dw_aligned;
+    logic [VADDR_WIDTH-1:0] vaddr_db_aligned;
     // piptならpaddr_valid==1でpaddrを渡す(この時vaddrは使用しない).viptならpaddr_valid==0
     logic paddr_valid;
-    logic [PADDR_WIDTH-1:0] paddr_dw_aligned;
-    logic [$clog2(DW_SIZE)-1:0] byte_in_dw_idx;
+    logic [PADDR_WIDTH-1:0] paddr_db_aligned;
+    logic [2:0] byte_in_db_idx;
 
 
     // viptならsatpを用いてキャッシュの内部でtlbを探索する.
@@ -162,9 +164,9 @@ package CACHE_PROPS;
     req_policy_e  req_policy;
     cb_req_type_e cb_req_type;
 
-    logic [VADDR_WIDTH-1:0] vaddr_dw_aligned;
-    logic [PADDR_WIDTH-1:0] paddr_dw_aligned;
-    logic [$clog2(DW_SIZE)-1:0] byte_in_dw_idx;
+    logic [VADDR_WIDTH-1:0] vaddr_db_aligned;
+    logic [PADDR_WIDTH-1:0] paddr_db_aligned;
+    logic [2:0] byte_in_db_idx;
     logic [63:0] data;
   } cache_res64_t;
 
@@ -188,11 +190,11 @@ package CACHE_PROPS;
     req_policy_e  req_policy;
     cb_req_type_e cb_req_type;
 
-    logic [VADDR_WIDTH-1:0] vaddr_dw_aligned;
+    logic [VADDR_WIDTH-1:0] vaddr_db_aligned;
     // piptならpaddr_valid==1でpaddrを渡す(この時vaddrは使用しない).viptならpaddr_valid==0
     logic paddr_valid;
-    logic [PADDR_WIDTH-1:0] paddr_dw_aligned;
-    logic [$clog2(DW_SIZE)-1:0] byte_in_dw_idx;
+    logic [PADDR_WIDTH-1:0] paddr_db_aligned;
+    logic [3:0] byte_in_db_idx;
 
 
     // viptならsatpを用いてキャッシュの内部でtlbを探索する.
@@ -214,9 +216,9 @@ package CACHE_PROPS;
     req_policy_e  req_policy;
     cb_req_type_e cb_req_type;
 
-    logic [VADDR_WIDTH-1:0] vaddr_dw_aligned;
-    logic [PADDR_WIDTH-1:0] paddr_dw_aligned;
-    logic [$clog2(DW_SIZE)-1:0] byte_in_dw_idx;
+    logic [VADDR_WIDTH-1:0] vaddr_db_aligned;
+    logic [PADDR_WIDTH-1:0] paddr_db_aligned;
+    logic [3:0] byte_in_db_idx;
     logic [127:0] data;
   } cache_res128_t;
 

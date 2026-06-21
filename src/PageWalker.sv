@@ -46,8 +46,8 @@ module PageWalker
     output tlb_res_t res_to_tlb,
 
     // キャッシュとのやり取り.
-    output cache_req_t req_to_dcache,
-    input cache_res_t res_from_dcache,
+    output cache_req64_t req_to_dcache,
+    input cache_res64_t res_from_dcache,
     input logic dcache_noroom,
 
     input int unsigned generation,
@@ -121,7 +121,7 @@ module PageWalker
   tlb_req_info_t tlb_req_info_next;
 
   // cicularを避けるために必要.
-  cache_req_t req_to_dcache_next;
+  cache_req64_t req_to_dcache_next;
 
 
   // pte
@@ -203,10 +203,10 @@ module PageWalker
               0,  // dcacheに出したリクエストを破棄することは無いので使用しない.
               req_policy: READ_DOUBLE_WORD,
               cb_req_type: READ_REQ_FROM_UPPER,
-              vaddr_dw_aligned: 0,
+              vaddr_db_aligned: 0,
               paddr_valid: 1,
-              paddr_dw_aligned: level2_pte_paddr_next,
-              byte_in_dw_idx: 0,
+              paddr_db_aligned: level2_pte_paddr_next,
+              byte_in_db_idx: 0,
               satp: 0,
               data: 0
           };
@@ -298,10 +298,10 @@ module PageWalker
               generation: 0,
               req_policy: READ_DOUBLE_WORD,
               cb_req_type: READ_REQ_FROM_UPPER,
-              vaddr_dw_aligned: 0,
+              vaddr_db_aligned: 0,
               paddr_valid: 1,
-              paddr_dw_aligned: level1_pte_paddr,
-              byte_in_dw_idx: 0,
+              paddr_db_aligned: level1_pte_paddr,
+              byte_in_db_idx: 0,
               satp: 0,
               data: 0
           };
@@ -392,10 +392,10 @@ module PageWalker
               generation: 0,
               req_policy: READ_DOUBLE_WORD,
               cb_req_type: READ_REQ_FROM_UPPER,
-              vaddr_dw_aligned: 0,
+              vaddr_db_aligned: 0,
               paddr_valid: 1,
-              paddr_dw_aligned: level0_pte_paddr,
-              byte_in_dw_idx: 0,
+              paddr_db_aligned: level0_pte_paddr,
+              byte_in_db_idx: 0,
               satp: 0,
               data: 0
           };

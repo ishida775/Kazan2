@@ -22,7 +22,7 @@ module IFQ
     input logic [NUM_OF_FETCH-1:0] btb_hit,
     input logic [NUM_OF_FETCH-1:0][VADDR_WIDTH-1:0] btb_addr,
 
-    input cache_res_t icache_result[NUM_OF_RES_FROM_ICACHE],
+    input cache_res128_t icache_result[NUM_OF_RES_FROM_ICACHE],
     // input pred_btb_result_t pred_btb_result,
 
     // TODO: bootloaderからのresの処理を追加.
@@ -190,7 +190,7 @@ module IFQ
               new_ifq_cache_result_idx[cache_port] = ifq_idx;
               new_ifq_cache_result[cache_port] = '{
                   data_recieved: 1,
-                  first_instr_paddr: icache_result[cache_port].paddr_dw_aligned,
+                  first_instr_paddr: icache_result[cache_port].paddr_db_aligned,
                   is_page_fault: icache_result[cache_port].is_page_fault,
                   is_access_fault: icache_result[cache_port].is_access_fault,
                   data: icache_result[cache_port].data
@@ -206,7 +206,7 @@ module IFQ
             new_ifq_cache_result_idx[cache_port] = ifq_wp;
             new_ifq_cache_result[cache_port] = '{
                 data_recieved: 1,
-                first_instr_paddr: icache_result[cache_port].paddr_dw_aligned,
+                first_instr_paddr: icache_result[cache_port].paddr_db_aligned,
                 is_page_fault: icache_result[cache_port].is_page_fault,
                 is_access_fault: icache_result[cache_port].is_access_fault,
                 data: icache_result[cache_port].data
@@ -353,7 +353,7 @@ module IFQ
       $display(
 
           "icache_result[%0d] { valid:%0d, id:%0d, paddr_dw_aligned:0x%0h, is_page_fault:%0d, is_access_fault:%0d }",
-          i, icache_result[i].valid, icache_result[i].id, icache_result[i].paddr_dw_aligned,
+          i, icache_result[i].valid, icache_result[i].id, icache_result[i].paddr_db_aligned,
           icache_result[i].is_page_fault, icache_result[i].is_access_fault);
 
       for (int unsigned j = 0; j < NUM_OF_FETCH; j++) begin

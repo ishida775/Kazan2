@@ -13,8 +13,8 @@ module MainMemory
 (
     input logic clock,
     input logic reset,
-    mm_if.host icache_port,
-    mm_if.host dcache_port,
+    mm_icache_if.host icache_port,
+    mm_dcache_if.host dcache_port,
 
     input logic dump_mm
 );
@@ -65,8 +65,10 @@ module MainMemory
         if (icache_port.req[i].valid) begin
           if (icache_port.req[i].is_write) begin
 
-            // 書き込み
-            mem[icache_port.req[i].paddr_mig_aligned[MEM_BLOCK_IDX_MSB:MEM_BLOCK_IDX_LSB]] <= icache_port.req[i].data;
+            // 書き込み(icacheは書き込み無いけど)
+            mem[icache_port.req[i].paddr_mig_aligned[MEM_BLOCK_IDX_MSB:MEM_BLOCK_IDX_LSB]] <= icache_port.req[i].data[63:0];
+            mem[icache_port.req[i].paddr_mig_aligned[MEM_BLOCK_IDX_MSB:MEM_BLOCK_IDX_LSB]+1] <= icache_port.req[i].data[127:64];
+
             icache_port.res[i] <= '{default: 0};
           end else begin
             // 読み込み
@@ -76,10 +78,12 @@ module MainMemory
                 id: icache_port.req[i].id,
                 id_sub: icache_port.req[i].id_sub,
                 paddr_mig_aligned: icache_port.req[i].paddr_mig_aligned,
-                data:
+                data:{mem[
+                icache_port.req[i].paddr_mig_aligned[MEM_BLOCK_IDX_MSB:MEM_BLOCK_IDX_LSB]+1
+                ],
                 mem[
                 icache_port.req[i].paddr_mig_aligned[MEM_BLOCK_IDX_MSB:MEM_BLOCK_IDX_LSB]
-                ]
+                ]}
             };
           end
         end else begin

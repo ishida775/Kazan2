@@ -28,10 +28,10 @@ module MMU
     dtlb_if.host dtlb_port,
 
     // pw <=> dキャッシュ のやり取り.
-    output cache_req_t req_to_dcache,
+    output cache_req64_t req_to_dcache,
 
     // NUM_OF_LD_EXEが
-    input cache_res_t res_from_dcache_tmp[NUM_OF_LD_EXE],
+    input cache_res64_t res_from_dcache_tmp[NUM_OF_LD_EXE],
     input logic dcache_noroom,
 
     input int unsigned generation,
@@ -212,7 +212,7 @@ module MMU
   //   end
   // endgenerate
 
-  cache_res_t res_from_dcache;
+  cache_res64_t res_from_dcache;
   PageWalker #() pw (
       .clock(clock),
       .reset(reset),

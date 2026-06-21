@@ -29,19 +29,19 @@ module CacheSubsystem
     input logic reset,
 
     // instruction cache subsystem用
-    input  cache_req_t req_to_icache  [  NUM_OF_REQ_TO_ICACHE],
-    output cache_res_t res_from_icache[NUM_OF_RES_FROM_ICACHE],
+    input  cache_req128_t req_to_icache  [  NUM_OF_REQ_TO_ICACHE],
+    output cache_res128_t res_from_icache[NUM_OF_RES_FROM_ICACHE],
 
     // data cache subsystem 用
-    input  cache_req_t req_to_dcache  [  NUM_OF_REQ_TO_DCACHE],
-    output cache_res_t res_from_dcache[NUM_OF_RES_FROM_DCACHE],
+    input  cache_req64_t req_to_dcache  [  NUM_OF_REQ_TO_DCACHE],
+    output cache_res64_t res_from_dcache[NUM_OF_RES_FROM_DCACHE],
 
     // tlbとの接続
     itlb_if.client itlb_port,
 
     // MainMemoryとの接続.
-    mm_if.client mm_icache_port,
-    mm_if.client mm_dcache_port,
+    mm_icache_if.client mm_icache_port,
+    mm_dcache_if.client mm_dcache_port,
 
     // stall
     output logic stall_req_to_icache,
@@ -113,8 +113,8 @@ module CacheSubsystem
   // ---------------------------------------------------
   // viptであるので,tlbをcacheに入れる前に通す必要が無い.
 
-  cache_req_t req_from_icache[NUM_OF_ICACHE_REQ_OUT];
-  cache_res_t res_to_icache[NUM_OF_ICACHE_RES_IN];
+  cache_req128_t req_from_icache[NUM_OF_ICACHE_REQ_OUT];
+  cache_res128_t res_to_icache[NUM_OF_ICACHE_RES_IN];
   logic stall_req_to_itlb;
 
 
@@ -122,8 +122,8 @@ module CacheSubsystem
   // dcache
   // -----------------------------------------------------
 
-  cache_req_t req_from_dcache[NUM_OF_DCACHE_REQ_OUT];
-  cache_res_t res_to_dcache[NUM_OF_DCACHE_RES_IN];
+  cache_req64_t req_from_dcache[NUM_OF_DCACHE_REQ_OUT];
+  cache_res64_t res_to_dcache[NUM_OF_DCACHE_RES_IN];
   logic stall_req_to_dtlb;
 
 
@@ -156,7 +156,7 @@ module CacheSubsystem
               valid: 1,
               id: req_from_icache[i].id,
               id_sub: 0,
-              paddr_mig_aligned: req_from_icache[i].paddr_dw_aligned,
+              paddr_mig_aligned: req_from_icache[i].paddr_db_aligned,
               is_write: is_write_policy(req_from_icache[i].req_policy),
               data: req_from_icache[i].data
           };
@@ -166,7 +166,7 @@ module CacheSubsystem
               valid: 1,
               id: 0,  // 戻って来ないしidは不要
               id_sub: 0,
-              paddr_mig_aligned: req_from_icache[i].paddr_dw_aligned,
+              paddr_mig_aligned: req_from_icache[i].paddr_db_aligned,
               is_write: 1,
               data: req_from_icache[i].data
           };
@@ -182,7 +182,7 @@ module CacheSubsystem
               valid: 1,
               id: req_from_dcache[i].id,
               id_sub: 0,
-              paddr_mig_aligned: req_from_dcache[i].paddr_dw_aligned,
+              paddr_mig_aligned: req_from_dcache[i].paddr_db_aligned,
               is_write: is_write_policy(req_from_dcache[i].req_policy),
               data: req_from_dcache[i].data
           };
@@ -192,7 +192,7 @@ module CacheSubsystem
               valid: 1,
               id: 0,  // 戻って来ないしidは不要
               id_sub: 0,
-              paddr_mig_aligned: req_from_dcache[i].paddr_dw_aligned,
+              paddr_mig_aligned: req_from_dcache[i].paddr_db_aligned,
               is_write: 1,
               data: req_from_dcache[i].data
           };
@@ -217,14 +217,14 @@ module CacheSubsystem
   //             valid: 1,
   //             id: req_from_icache[i].id,
   //             id_sub: 0,
-  //             paddr_mig_aligned: req_from_icache[i].paddr_dw_aligned,
+  //             paddr_mig_aligned: req_from_icache[i].paddr_db_aligned,
   //             is_write: 0,
   //             data: 0
   //         };
   //         // mm_port.req[mm_port_counter].id_sub = 0;
   //         mm_port_counter++;
   //       end else begin
-  //         // if(req_from_icache[i].paddr_dw_aligned == 56'h80801000 && req_from_icache[i].data == 64'h80800000)begin
+  //         // if(req_from_icache[i].paddr_db_aligned == 56'h80801000 && req_from_icache[i].data == 64'h80800000)begin
   //         //   $display("[LOG][Cache_subsystem.sv] 80800000 is from_icache");
   //         // end
   //         // write
@@ -232,7 +232,7 @@ module CacheSubsystem
   //             valid: 1,
   //             id: 0,  // 戻って来ないしidは不要
   //             id_sub: 0,
-  //             paddr_mig_aligned: req_from_icache[i].paddr_dw_aligned,
+  //             paddr_mig_aligned: req_from_icache[i].paddr_db_aligned,
   //             is_write: 1,
   //             data: req_from_icache[i].data
   //         };
@@ -250,14 +250,14 @@ module CacheSubsystem
   //             valid: 1,
   //             id: req_from_dcache[i].id,
   //             id_sub: 1,  // dcacheからなので
-  //             paddr_mig_aligned: req_from_dcache[i].paddr_dw_aligned,
+  //             paddr_mig_aligned: req_from_dcache[i].paddr_db_aligned,
   //             is_write: 0,
   //             data: 0
   //         };
   //         mm_port_counter++;
   //       end else begin
   //         // write
-  //         // if (req_from_dcache[i].paddr_dw_aligned == 56'h80001000) begin
+  //         // if (req_from_dcache[i].paddr_db_aligned == 56'h80001000) begin
   //         //   $display("[LOG][CacheSubsystem.sv] 0x%0h is written to 0x80001000",
   //         //            req_from_dcache[i].data);
   //         // end
@@ -265,7 +265,7 @@ module CacheSubsystem
   //             valid: 1,
   //             id: 0,  // 戻って来ないしidは不要
   //             id_sub: 1,
-  //             paddr_mig_aligned: req_from_dcache[i].paddr_dw_aligned,
+  //             paddr_mig_aligned: req_from_dcache[i].paddr_db_aligned,
   //             is_write: 1,
   //             data: req_from_dcache[i].data
   //         };
@@ -307,11 +307,11 @@ module CacheSubsystem
             id: mm_icache_port.res[i].id,
             id_sub: 0,
             generation: 0,
-            req_policy: WRITE_DOUBLE_WORD,
+            req_policy: WRITE_QUAD_WORD,
             cb_req_type: WRITE_UPDATE,
-            vaddr_dw_aligned: 0,
-            paddr_dw_aligned: mm_icache_port.res[i].paddr_mig_aligned,
-            byte_in_dw_idx: 0,
+            vaddr_db_aligned: 0,
+            paddr_db_aligned: mm_icache_port.res[i].paddr_mig_aligned,
+            byte_in_db_idx: 0,
             data: mm_icache_port.res[i].data,
             is_page_fault: 0,
             is_access_fault: 0
@@ -328,9 +328,9 @@ module CacheSubsystem
             generation: 0,
             req_policy: WRITE_DOUBLE_WORD,
             cb_req_type: WRITE_UPDATE,
-            vaddr_dw_aligned: 0,
-            paddr_dw_aligned: mm_dcache_port.res[i].paddr_mig_aligned,
-            byte_in_dw_idx: 0,
+            vaddr_db_aligned: 0,
+            paddr_db_aligned: mm_dcache_port.res[i].paddr_mig_aligned,
+            byte_in_db_idx: 0,
             data: mm_dcache_port.res[i].data,
             is_page_fault: 0,
             is_access_fault: 0
@@ -371,7 +371,7 @@ module CacheSubsystem
   //             req_policy: WRITE_DOUBLE_WORD,
   //             cb_req_type: WRITE_UPDATE,
   //             vaddr_dw_aligned: 0,
-  //             paddr_dw_aligned: mm_port.res[i].paddr_mig_aligned,
+  //             paddr_db_aligned: mm_port.res[i].paddr_mig_aligned,
   //             byte_in_dw_idx: 0,
   //             data: mm_port.res[i].data,
   //             is_page_fault: 0,
@@ -390,7 +390,7 @@ module CacheSubsystem
   //             req_policy: WRITE_DOUBLE_WORD,
   //             cb_req_type: WRITE_UPDATE,
   //             vaddr_dw_aligned: 0,
-  //             paddr_dw_aligned: mm_port.res[i].paddr_mig_aligned,
+  //             paddr_db_aligned: mm_port.res[i].paddr_mig_aligned,
   //             byte_in_dw_idx: 0,
   //             data: mm_port.res[i].data,
   //             is_page_fault: 0,
@@ -418,6 +418,9 @@ module CacheSubsystem
       .CL_SIZE(ICACHE_CL_SIZE),
       .REQ_TO_TLB(NUM_OF_REQ_TO_ITLB),
       .RES_FROM_TLB(NUM_OF_RES_FROM_ITLB),
+      .cache_req_t(cache_req128_t),
+      .cache_res_t(cache_res128_t),
+      .DATA_BULK_SIZE(16),
       .CACHE_CAT(1)
   ) icache (
       .clock(clock),
@@ -470,6 +473,9 @@ module CacheSubsystem
       .CL_SIZE(DCACHE_CL_SIZE),
       .REQ_TO_TLB(NUM_OF_REQ_TO_DTLB),
       .RES_FROM_TLB(NUM_OF_RES_FROM_DTLB),
+       .cache_req_t(cache_req64_t),
+      .cache_res_t(cache_res64_t),
+      .DATA_BULK_SIZE(8),
       .CACHE_CAT(2)
   ) dcache (
       .clock(clock),

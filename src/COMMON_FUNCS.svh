@@ -178,7 +178,7 @@ package COMMON_FUNCS;
 
   // 命令がwrite命令かread命令かの判別.
   function automatic logic is_write_policy(input req_policy_e req_policy_origin);
-    if (req_policy_origin inside {WRITE_BYTE, WRITE_HALF_WORD, WRITE_WORD, WRITE_DOUBLE_WORD}) begin
+    if (req_policy_origin inside {WRITE_BYTE, WRITE_HALF_WORD, WRITE_WORD, WRITE_DOUBLE_WORD, WRITE_QUAD_WORD}) begin
       return 1;
     end else begin
       return 0;
@@ -187,7 +187,7 @@ package COMMON_FUNCS;
   endfunction
 
   function automatic logic is_read_policy(input req_policy_e req_policy_origin);
-    if (req_policy_origin inside {READ_BYTE, READ_HALF_WORD, READ_WORD, READ_DOUBLE_WORD}) begin
+    if (req_policy_origin inside {READ_BYTE, READ_HALF_WORD, READ_WORD, READ_DOUBLE_WORD, READ_QUAD_WORD}) begin
       return 1;
     end else begin
       return 0;

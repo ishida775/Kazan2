@@ -39,7 +39,7 @@ interface cache_cb_if
     // reqのデータサイズを64bitと128bitで切り返る.
     parameter type cache_req_t = cache_req64_t,
     parameter type cache_res_t = cache_res64_t,
-    parameter int unsigned DATA_BULK_SIZE = 64
+    parameter int unsigned DATA_BULK_SIZE = 8
 );
 
   // Cache Line

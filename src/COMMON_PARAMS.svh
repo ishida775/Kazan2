@@ -86,7 +86,7 @@ package COMMON_PARAMS;
   // 基礎設定
   // --------------------------------
   // 1サイクルでフェッチする命令の数.
-  localparam int unsigned NUM_OF_FETCH = 2;
+  localparam int unsigned NUM_OF_FETCH = 4;
   localparam int unsigned NUM_OF_INSTR_IN_FETCH = NUM_OF_FETCH;
 
   // SV39

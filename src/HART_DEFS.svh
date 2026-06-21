@@ -472,7 +472,7 @@ package HART_DEFS;
 
     logic is_write;
     logic [63:0] data;
-  } mm_req_t;
+  } mm_req64_t;
 
   // resで戻ってくるのはreadのreqを出した場合のみ.
   typedef struct packed {
@@ -483,7 +483,30 @@ package HART_DEFS;
     logic [PADDR_WIDTH-1:0] paddr_mig_aligned;
 
     logic [63:0] data;
-  } mm_res_t;
+  } mm_res64_t;
+
+   typedef struct packed {
+    logic valid;
+    int unsigned id;
+    logic id_sub;
+
+    // MIGとのやり取りの単位である128bitごとにalignされた物理アドレス.
+    logic [PADDR_WIDTH-1:0] paddr_mig_aligned;
+
+    logic is_write;
+    logic [127:0] data;
+  } mm_req128_t;
+
+  // resで戻ってくるのはreadのreqを出した場合のみ.
+  typedef struct packed {
+    logic valid;
+    int unsigned id;
+    logic id_sub;
+
+    logic [PADDR_WIDTH-1:0] paddr_mig_aligned;
+
+    logic [127:0] data;
+  } mm_res128_t;
 
   // ------------------------------------------
   // mmioデバイスとの接続
@@ -554,6 +577,141 @@ package HART_DEFS;
     t5,
     t6
   } abi_name_e;
+
+
+  // ---------------------------------------------------------------
+  // axi用のポート
+  // ---------------------------------------------------------------
+  typedef struct packed {
+    // Write address channel: AW
+    logic        awuser;
+    logic [5:0]  awid;
+    logic [48:0] awaddr;
+    logic [7:0]  awlen;
+    logic [2:0]  awsize;
+    logic [1:0]  awburst;
+    logic        awlock;
+    logic [3:0]  awcache;
+    logic [2:0]  awprot;
+    logic [3:0]  awqos;
+    logic        awvalid;
+
+    // Write data channel: W
+    logic [63:0] wdata;
+    logic [7:0]  wstrb;
+    logic        wlast;
+    logic        wvalid;
+
+    // Write response channel: B
+    logic        bready;
+
+    // Read address channel: AR
+    logic        aruser;
+    logic [5:0]  arid;
+    logic [48:0] araddr;
+    logic [7:0]  arlen;
+    logic [2:0]  arsize;
+    logic [1:0]  arburst;
+    logic        arlock;
+    logic [3:0]  arcache;
+    logic [2:0]  arprot;
+    logic [3:0]  arqos;
+    logic        arvalid;
+
+    // Read data channel: R
+    logic        rready;
+
+  } axi_req64_t;
+
+
+  typedef struct packed {
+    // Write address channel: AW
+    logic        awready;
+
+    // Write data channel: W
+    logic        wready;
+
+    // Write response channel: B
+    logic [5:0]  bid;
+    logic [1:0]  bresp;
+    logic        bvalid;
+
+    // Read address channel: AR
+    logic        arready;
+
+    // Read data channel: R
+    logic [5:0]  rid;
+    logic [63:0] rdata;
+    logic [1:0]  rresp;
+    logic        rlast;
+    logic        rvalid;
+  } axi_res64_t;
+
+
+    typedef struct packed {
+    // Write address channel: AW
+    logic        awuser;
+    logic [5:0]  awid;
+    logic [48:0] awaddr;
+    logic [7:0]  awlen;
+    logic [2:0]  awsize;
+    logic [1:0]  awburst;
+    logic        awlock;
+    logic [3:0]  awcache;
+    logic [2:0]  awprot;
+    logic [3:0]  awqos;
+    logic        awvalid;
+
+    // Write data channel: W
+    logic [127:0] wdata;
+    logic [7:0]  wstrb;
+    logic        wlast;
+    logic        wvalid;
+
+    // Write response channel: B
+    logic        bready;
+
+    // Read address channel: AR
+    logic        aruser;
+    logic [5:0]  arid;
+    logic [48:0] araddr;
+    logic [7:0]  arlen;
+    logic [2:0]  arsize;
+    logic [1:0]  arburst;
+    logic        arlock;
+    logic [3:0]  arcache;
+    logic [2:0]  arprot;
+    logic [3:0]  arqos;
+    logic        arvalid;
+
+    // Read data channel: R
+    logic        rready;
+
+  } axi_req128_t;
+
+
+  typedef struct packed {
+    // Write address channel: AW
+    logic        awready;
+
+    // Write data channel: W
+    logic        wready;
+
+    // Write response channel: B
+    logic [5:0]  bid;
+    logic [1:0]  bresp;
+    logic        bvalid;
+
+    // Read address channel: AR
+    logic        arready;
+
+    // Read data channel: R
+    logic [5:0]  rid;
+    logic [127:0] rdata;
+    logic [1:0]  rresp;
+    logic        rlast;
+    logic        rvalid;
+  } axi_res128_t;
 
 
 
