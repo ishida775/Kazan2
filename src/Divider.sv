@@ -240,12 +240,12 @@ module Divider
           if (d_next == 0) begin
             // 0除算
             div_state_next = DIV_DIVIDED_BY_ZERO_ERROR;
-            $display("[LOG][Divider.sv] 0 divide detected.");
+            // $display("[LOG][Divider.sv] 0 divide detected.");
           end else if ((op_in.opcode inside {DIV, REM} && op_in.rs1_val == 64'h8000_0000_0000_0000 && op_in.rs2_val == 64'hffff_ffff_ffff_ffff) ||
                        (op_in.opcode inside {DIVW,REMW} && op_in.rs1_val[31:0] == 32'h8000_0000 && op_in.rs2_val[31:0] == 32'hffff_ffff)) begin
             // 符号付きの除算でMIN/-1を行うとオーバーフローするからエラー.
             div_state_next = DIV_OVERFLOW_ERROR;
-            $display("[LOG][Divider.sv] overflow detected");
+            // $display("[LOG][Divider.sv] overflow detected");
           end else begin
             // rs1,rs2が不正でない場合.
             // dを1<=d<2で正規化したもののpdtableで使用する部分をd_normalized_frac_sbとして保存する.
@@ -308,10 +308,10 @@ module Divider
             // 状態を実行中に.
             div_state_next = DIV_EXECUTING;
 
-            $display("[LOG][Divider.sv] d_shift_digit:%d, d(rs2):%b d_normalized_frac_sb_next:%b",
-                     d_shift_digit_next, d_abs, d_normalized_frac_sb_next);
-            $display("[LOG][Divider.sv] z_shift_digit:%d, z(rs1):%b", z_shift_digit, z_next);
-            $display("[LOG][Divider.sv] q_idx_next:%d", q_idx_next);
+            // $display("[LOG][Divider.sv] d_shift_digit:%d, d(rs2):%b d_normalized_frac_sb_next:%b",
+            //          d_shift_digit_next, d_abs, d_normalized_frac_sb_next);
+            // $display("[LOG][Divider.sv] z_shift_digit:%d, z(rs1):%b", z_shift_digit, z_next);
+            // $display("[LOG][Divider.sv] q_idx_next:%d", q_idx_next);
           end
         end
       end
@@ -514,21 +514,21 @@ module Divider
   end
 
 
-  always_ff @(posedge clock) begin
-    if (!reset && !flush_in) begin
-      if (div_state == DIV_EXECUTING) begin
-        $display("[LOG][Divider.sv] q_idx:%0d q:%b q_negative:%b", q_idx,
-                 pdtable[d_normalized_frac_sb][pr_normalized_sb], shifted_pr_negative ^ d_negative);
-        $display("[LOG][Divider.sv] pr_s:%b", pr_s);
-        $display("[LOG][Divider.sv] pr_c:%b", pr_c);
-      end
+  // always_ff @(posedge clock) begin
+  //   if (!reset && !flush_in) begin
+  //     if (div_state == DIV_EXECUTING) begin
+  //       $display("[LOG][Divider.sv] q_idx:%0d q:%b q_negative:%b", q_idx,
+  //                pdtable[d_normalized_frac_sb][pr_normalized_sb], shifted_pr_negative ^ d_negative);
+  //       $display("[LOG][Divider.sv] pr_s:%b", pr_s);
+  //       $display("[LOG][Divider.sv] pr_c:%b", pr_c);
+  //     end
 
-      if (div_state == DIV_POST_PROC) begin
-        $display("[LOG][Divider.sv] POST_PROC opcode:%0d rd_val:%h", op_executing.opcode,
-                 op_out.rd_val);
-      end
-    end
-  end
+  //     if (div_state == DIV_POST_PROC) begin
+  //       $display("[LOG][Divider.sv] POST_PROC opcode:%0d rd_val:%h", op_executing.opcode,
+  //                op_out.rd_val);
+  //     end
+  //   end
+  // end
 
   // --------------------------------------------------------
   // stall_out

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-| Date         : Sat Jun 13 15:26:51 2026
+| Date         : Sun Jun 21 12:38:58 2026
 | Host         : Triton running 64-bit Ubuntu 24.04.4 LTS
 | Command      : report_utilization -file design_1_TopWrapper_0_0_utilization_synth.rpt -pb design_1_TopWrapper_0_0_utilization_synth.pb
 | Design       : design_1_TopWrapper_0_0
@@ -32,17 +32,17 @@ Table of Contents
 +----------------------------+-------+-------+------------+-----------+-------+
 |          Site Type         |  Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+-------+-------+------------+-----------+-------+
-| CLB LUTs*                  | 96986 |     0 |          0 |    117120 | 82.81 |
-|   LUT as Logic             | 90194 |     0 |          0 |    117120 | 77.01 |
-|   LUT as Memory            |  6792 |     0 |          0 |     57600 | 11.79 |
-|     LUT as Distributed RAM |  6792 |     0 |            |           |       |
+| CLB LUTs*                  | 95022 |     0 |          0 |    117120 | 81.13 |
+|   LUT as Logic             | 87034 |     0 |          0 |    117120 | 74.31 |
+|   LUT as Memory            |  7988 |     0 |          0 |     57600 | 13.87 |
+|     LUT as Distributed RAM |  7988 |     0 |            |           |       |
 |     LUT as Shift Register  |     0 |     0 |            |           |       |
-| CLB Registers              | 37833 |     0 |          0 |    234240 | 16.15 |
-|   Register as Flip Flop    | 37833 |     0 |          0 |    234240 | 16.15 |
+| CLB Registers              | 40578 |     0 |          0 |    234240 | 17.32 |
+|   Register as Flip Flop    | 40578 |     0 |          0 |    234240 | 17.32 |
 |   Register as Latch        |     0 |     0 |          0 |    234240 |  0.00 |
-| CARRY8                     |  2541 |     0 |          0 |     14640 | 17.36 |
-| F7 Muxes                   |  2237 |     0 |          0 |     58560 |  3.82 |
-| F8 Muxes                   |   526 |     0 |          0 |     29280 |  1.80 |
+| CARRY8                     |  1424 |     0 |          0 |     14640 |  9.73 |
+| F7 Muxes                   |  2299 |     0 |          0 |     58560 |  3.93 |
+| F8 Muxes                   |   531 |     0 |          0 |     29280 |  1.81 |
 | F9 Muxes                   |     0 |     0 |          0 |     14640 |  0.00 |
 +----------------------------+-------+-------+------------+-----------+-------+
 * Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
@@ -64,8 +64,8 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | 0     |          Yes |           - |            - |
 | 0     |          Yes |           - |          Set |
 | 23    |          Yes |           - |        Reset |
-| 480   |          Yes |         Set |            - |
-| 37330 |          Yes |       Reset |            - |
+| 485   |          Yes |         Set |            - |
+| 40070 |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -75,11 +75,10 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +-------------------+------+-------+------------+-----------+-------+
 |     Site Type     | Used | Fixed | Prohibited | Available | Util% |
 +-------------------+------+-------+------------+-----------+-------+
-| Block RAM Tile    |  131 |     0 |          0 |       144 | 90.97 |
-|   RAMB36/FIFO*    |  130 |     0 |          0 |       144 | 90.28 |
-|     RAMB36E2 only |  130 |       |            |           |       |
-|   RAMB18          |    2 |     0 |          0 |       288 |  0.69 |
-|     RAMB18E2 only |    2 |       |            |           |       |
+| Block RAM Tile    |  140 |     0 |          0 |       144 | 97.22 |
+|   RAMB36/FIFO*    |  140 |     0 |          0 |       144 | 97.22 |
+|     RAMB36E2 only |  140 |       |            |           |       |
+|   RAMB18          |    0 |     0 |          0 |       288 |  0.00 |
 | URAM              |    0 |     0 |          0 |        64 |  0.00 |
 +-------------------+------+-------+------------+-----------+-------+
 * Note: Each Block RAM Tile only has one FIFO logic available and therefore can accommodate only one FIFO36E2 or one FIFO18E2. However, if a FIFO18E2 occupies a Block RAM Tile, that tile can still accommodate a RAMB18E2
@@ -162,24 +161,23 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+-------+---------------------+
 | Ref Name |  Used | Functional Category |
 +----------+-------+---------------------+
-| LUT6     | 45136 |                 CLB |
-| FDRE     | 37330 |            Register |
-| LUT5     | 18767 |                 CLB |
-| LUT3     | 16159 |                 CLB |
-| LUT4     | 14909 |                 CLB |
-| LUT2     | 10022 |                 CLB |
-| RAMD64E  |  5732 |                 CLB |
-| CARRY8   |  2541 |                 CLB |
-| MUXF7    |  2237 |                 CLB |
-| RAMD32   |  1842 |                 CLB |
-| LUT1     |   732 |                 CLB |
-| MUXF8    |   526 |                 CLB |
-| FDSE     |   480 |            Register |
-| RAMS32   |   266 |                 CLB |
-| RAMB36E2 |   130 |            BLOCKRAM |
+| LUT6     | 44231 |                 CLB |
+| FDRE     | 40070 |            Register |
+| LUT5     | 19185 |                 CLB |
+| LUT4     | 15409 |                 CLB |
+| LUT3     | 13544 |                 CLB |
+| LUT2     | 10868 |                 CLB |
+| RAMD64E  |  6752 |                 CLB |
+| MUXF7    |  2299 |                 CLB |
+| RAMD32   |  2150 |                 CLB |
+| CARRY8   |  1424 |                 CLB |
+| MUXF8    |   531 |                 CLB |
+| FDSE     |   485 |            Register |
+| LUT1     |   456 |                 CLB |
+| RAMS32   |   310 |                 CLB |
+| RAMB36E2 |   140 |            BLOCKRAM |
 | FDCE     |    23 |            Register |
 | DSP48E2  |    16 |          Arithmetic |
-| RAMB18E2 |     2 |            BLOCKRAM |
 +----------+-------+---------------------+
 
 

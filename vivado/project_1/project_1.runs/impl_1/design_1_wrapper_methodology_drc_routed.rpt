@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-| Date         : Sat Jun 13 15:48:22 2026
+| Date         : Sun Jun 21 12:25:41 2026
 | Host         : Triton running 64-bit Ubuntu 24.04.4 LTS
 | Command      : report_methodology -file design_1_wrapper_methodology_drc_routed.rpt -pb design_1_wrapper_methodology_drc_routed.pb -rpx design_1_wrapper_methodology_drc_routed.rpx
 | Design       : design_1_wrapper
@@ -23,11 +23,12 @@ Table of Contents
           Floorplan: design_1
       Design limits: <entire design considered>
              Max checks: <unlimited>
-             Checks found: 12
+             Checks found: 23
 +-----------+----------+---------------------------------------------+--------+
 | Rule      | Severity | Description                                 | Checks |
 +-----------+----------+---------------------------------------------+--------+
 | LUTAR-1   | Warning  | LUT drives async reset alert                | 5      |
+| TIMING-16 | Warning  | Large setup violation                       | 11     |
 | TIMING-18 | Warning  | Missing input or output delay               | 5      |
 | XDCB-5    | Warning  | Runtime inefficient way to find pin objects | 2      |
 +-----------+----------+---------------------------------------------+--------+
@@ -76,6 +77,61 @@ dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.U_ICON/U_CMD/iTARGET_reg[8]/CLR
 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.U_ICON/U_CMD/iTARGET_reg[9]/CLR. The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
 Related violations: <none>
 
+TIMING-16#1 Warning
+Large setup violation  
+There is a large setup violation of -1.033 ns between design_1_i/TopWrapper_0/inst/top/renamer/freelist/fl_reg[1]/C (clocked by clk_pl_0) and design_1_i/TopWrapper_0/inst/top/renamer/gen_al_meta[1].al_meta/w_data_prev_reg[101]/D (clocked by clk_pl_0). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#2 Warning
+Large setup violation  
+There is a large setup violation of -1.047 ns between design_1_i/TopWrapper_0/inst/top/renamer/freelist/fl_reg[1]/C (clocked by clk_pl_0) and design_1_i/TopWrapper_0/inst/top/renamer/gen_al_meta[1].al_meta/ram_reg_0_15_98_111/RAMB/I (clocked by clk_pl_0). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#3 Warning
+Large setup violation  
+There is a large setup violation of -1.059 ns between design_1_i/TopWrapper_0/inst/top/renamer/freelist/fl_reg[1]/C (clocked by clk_pl_0) and design_1_i/TopWrapper_0/inst/top/renamer/gen_al_meta[0].al_meta/ram_reg_0_15_98_111/RAMB_D1/I (clocked by clk_pl_0). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#4 Warning
+Large setup violation  
+There is a large setup violation of -1.091 ns between design_1_i/TopWrapper_0/inst/top/renamer/freelist/fl_reg[1]/C (clocked by clk_pl_0) and design_1_i/TopWrapper_0/inst/top/renamer/gen_al_meta[0].al_meta/w_data_prev_reg[103]/D (clocked by clk_pl_0). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#5 Warning
+Large setup violation  
+There is a large setup violation of -1.112 ns between design_1_i/TopWrapper_0/inst/top/renamer/freelist/fl_reg[1]/C (clocked by clk_pl_0) and design_1_i/TopWrapper_0/inst/top/renamer/gen_al_meta[0].al_meta/ram_reg_0_15_98_111/RAMB/I (clocked by clk_pl_0). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#6 Warning
+Large setup violation  
+There is a large setup violation of -1.116 ns between design_1_i/TopWrapper_0/inst/top/renamer/freelist/fl_reg[1]/C (clocked by clk_pl_0) and design_1_i/TopWrapper_0/inst/top/renamer/gen_al_meta[1].al_meta/w_data_prev_reg[99]/D (clocked by clk_pl_0). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#7 Warning
+Large setup violation  
+There is a large setup violation of -1.120 ns between design_1_i/TopWrapper_0/inst/top/renamer/freelist/fl_reg[1]/C (clocked by clk_pl_0) and design_1_i/TopWrapper_0/inst/top/renamer/gen_al_meta[1].al_meta/w_data_prev_reg[102]/D (clocked by clk_pl_0). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#8 Warning
+Large setup violation  
+There is a large setup violation of -1.125 ns between design_1_i/TopWrapper_0/inst/top/renamer/freelist/fl_reg[1]/C (clocked by clk_pl_0) and design_1_i/TopWrapper_0/inst/top/renamer/gen_al_meta[0].al_meta/w_data_prev_reg[100]/D (clocked by clk_pl_0). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#9 Warning
+Large setup violation  
+There is a large setup violation of -1.125 ns between design_1_i/TopWrapper_0/inst/top/renamer/freelist/fl_reg[1]/C (clocked by clk_pl_0) and design_1_i/TopWrapper_0/inst/top/renamer/gen_al_meta[1].al_meta/w_data_prev_reg[103]/D (clocked by clk_pl_0). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#10 Warning
+Large setup violation  
+There is a large setup violation of -1.155 ns between design_1_i/TopWrapper_0/inst/top/renamer/freelist/fl_reg[1]/C (clocked by clk_pl_0) and design_1_i/TopWrapper_0/inst/top/renamer/gen_al_meta[0].al_meta/w_data_prev_reg[101]/D (clocked by clk_pl_0). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
+TIMING-16#11 Warning
+Large setup violation  
+There is a large setup violation of -1.165 ns between design_1_i/TopWrapper_0/inst/top/renamer/freelist/fl_reg[1]/C (clocked by clk_pl_0) and design_1_i/TopWrapper_0/inst/top/renamer/gen_al_meta[1].al_meta/ram_reg_0_15_98_111/RAMB_D1/I (clocked by clk_pl_0). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+Related violations: <none>
+
 TIMING-18#1 Warning
 Missing input or output delay  
 An input delay is missing on btn relative to the rising and/or falling clock edge(s) of clk_pl_0.
@@ -104,13 +160,13 @@ Related violations: <none>
 XDCB-5#1 Warning
 Runtime inefficient way to find pin objects  
 The option '-from : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/allx_typeA_match_detection.ltlib_v1_0_2_allx_typeA_inst/DUT/u_srl_drive/CLK}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '85' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
-Current XDC: /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/impl_1/.Xil/Vivado-40995-Triton/u_ila_0_CV.0/out/ila_early.xdc (Line: 72)
+Current XDC: /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/impl_1/.Xil/Vivado-143495-Triton/u_ila_0_CV.0/out/ila_early.xdc (Line: 72)
 Related violations: <none>
 
 XDCB-5#2 Warning
 Runtime inefficient way to find pin objects  
 The option '-to : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/yes_output_reg.dout_reg_reg/D}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '85' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
-Current XDC: /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/impl_1/.Xil/Vivado-40995-Triton/u_ila_0_CV.0/out/ila_early.xdc (Line: 72)
+Current XDC: /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/impl_1/.Xil/Vivado-143495-Triton/u_ila_0_CV.0/out/ila_early.xdc (Line: 72)
 Related violations: <none>
 
 

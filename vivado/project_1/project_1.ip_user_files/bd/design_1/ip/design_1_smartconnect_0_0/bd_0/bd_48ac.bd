@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xDD8D8C24E1CDB794",
+      "boundary_crc": "0xDD8D8C24A7D0F2A5",
       "design_src": "SBD",
       "device": "xck26-sfvc784-2LV-c",
       "name": "bd_48ac",
@@ -92,7 +92,7 @@
             "value_src": "const_prop"
           },
           "FREQ_HZ": {
-            "value": "5999940",
+            "value": "11999880",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -227,7 +227,7 @@
             "value_src": "const_prop"
           },
           "FREQ_HZ": {
-            "value": "5999940",
+            "value": "11999880",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -362,7 +362,7 @@
             "value_src": "ip"
           },
           "FREQ_HZ": {
-            "value": "5999940",
+            "value": "11999880",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -474,7 +474,7 @@
             "value_src": "default_prop"
           },
           "FREQ_HZ": {
-            "value": "5999940",
+            "value": "11999880",
             "value_src": "user_prop"
           },
           "FREQ_TOLERANCE_HZ": {

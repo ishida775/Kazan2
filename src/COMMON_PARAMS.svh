@@ -80,7 +80,7 @@
 
 package COMMON_PARAMS;
 
-  localparam int unsigned CLK_HZ = 5999940;
+  localparam int unsigned CLK_HZ = 11_999_880;
 
   // --------------------------------
   // 基礎設定

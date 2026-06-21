@@ -52,6 +52,6 @@
 # #########################################################
 
 
-create_clock -period 166.668 -name clk [get_ports clk]
+create_clock -period 83.334 -name clk [get_ports clk]
 
 
