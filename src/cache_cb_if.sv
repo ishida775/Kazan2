@@ -2,7 +2,7 @@
 // Cache.sv <=> CacheCB.sv
 //
 //  ----------------------------------------------------------------------
-//  |      tag           |   set_index  |   dw_in_cl_idx  |    dw_offset |
+//  |      tag           |   set_index  |   db_in_cl_idx  |    dw_offset |
 //  ----------------------------------------------------------------------
 //  ----------------------------------------------------------------------
 //  |                                   |          cl_offset             |
@@ -17,7 +17,11 @@
 `include "CSR_PROPS.svh"
 
 
-interface cache_cb_if #(
+interface cache_cb_if
+  import COMMON_PARAMS::*;
+  import CACHE_PROPS::*;
+  import CSR_PROPS::*;
+#(
     parameter int unsigned NUM_OF_CB_WRITE_REQ = 1,
     parameter int unsigned NUM_OF_CB_READ_REQ  = 2,
 
@@ -30,23 +34,32 @@ interface cache_cb_if #(
     parameter int unsigned TMB_INBANK_IDX_WIDTH = 2,
 
     parameter int unsigned NUM_OF_WAYS = 4,
-    parameter int unsigned NUM_OF_SETS = 64
+    parameter int unsigned NUM_OF_SETS = 64,
+
+    // reqのデータサイズを64bitと128bitで切り返る.
+    parameter type cache_req_t = cache_req64_t,
+    parameter type cache_res_t = cache_res64_t,
+    parameter int unsigned DATA_BULK_SIZE = 64
 );
-  import COMMON_PARAMS::*;
-  import CACHE_PROPS::*;
-  import CSR_PROPS::*;
 
   // Cache Line
   localparam int unsigned CL_OFFSET_WIDTH = $clog2(CL_SIZE);
   localparam int unsigned CL_OFFSET_LSB = 0;
   localparam int unsigned CL_OFFSET_MSB = CL_OFFSET_WIDTH - 1;
 
-  // キャッシュラインの中でのdwの数.
-  localparam int unsigned NUM_OF_DW_IN_CL = CL_SIZE / DW_SIZE;
-  // dw_in_cl_idx
-  localparam int unsigned DW_IN_CL_IDX_WIDTH = $clog2(NUM_OF_DW_IN_CL);
-  localparam int unsigned DW_IN_CL_IDX_MSB = DW_IN_CL_IDX_WIDTH + $clog2(DW_SIZE) - 1;
-  localparam int unsigned DW_IN_CL_IDX_LSB = $clog2(DW_SIZE);
+  // // キャッシュラインの中でのdwの数.
+  // localparam int unsigned NUM_OF_DW_IN_CL = CL_SIZE / DW_SIZE;
+  // // db_in_cl_idx
+  // localparam int unsigned DW_IN_CL_IDX_WIDTH = $clog2(NUM_OF_DW_IN_CL);
+  // localparam int unsigned DW_IN_CL_IDX_MSB = DW_IN_CL_IDX_WIDTH + $clog2(DW_SIZE) - 1;
+  // localparam int unsigned DW_IN_CL_IDX_LSB = $clog2(DW_SIZE);
+
+  // キャッシュラインの中での,DATA_BULKの数.
+  // data_bulkはreqで要求されるデータのサイズ.128と64がある.
+  localparam int unsigned NUM_OF_DB_IN_CL = CL_SIZE / DATA_BULK_SIZE;
+  localparam int unsigned DB_IN_CL_IDX_WIDTH = $clog2(NUM_OF_DB_IN_CL);
+  localparam int unsigned DB_IN_CL_IDX_LSB = $clog2(DATA_BULK_SIZE);
+  localparam int unsigned DB_IN_CL_IDX_MSB = DB_IN_CL_IDX_LSB + DB_IN_CL_IDX_WIDTH - 1;
 
   // MSHRで用いるために,cache line単位でアラインされたpaddrを抜き出すためのMSBとLSB
   localparam int unsigned CL_ALIGNED_PADDR_MSB = PADDR_WIDTH - 1;
@@ -97,7 +110,7 @@ interface cache_cb_if #(
   // MSHR情報のやり取り
   // -------------------------------------------------------------
   // CacheCB.sv => Cache.sv
-  // MSHRのstate_per_dwのうち,
+  // MSHRのstate_per_dbのうち,
   // BEFORE_WRITE_BACK => DURING_WRITE_BACK
   // DURING_REQUEST => CB_UPDATED
   // の2つはcbからデータを読み込んだとき,cbにデータを書き込んだときに更新するため,
@@ -105,15 +118,15 @@ interface cache_cb_if #(
   typedef struct packed {
     logic valid;
     logic [PADDR_WIDTH-1:0] paddr_cl_aligned;
-    logic [DW_IN_CL_IDX_WIDTH-1:0] dw_in_cl_idx;
-    state_per_dw_t state_per_dw;
+    logic [DB_IN_CL_IDX_WIDTH-1:0] db_in_cl_idx;
+    state_per_db_t state_per_db;
   } mshr_new_state_t;
   mshr_new_state_t mshr_new_state[NUM_OF_CB_WRITE_REQ+NUM_OF_CB_READ_REQ];
 
   // 現在のmshrエントリが処理中のpaddr
   typedef struct packed {
     logic valid;
-    logic is_all_dw_updated;
+    logic is_all_db_updated;
     logic [PADDR_WIDTH-1:0] paddr_cl_aligned;
   } mshr_processing_info_t;
   mshr_processing_info_t mshr_processing_info[MSHR_SIZE];

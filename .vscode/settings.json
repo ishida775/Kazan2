@@ -20,7 +20,7 @@
   },
   "workbench.colorTheme": "Solarized Light",
   "verilog.formatting.systemVerilog.formatter": "verible-verilog-format",
-  "verilog.formatting.veribleVerilogFormatter.path": "/opt/verible/verible-v0.0-4053-g89d4d98a/bin/verible-verilog-format",
+  "verilog.formatting.veribleVerilogFormatter.path": "/opt/verible/bin/verible-verilog-format",
   "verilog.formatting.veribleVerilogFormatter.arguments": "--module_net_variable_alignment=flush-left --max_search_states=100000",
   "ctags-companion.command": "ctags -R --fields=+nKz --langmap=SystemVerilog:+.sv -R rtl /opt/uvm-1.2/src",
   "ctags-companion.readtagsGoToDefinitionCommand": "readtags -en",

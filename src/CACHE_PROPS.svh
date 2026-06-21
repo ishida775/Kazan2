@@ -28,7 +28,7 @@ package CACHE_PROPS;
     DURING_REQUEST = 3'b101,  // リクエスト中.
     CB_UPDATED = 3'b110,  // リクエストの内容がcbに反映された状態.
     STATE_PER_DW_NONE = 3'b111
-  } state_per_dw_t;
+  } state_per_db_t;
 
   // ----------------------------------------------------------------
   // reqのマスクと符号拡張ポリシー
@@ -59,12 +59,64 @@ package CACHE_PROPS;
   } cb_req_type_e;
 
 
-  // ---------------------------------------------------------------------
-  // Cacheの入出力
-  // ---------------------------------------------------------------------
-  // CPU <=> L1Cache, L1Cache <=> L2Cache のやり取りの構造体
-  // availqにもcache_req_t の形で入れる.
-  // すべてのリクエストは64bit単位で行う.
+  // // ---------------------------------------------------------------------
+  // // Cacheの入出力
+  // // ---------------------------------------------------------------------
+  // // CPU <=> L1Cache, L1Cache <=> L2Cache のやり取りの構造体
+  // // availqにもcache_req_t の形で入れる.
+  // // すべてのリクエストは64bit単位で行う.
+  // typedef struct packed {
+  //   logic valid;
+
+  //   // Cache_Subsystemに入れるときにつけられる一意な番号.ROBの番号とか.
+  //   // キャッシュから更に下位レイヤに送ったreqが戻ってきたときは,cbをアップデートするだけなのでidのようなものは不要.
+  //   int unsigned id;
+  //   // dcache => l2cache か icache => l2cache かの判断に用いる.
+  //   // そのため,dcacheから出ていくreqやicacheから出ていくreq以外には用いない.
+  //   // これlogicでよくね?
+  //   int unsigned id_sub;
+
+
+  //   // flushしてもcacheに出したreqは消さないので,
+  //   // flush前のread_reqに対するresを受け取らないようにgenerationで管理する.
+  //   int unsigned generation;
+
+  //   req_policy_e  req_policy;
+  //   cb_req_type_e cb_req_type;
+
+  //   logic [VADDR_WIDTH-1:0] vaddr_dw_aligned;
+  //   // piptならpaddr_valid==1でpaddrを渡す(この時vaddrは使用しない).viptならpaddr_valid==0
+  //   logic paddr_valid;
+  //   logic [PADDR_WIDTH-1:0] paddr_dw_aligned;
+  //   logic [$clog2(DW_SIZE)-1:0] byte_in_dw_idx;
+
+
+  //   // viptならsatpを用いてキャッシュの内部でtlbを探索する.
+  //   csr_reg_u satp;
+  //   logic [XLEN-1:0] data;
+  // } cache_req_t;
+
+  // typedef struct packed {
+  //   logic valid;
+  //   int unsigned id;
+  //   int unsigned id_sub;
+  //   int unsigned generation;
+
+  //   // page_faultを起こすようなリクエストの場合.
+  //   logic is_page_fault;
+  //   // access faultを起こすようなリクエストだった場合
+  //   logic is_access_fault;
+
+  //   req_policy_e  req_policy;
+  //   cb_req_type_e cb_req_type;
+
+  //   logic [VADDR_WIDTH-1:0] vaddr_dw_aligned;
+  //   logic [PADDR_WIDTH-1:0] paddr_dw_aligned;
+  //   logic [$clog2(DW_SIZE)-1:0] byte_in_dw_idx;
+  //   logic [63:0] data;
+  // } cache_res_t;
+
+
   typedef struct packed {
     logic valid;
 
@@ -93,8 +145,8 @@ package CACHE_PROPS;
 
     // viptならsatpを用いてキャッシュの内部でtlbを探索する.
     csr_reg_u satp;
-    logic [XLEN-1:0] data;
-  } cache_req_t;
+    logic [63:0] data;
+  } cache_req64_t;
 
   typedef struct packed {
     logic valid;
@@ -114,8 +166,59 @@ package CACHE_PROPS;
     logic [PADDR_WIDTH-1:0] paddr_dw_aligned;
     logic [$clog2(DW_SIZE)-1:0] byte_in_dw_idx;
     logic [63:0] data;
-  } cache_res_t;
+  } cache_res64_t;
 
+
+  typedef struct packed {
+    logic valid;
+
+    // Cache_Subsystemに入れるときにつけられる一意な番号.ROBの番号とか.
+    // キャッシュから更に下位レイヤに送ったreqが戻ってきたときは,cbをアップデートするだけなのでidのようなものは不要.
+    int unsigned id;
+    // dcache => l2cache か icache => l2cache かの判断に用いる.
+    // そのため,dcacheから出ていくreqやicacheから出ていくreq以外には用いない.
+    // これlogicでよくね?
+    int unsigned id_sub;
+
+
+    // flushしてもcacheに出したreqは消さないので,
+    // flush前のread_reqに対するresを受け取らないようにgenerationで管理する.
+    int unsigned generation;
+
+    req_policy_e  req_policy;
+    cb_req_type_e cb_req_type;
+
+    logic [VADDR_WIDTH-1:0] vaddr_dw_aligned;
+    // piptならpaddr_valid==1でpaddrを渡す(この時vaddrは使用しない).viptならpaddr_valid==0
+    logic paddr_valid;
+    logic [PADDR_WIDTH-1:0] paddr_dw_aligned;
+    logic [$clog2(DW_SIZE)-1:0] byte_in_dw_idx;
+
+
+    // viptならsatpを用いてキャッシュの内部でtlbを探索する.
+    csr_reg_u satp;
+    logic [127:0] data;
+  } cache_req128_t;
+
+  typedef struct packed {
+    logic valid;
+    int unsigned id;
+    int unsigned id_sub;
+    int unsigned generation;
+
+    // page_faultを起こすようなリクエストの場合.
+    logic is_page_fault;
+    // access faultを起こすようなリクエストだった場合
+    logic is_access_fault;
+
+    req_policy_e  req_policy;
+    cb_req_type_e cb_req_type;
+
+    logic [VADDR_WIDTH-1:0] vaddr_dw_aligned;
+    logic [PADDR_WIDTH-1:0] paddr_dw_aligned;
+    logic [$clog2(DW_SIZE)-1:0] byte_in_dw_idx;
+    logic [127:0] data;
+  } cache_res128_t;
 
 
 

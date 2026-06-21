@@ -15,7 +15,7 @@
 //  |      tag           |   set_index  |         cl_offset               |
 //  -----------------------------------------------------------------------
 //                                      -----------------------------------
-//                                      | dw_in_cl_idx     |       dw     |
+//                                      | db_in_cl_idx     |       dw     |
 //                                      -----------------------------------
 //                                                        3 2            0
 //                                           ------------------------------
@@ -81,6 +81,10 @@ module Cache
     parameter int unsigned REQ_TO_TLB   = NUM_OF_CB_READ_REQ + NUM_OF_CB_WRITE_REQ,
     parameter int unsigned RES_FROM_TLB = REQ_TO_TLB,
 
+    // reqのデータサイズを64bitと128bitで切り返る.
+    parameter type cache_req_t = cache_req64_t,
+    parameter type cache_res_t = cache_res64_t,
+    parameter int unsigned DATA_BULK_SIZE = 64,
 
     parameter int unsigned CACHE_CAT = 0
 
@@ -123,21 +127,29 @@ module Cache
   localparam int unsigned CL_OFFSET_LSB = 0;
   localparam int unsigned CL_OFFSET_MSB = CL_OFFSET_WIDTH - 1;
 
-  // キャッシュラインの中でのdwの数.
-  localparam int unsigned NUM_OF_DW_IN_CL = CL_SIZE / DW_SIZE;
-  // dw_in_cl_idx
-  localparam int unsigned DW_IN_CL_IDX_WIDTH = $clog2(NUM_OF_DW_IN_CL);
-  localparam int unsigned DW_IN_CL_IDX_LSB = $clog2(DW_SIZE);
-  localparam int unsigned DW_IN_CL_IDX_MSB = DW_IN_CL_IDX_LSB + DW_IN_CL_IDX_WIDTH - 1;
+  // // キャッシュラインの中でのdwの数.
+  // localparam int unsigned NUM_OF_DW_IN_CL = CL_SIZE / DW_SIZE;
+  // // db_in_cl_idx
+  // localparam int unsigned DW_IN_CL_IDX_WIDTH = $clog2(NUM_OF_DW_IN_CL);
+  // localparam int unsigned DW_IN_CL_IDX_LSB = $clog2(DW_SIZE);
+  // localparam int unsigned DW_IN_CL_IDX_MSB = DW_IN_CL_IDX_LSB + DW_IN_CL_IDX_WIDTH - 1;
+
+  // キャッシュラインの中での,DATA_BULKの数.
+  // data_bulkはreqで要求されるデータのサイズ.128と64がある.
+  localparam int unsigned NUM_OF_DB_IN_CL = CL_SIZE / DATA_BULK_SIZE;
+  localparam int unsigned DB_IN_CL_IDX_WIDTH = $clog2(NUM_OF_DB_IN_CL);
+  localparam int unsigned DB_IN_CL_IDX_LSB = $clog2(DATA_BULK_SIZE);
+  localparam int unsigned DB_IN_CL_IDX_MSB = DB_IN_CL_IDX_LSB + DB_IN_CL_IDX_WIDTH - 1;
 
   // 各種のアラインメントされたPADDRを抜き出すためのMSB,LSB
   localparam int unsigned PADDR_CL_ALIGNED_MSB = PADDR_WIDTH - 1;
   localparam int unsigned PADDR_CL_ALIGNED_LSB = CL_OFFSET_WIDTH;
 
-  localparam int unsigned PADDR_DW_ALIGNED_MSB = PADDR_WIDTH - 1;
-  localparam int unsigned PADDR_DW_ALIGNED_LSB = $clog2(DW_SIZE);
+  // localparam int unsigned PADDR_DW_ALIGNED_MSB = PADDR_WIDTH - 1;
+  // localparam int unsigned PADDR_DW_ALIGNED_LSB = $clog2(DW_SIZE);
 
-
+  localparam int unsigned PADDR_DB_ALIGNED_MSB = PADDR_WIDTH - 1;
+  localparam int unsigned PADDR_DB_ALIGNED_LSB = $clog2(DATA_BULK_SIZE);
 
   // SET_IDX
   localparam int unsigned SET_IDX_WIDTH = $clog2(NUM_OF_SETS);
@@ -190,7 +202,7 @@ module Cache
   // TODO: IS_BANK_SIZE * NUM_OF_IS_BANK >= NUM_OF_DW_IN_CL * NUM_OF_MSHR であれば良いので
   //       後で改変する.
   localparam int unsigned NUM_OF_IS_BANK = 1 << $clog2(NUM_OF_RES_IN);
-  localparam int unsigned IS_BANK_SIZE = NUM_OF_DW_IN_CL * NUM_OF_MSHR;
+  localparam int unsigned IS_BANK_SIZE = NUM_OF_DB_IN_CL * NUM_OF_MSHR;
 
   localparam int unsigned IS_BANK_IDX_WIDTH = $clog2(NUM_OF_IS_BANK);
   localparam int unsigned IS_BANK_IDX_LSB = 0;
@@ -233,7 +245,7 @@ module Cache
 
   // とりあえず,wbbのbankにすべてのwrite_backのリクエストが収まるようにする. 
   // 大した大きさでは無いので
-  localparam int unsigned WBB_BANK_SIZE = NUM_OF_MSHR * NUM_OF_DW_IN_CL / NUM_OF_WBB_BANK;
+  localparam int unsigned WBB_BANK_SIZE = NUM_OF_MSHR * NUM_OF_DB_IN_CL / NUM_OF_WBB_BANK;
   localparam int unsigned WBB_INBANK_IDX_WIDTH = $clog2(WBB_BANK_SIZE);
 
   localparam int unsigned WBB_BANK_IDX_LSB = 0;
@@ -246,13 +258,15 @@ module Cache
   // Cache Buffer のパラメータ.
   // --------------------------------------------------------------------------
   // CacheCBに送るread_reqの数はNUM_OF_CB_READ_REQで示されるが,追加の制約として,
-  // 各dw_in_cl_idxにつきリクエストがNUM_OF_CB_READ_PORT個までというものがある.
+  // 各db_in_cl_idxにつきリクエストがNUM_OF_CB_READ_PORT個までというものがある.
   // 以下のようにNUM_OF_CB_READ_REQ が NUM_OF_CB_READ_PORT と等しいような場合は,あまりこの制約を考慮しなくていい.
 
   localparam int unsigned NUM_OF_CB_RW_REQ = NUM_OF_CB_READ_REQ + NUM_OF_CB_WRITE_REQ;
   localparam int unsigned NUM_OF_CB_ALLOCATE_REQ = 1;
 
   // localparam int unsigned NUM_OF_TLB_PORT = NUM_OF_CB_READ_REQ + NUM_OF_CB_WRITE_REQ;
+
+
 
 
   // ---------------------------------------------------------------------------------------------------------
@@ -453,8 +467,8 @@ module Cache
     logic [WAY_IDX_WIDTH-1:0] way_idx;
 
 
-    // 8byte単位でデータがどこにあるのかを管理.
-    state_per_dw_t [NUM_OF_DW_IN_CL-1:0] state_per_dw;
+    // data_bulk単位でデータがどこにあるのかを管理.
+    state_per_db_t [NUM_OF_DB_IN_CL-1:0] state_per_db;
     // CBの対応するキャッシュラインで全てのDWが更新されたか
     // logic is_all_dw_updated;
     // Write-backする時のために,前のアドレスを保持しておく.
@@ -475,13 +489,13 @@ module Cache
   mshr_info_reqq_t mshr_info_reqq[NUM_OF_MSHR];
   mshr_info_reqq_t mshr_info_reqq_next[NUM_OF_MSHR];
 
-  // 各mshrのstate_per_dwがすべてCB_UPDATEDになるかどうか.
+  // 各mshrのstate_per_dbがすべてCB_UPDATEDになるかどうか.
   logic mshr_is_all_dw_updated[NUM_OF_MSHR];
   always_comb begin
     for (int unsigned i = 0; i < NUM_OF_MSHR; i++) begin
       automatic logic is_all_dw_updated = 1;
-      for (int unsigned j = 0; j < NUM_OF_DW_IN_CL; j++) begin
-        if (mshr_info[i].state_per_dw[j] != CB_UPDATED) begin
+      for (int unsigned j = 0; j < NUM_OF_DB_IN_CL; j++) begin
+        if (mshr_info[i].state_per_db[j] != CB_UPDATED) begin
           is_all_dw_updated = 0;
         end
       end
@@ -500,11 +514,11 @@ module Cache
   logic [MSHR_IDX_WIDTH-1:0] delete_mshr_idx[NUM_OF_DELETE_MSHR_ENT];
 
 
-  // state_per_dwのアップデート
+  // state_per_dbのアップデート
   typedef struct packed {
     logic valid;
     logic [MSHR_IDX_WIDTH-1:0] mshr_idx;
-    logic [DW_IN_CL_IDX_WIDTH-1:0] dw_in_cl_idx;
+    logic [DB_IN_CL_IDX_WIDTH-1:0] db_in_cl_idx;
   } new_mshr_state_t;
 
   // このmshrに存在するすべてのdwのstateをまとめてアップデートする.
@@ -547,13 +561,13 @@ module Cache
   // データを下位レイヤから取得するbefore_requestのものをfifoをして保存しておく.
   typedef struct packed {
     logic [MSHR_IDX_WIDTH-1:0] mshr_idx;
-    logic [DW_IN_CL_IDX_WIDTH-1:0] dw_in_cl_idx;
+    logic [DB_IN_CL_IDX_WIDTH-1:0] db_in_cl_idx;
   } mshr_state_fifo_t;
 
-  mshr_state_fifo_t mshr_before_req_fifo[NUM_OF_MSHR*NUM_OF_DW_IN_CL];
-  logic [DW_IN_CL_IDX_WIDTH+MSHR_IDX_WIDTH-1:0] mshr_before_req_fifo_rp;
-  logic [DW_IN_CL_IDX_WIDTH+MSHR_IDX_WIDTH-1:0] mshr_before_req_fifo_wp;
-  logic [DW_IN_CL_IDX_WIDTH+MSHR_IDX_WIDTH:0] noei_mshr_before_req_fifo;
+  mshr_state_fifo_t mshr_before_req_fifo[NUM_OF_MSHR*NUM_OF_DB_IN_CL];
+  logic [DB_IN_CL_IDX_WIDTH+MSHR_IDX_WIDTH-1:0] mshr_before_req_fifo_rp;
+  logic [DB_IN_CL_IDX_WIDTH+MSHR_IDX_WIDTH-1:0] mshr_before_req_fifo_wp;
+  logic [DB_IN_CL_IDX_WIDTH+MSHR_IDX_WIDTH:0] noei_mshr_before_req_fifo;
 
   // reqqから出す内容を非同期的に読み出せるように保存しておくバッファ
   cache_req_t reqq_heads[NUM_OF_CB_READ_REQ+NUM_OF_CB_WRITE_REQ];
@@ -1360,7 +1374,7 @@ module Cache
   typedef struct packed {
     logic valid;
     logic [MSHR_IDX_WIDTH-1:0] mshr_idx;
-    logic [DW_IN_CL_IDX_WIDTH-1:0] dw_in_cl_idx;
+    logic [DB_IN_CL_IDX_WIDTH-1:0] db_in_cl_idx;
   } req_out_available_mshr_ents_t;
 
 
@@ -1373,7 +1387,7 @@ module Cache
     logic valid;
     req_out_from_e req_out_from;
     logic [MSHR_IDX_WIDTH-1:0] mshr_idx;
-    logic [DW_IN_CL_IDX_WIDTH-1:0] dw_in_cl_idx;
+    logic [DB_IN_CL_IDX_WIDTH-1:0] db_in_cl_idx;
 
     // wbb用パラメータ
     logic [WBB_BANK_IDX_WIDTH-1:0] wbb_bank_idx;
@@ -1392,7 +1406,7 @@ module Cache
     automatic logic [WBB_BANK_IDX_WIDTH-1:0] wbb_bank_idx = 0;
     automatic logic [WBB_INBANK_IDX_WIDTH-1:0] wbb_inbank_idx = 0;
     automatic logic [MSHR_IDX_WIDTH-1:0] mshr_idx = 0;
-    automatic logic [DW_IN_CL_IDX_WIDTH-1:0] dw_in_cl_idx = 0;
+    automatic logic [DB_IN_CL_IDX_WIDTH-1:0] db_in_cl_idx = 0;
 
 
     // 初期化
@@ -1417,12 +1431,12 @@ module Cache
 
 
       for (int unsigned i = 0; i < NUM_OF_MSHR; i++) begin
-        for (int unsigned j = 0; j < NUM_OF_DW_IN_CL; j++) begin
-          if(mshr_info[i].valid && mshr_info[i].state_per_dw[j] == BEFORE_REQUEST && mshr_before_req_pick_counter <NUM_OF_REQ_OUT)begin
+        for (int unsigned j = 0; j < NUM_OF_DB_IN_CL; j++) begin
+          if(mshr_info[i].valid && mshr_info[i].state_per_db[j] == BEFORE_REQUEST && mshr_before_req_pick_counter <NUM_OF_REQ_OUT)begin
             mshr_ents_to_req_out[mshr_before_req_pick_counter] = '{
                 valid: 1,
                 mshr_idx: MSHR_IDX_WIDTH'(i),
-                dw_in_cl_idx: DW_IN_CL_IDX_WIDTH'(j)
+                db_in_cl_idx: DB_IN_CL_IDX_WIDTH'(j)
             };
             mshr_before_req_pick_counter++;
           end
@@ -1449,7 +1463,7 @@ module Cache
               req_out_from: REQ_OUT_FROM_WBB,
               mshr_idx:
               0, // wbbからの読み込みは,内容を読み込んだあとでないとmshr_idxがわからないので0にする
-              dw_in_cl_idx: 0,
+              db_in_cl_idx: 0,
               wbb_bank_idx: wbb_bank_idx
           };
 
@@ -1462,12 +1476,12 @@ module Cache
           // mshrからcb_updatedにするために出すリクエスト準備.
 
           mshr_idx = mshr_ents_to_req_out[mshr_before_req_counter].mshr_idx;
-          dw_in_cl_idx = mshr_ents_to_req_out[mshr_before_req_counter].dw_in_cl_idx;
+          db_in_cl_idx = mshr_ents_to_req_out[mshr_before_req_counter].db_in_cl_idx;
           mshr_idx = mshr_ents_to_req_out[mshr_before_req_counter].mshr_idx;
-          dw_in_cl_idx = mshr_ents_to_req_out[mshr_before_req_counter].dw_in_cl_idx;
+          db_in_cl_idx = mshr_ents_to_req_out[mshr_before_req_counter].db_in_cl_idx;
 
           // req_out_mshr_idx_next[mshr_before_req_counter] = mshr_ents_to_req_out[mshr_before_req_counter].mshr_idx;
-          // req_out_dw_in_cl_idx_next[mshr_before_req_counter] = mshr_ents_to_req_out[mshr_before_req_counter].dw_in_cl_idx;
+          // req_out_db_in_cl_idx_next[mshr_before_req_counter] = mshr_ents_to_req_out[mshr_before_req_counter].db_in_cl_idx;
 
           // 出力するreq_outの作成
           req_out_from_mshr_next[i] = '{
@@ -1482,7 +1496,12 @@ module Cache
               cb_req_type: READ_REQ_FROM_UPPER,
               vaddr_dw_aligned: 0,  // paddr_validなのでvaddrは不要.
               paddr_valid: 1,
-              paddr_dw_aligned: mshr_info[mshr_idx].paddr_cl_aligned + dw_in_cl_idx * DW_SIZE,
+              paddr_dw_aligned:
+              mshr_info[mshr_idx].paddr_cl_aligned
+              +
+              db_in_cl_idx
+              *
+              DATA_BULK_SIZE,
               byte_in_dw_idx: 0,  // 必ずdwにalignされているので.
               satp: 0,  // paddrが判明されているので不要.
               data: 0
@@ -1492,7 +1511,7 @@ module Cache
               valid: 1,
               req_out_from: REQ_OUT_FROM_MSHR,
               mshr_idx: mshr_idx,
-              dw_in_cl_idx: dw_in_cl_idx,
+              db_in_cl_idx: db_in_cl_idx,
               wbb_bank_idx: 0
           };
 
@@ -1501,7 +1520,7 @@ module Cache
           mshr_update_to_during_request[i] = '{
               valid: 1,
               mshr_idx: mshr_idx,
-              dw_in_cl_idx: dw_in_cl_idx
+              db_in_cl_idx: db_in_cl_idx
           };
 
           mshr_before_req_counter++;
@@ -1549,13 +1568,13 @@ module Cache
           mshr_update_to_before_request[i] = '{
               valid: 1,
               mshr_idx: MSHR_IDX_WIDTH'(wbb_r_data_strc[wbb_bank_idx].id),
-              dw_in_cl_idx:
+              db_in_cl_idx:
               wbb_r_data_strc[
               wbb_bank_idx
               ].paddr_dw_aligned[
-              DW_IN_CL_IDX_MSB
+              DB_IN_CL_IDX_MSB
               :
-              DW_IN_CL_IDX_LSB
+              DB_IN_CL_IDX_LSB
               ]
           };
 
@@ -1571,7 +1590,7 @@ module Cache
           // mshr_update_to_during_request[i] = '{
           //     valid: 1,
           //     mshr_idx: req_out_stat[i].mshr_idx,
-          //     dw_in_cl_idx: req_out_stat[i].dw_in_cl_idx
+          //     db_in_cl_idx: req_out_stat[i].db_in_cl_idx
           // };
 
           // mshr_before_req_counter++;
@@ -1958,7 +1977,7 @@ module Cache
               paddr_cl_aligned: to_cl_aligned_paddr(cb_port.res_to_mshr[i].paddr_dw_aligned),
               set_idx: cb_port.res_to_mshr[i].paddr_dw_aligned[SET_IDX_MSB:SET_IDX_LSB],
               way_idx: 0,
-              state_per_dw: '{default: BEFORE_CB_ALLOCATION},
+              state_per_db: '{default: BEFORE_CB_ALLOCATION},
               paddr_cl_aligned_prev: 0
           };
           is_new_mshr[new_mshr_info_idx[i]] = 1;
@@ -2269,8 +2288,8 @@ module Cache
 
     // mshrから(write_back)
     for (int unsigned mshr_idx = 0; mshr_idx < NUM_OF_MSHR; mshr_idx++) begin
-      for (int unsigned dw_in_cl_idx = 0; dw_in_cl_idx < NUM_OF_DW_IN_CL; dw_in_cl_idx++) begin
-        if (mshr_info[mshr_idx].valid && mshr_info[mshr_idx].state_per_dw[dw_in_cl_idx] == BEFORE_WRITE_BACK) begin
+      for (int unsigned db_in_cl_idx = 0; db_in_cl_idx < NUM_OF_DB_IN_CL; db_in_cl_idx++) begin
+        if (mshr_info[mshr_idx].valid && mshr_info[mshr_idx].state_per_db[db_in_cl_idx] == BEFORE_WRITE_BACK) begin
           from_where = FROM_MSHR_WB;
         end
       end
@@ -2324,10 +2343,10 @@ module Cache
           write_req_to_cb_counter = 0;
           for (int unsigned mshr_idx = 0; mshr_idx < NUM_OF_MSHR; mshr_idx++) begin
             for (
-                int unsigned dw_in_cl_idx = 0; dw_in_cl_idx < NUM_OF_DW_IN_CL; dw_in_cl_idx++
+                int unsigned db_in_cl_idx = 0; db_in_cl_idx < NUM_OF_DB_IN_CL; db_in_cl_idx++
             ) begin
               if (mshr_info[mshr_idx].valid) begin
-                if (mshr_info[mshr_idx].state_per_dw[dw_in_cl_idx] == BEFORE_WRITE_BACK && read_req_to_cb_counter<NUM_OF_CB_READ_REQ) begin
+                if (mshr_info[mshr_idx].state_per_db[db_in_cl_idx] == BEFORE_WRITE_BACK && read_req_to_cb_counter<NUM_OF_CB_READ_REQ) begin
                   // availqにwrite-back用のread命令を詰める.
                   // write_backするときにはすでにpaddrのcb_infoは新しいpaddrに変更されているので、
                   // paddr_cl_aligned_prevは用いない.その代わり,idにmshr_idxを入れて、そのidを用いてwbbでどのpaddrに対する
@@ -2344,18 +2363,18 @@ module Cache
                       paddr_dw_aligned:
                       mshr_info[mshr_idx].paddr_cl_aligned_prev
                       +
-                      dw_in_cl_idx
+                      db_in_cl_idx
                       *
-                      DW_SIZE,
+                      DATA_BULK_SIZE,
                       byte_in_dw_idx: 0,  // write_backはdw単位の為0.
                       satp: 0,
                       data: 0
                   };
-                  // state_per_dwのアップデート.
+                  // state_per_dbのアップデート.
                   mshr_update_to_during_wb[read_req_to_cb_counter] = '{
                       valid: 1,
                       mshr_idx: MSHR_IDX_WIDTH'(mshr_idx),
-                      dw_in_cl_idx: DW_IN_CL_IDX_WIDTH'(dw_in_cl_idx)
+                      db_in_cl_idx: DB_IN_CL_IDX_WIDTH'(db_in_cl_idx)
                   };
                   read_req_to_cb_counter++;
                 end
@@ -2813,7 +2832,7 @@ module Cache
 
 
   // ---------------------------------------------------------------------------------------------------------
-  // state_per_dwの更新
+  // state_per_dbの更新
   // --------------------------------------------------------------------------------------------------------
   always_comb begin
     automatic logic is_all_updated = 1;
@@ -2823,35 +2842,35 @@ module Cache
     for (int unsigned i = 0; i < NUM_OF_CB_READ_REQ + NUM_OF_CB_WRITE_REQ; i++) begin
       if (cb_port.mshr_new_state[i].valid) begin
         // if (CACHE_CAT == 3) begin
-        //   $display("mshr_new_state[%d]   paddr_cl_aligned:%h   dw_in_cl_idx:%d   state_per_dw:%s",
+        //   $display("mshr_new_state[%d]   paddr_cl_aligned:%h   db_in_cl_idx:%d   state_per_db:%s",
         //            i, cb_port.mshr_new_state[i].paddr_cl_aligned,
-        //            cb_port.mshr_new_state[i].dw_in_cl_idx,
-        //            cb_port.mshr_new_state[i].state_per_dw.name());
+        //            cb_port.mshr_new_state[i].db_in_cl_idx,
+        //            cb_port.mshr_new_state[i].state_per_db.name());
         // end
-        // if( cb_port.mshr_new_state[i].valid && cb_port.mshr_new_state[i].paddr_cl_aligned == 0 && cb_port.mshr_new_state[i].dw_in_cl_idx == 0)begin
+        // if( cb_port.mshr_new_state[i].valid && cb_port.mshr_new_state[i].paddr_cl_aligned == 0 && cb_port.mshr_new_state[i].db_in_cl_idx == 0)begin
         //   // dump_mshr_info();
         // end
         for (int unsigned mshr_idx = 0; mshr_idx < NUM_OF_MSHR; mshr_idx++) begin
           if(mshr_info[mshr_idx].valid && cb_port.mshr_new_state[i].paddr_cl_aligned == mshr_info[mshr_idx].paddr_cl_aligned)begin
 
-            // state_per_dwで送られてくる値に更新.
-            // mshr_next[mshr_idx].state_per_dw[cb_port.mshr_new_state[i].dw_in_cl_idx] = cb_port.mshr_new_state[i].state_per_dw;
+            // state_per_dbで送られてくる値に更新.
+            // mshr_next[mshr_idx].state_per_db[cb_port.mshr_new_state[i].db_in_cl_idx] = cb_port.mshr_new_state[i].state_per_db;
 
-            if (cb_port.mshr_new_state[i].state_per_dw == DURING_WRITE_BACK) begin
-              // $display("mshr_new_state is DURING_WRITE_BACK    mshr_idx:%d    dw_in_cl_idx:%d\n",
-              //          mshr_idx, cb_port.mshr_new_state[i].dw_in_cl_idx);
+            if (cb_port.mshr_new_state[i].state_per_db == DURING_WRITE_BACK) begin
+              // $display("mshr_new_state is DURING_WRITE_BACK    mshr_idx:%d    db_in_cl_idx:%d\n",
+              //          mshr_idx, cb_port.mshr_new_state[i].db_in_cl_idx);
               /* mshr_update_to_during_wb[i] = '{
                   valid: 1,
                   mshr_idx: MSHR_IDX_WIDTH'(mshr_idx),
-                  dw_in_cl_idx: cb_port.mshr_new_state[i].dw_in_cl_idx
+                  db_in_cl_idx: cb_port.mshr_new_state[i].db_in_cl_idx
               }; */
-            end else if (cb_port.mshr_new_state[i].state_per_dw == CB_UPDATED) begin
-              // $display("mshr_new_state is CB_UPDATED    mshr_idx:%d    dw_in_cl_idx:%d\n",
-              //          mshr_idx, cb_port.mshr_new_state[i].dw_in_cl_idx);
+            end else if (cb_port.mshr_new_state[i].state_per_db == CB_UPDATED) begin
+              // $display("mshr_new_state is CB_UPDATED    mshr_idx:%d    db_in_cl_idx:%d\n",
+              //          mshr_idx, cb_port.mshr_new_state[i].db_in_cl_idx);
               mshr_update_to_cb_updated[i] = '{
                   valid: 1,
                   mshr_idx: MSHR_IDX_WIDTH'(mshr_idx),
-                  dw_in_cl_idx: cb_port.mshr_new_state[i].dw_in_cl_idx
+                  db_in_cl_idx: cb_port.mshr_new_state[i].db_in_cl_idx
               };
             end
 
@@ -2920,7 +2939,7 @@ module Cache
         end
       end else begin
         // allocateに失敗した場合,状態を戻す.
-        // mshr_next[cb_port.allocate_res.mshr_idx].state_per_dw = '{default: BEFORE_CB_ALLOCATION};
+        // mshr_next[cb_port.allocate_res.mshr_idx].state_per_db = '{default: BEFORE_CB_ALLOCATION};
         mshr_entire_update_to_before_cb_alloc = '{
             valid: 1,
             mshr_idx: cb_port.allocate_res.mshr_idx
@@ -2936,14 +2955,14 @@ module Cache
     mshr_entire_update_to_during_cb_alloc = '{default: 0};
     cb_port.allocate_req = '{default: 0};
     for (int unsigned i = 0; i < NUM_OF_MSHR; i++) begin
-      if (mshr_info[i].valid && mshr_info[i].state_per_dw[0] == BEFORE_CB_ALLOCATION) begin
+      if (mshr_info[i].valid && mshr_info[i].state_per_db[0] == BEFORE_CB_ALLOCATION) begin
         cb_port.allocate_req = '{
             valid: 1,
             paddr_cl_aligned: mshr_info[i].paddr_cl_aligned,
             mshr_idx: MSHR_IDX_WIDTH'(i),
             set_idx: mshr_info[i].set_idx
         };
-        // mshr_next[i].state_per_dw = '{default: DURING_CB_ALLOCATION};
+        // mshr_next[i].state_per_db = '{default: DURING_CB_ALLOCATION};
         mshr_entire_update_to_during_cb_alloc = '{valid: 1, mshr_idx: MSHR_IDX_WIDTH'(i)};
         break;
       end
@@ -2966,8 +2985,8 @@ module Cache
       automatic logic is_all_cb_updated = 1;
       if (mshr_info[i].valid) begin
         // すべてがcb_updatedかを調べる
-        for (int unsigned j = 0; j < NUM_OF_DW_IN_CL; j++) begin
-          if (mshr_info[i].state_per_dw[j] != CB_UPDATED) begin
+        for (int unsigned j = 0; j < NUM_OF_DB_IN_CL; j++) begin
+          if (mshr_info[i].state_per_db[j] != CB_UPDATED) begin
             is_all_cb_updated = 0;
           end
         end
@@ -3017,7 +3036,7 @@ module Cache
     logic [PADDR_WIDTH-1:0] paddr_cl_aligned;
     logic [SET_IDX_WIDTH-1:0] set_idx;
     logic [WAY_IDX_WIDTH-1:0] way_idx;
-    state_per_dw_t [NUM_OF_DW_IN_CL-1:0] state_per_dw;
+    state_per_db_t [NUM_OF_DB_IN_CL-1:0] state_per_db;
   } invalidate_buf_t;
 
   // invalidate_buf本体
@@ -3040,7 +3059,7 @@ module Cache
     logic valid;
     logic [MSHR_IDX_WIDTH-1:0] ib_idx;
     logic [PADDR_WIDTH-1:0] paddr_cl_aligned;
-    state_per_dw_t state_per_dw;  // すべてのdwで共通.
+    state_per_db_t state_per_db;  // すべてのdwで共通.
   } invalidate_buf_update_t;
 
   // paddr_cl_aligned の取得によるinvalidate_bufの更新
@@ -3053,7 +3072,7 @@ module Cache
   typedef struct packed {
     logic valid;
     logic [MSHR_IDX_WIDTH-1:0] ib_idx;
-    logic [DW_IN_CL_IDX_WIDTH-1:0] dw_in_cl_idx;
+    logic [DB_IN_CL_IDX_WIDTH-1:0] db_in_cl_idx;
   } invalidate_buf_update_state_t;
   invalidate_buf_update_entire_state_t ib_update_entire_to_during_cb_alloc;
   invalidate_buf_update_state_t ib_update_to_during_wb[NUM_OF_CB_READ_REQ];
@@ -3085,7 +3104,7 @@ module Cache
     //
     cache_state_next = cache_state;
 
-    ib_update_paddr = '{default: 0, state_per_dw: BEFORE_WRITE_BACK};
+    ib_update_paddr = '{default: 0, state_per_db: BEFORE_WRITE_BACK};
 
     // ibの状態更新
     ib_update_entire_to_during_cb_alloc = '{default: 0};
@@ -3164,7 +3183,7 @@ module Cache
             valid: 1,
             ib_idx: cb_port.invalidate_get_info_res.invalidate_buf_idx,
             paddr_cl_aligned: cb_port.invalidate_get_info_res.paddr_cl_aligned,
-            state_per_dw:
+            state_per_db:
             cb_port.invalidate_get_info_res.dirty
             ?
             BEFORE_WRITE_BACK
@@ -3177,7 +3196,7 @@ module Cache
       // cb_port.に情報のリクエスト
       // 情報をリクエスト中のときの状態は DURING_CB_ALLOCATION を使う.
       for (int unsigned i = 0; i < NUM_OF_MSHR; i++) begin
-        if(invalidate_buf[i].valid && invalidate_buf[i].state_per_dw[0] == BEFORE_CB_ALLOCATION )begin
+        if(invalidate_buf[i].valid && invalidate_buf[i].state_per_db[0] == BEFORE_CB_ALLOCATION )begin
           // cb_portへ
           cb_port.invalidate_get_info_req = '{
               valid: 1,
@@ -3194,8 +3213,8 @@ module Cache
 
       read_req_to_cb_counter = 0;
       for (int unsigned ib_idx = 0; ib_idx < NUM_OF_MSHR; ib_idx++) begin
-        for (int unsigned dw_in_cl_idx = 0; dw_in_cl_idx < NUM_OF_DW_IN_CL; dw_in_cl_idx++) begin
-          if (invalidate_buf[ib_idx].state_per_dw[dw_in_cl_idx] == BEFORE_WRITE_BACK && read_req_to_cb_counter < NUM_OF_CB_READ_REQ) begin
+        for (int unsigned db_in_cl_idx = 0; db_in_cl_idx < NUM_OF_DB_IN_CL; db_in_cl_idx++) begin
+          if (invalidate_buf[ib_idx].state_per_db[db_in_cl_idx] == BEFORE_WRITE_BACK && read_req_to_cb_counter < NUM_OF_CB_READ_REQ) begin
             read_req_from_ib[read_req_to_cb_counter] = '{
                 valid: 1,
                 id:
@@ -3206,7 +3225,7 @@ module Cache
                 cb_req_type: READ_WRITE_BACK,
                 vaddr_dw_aligned: 0,
                 paddr_valid: 1,
-                paddr_dw_aligned: invalidate_buf[ib_idx].paddr_cl_aligned + dw_in_cl_idx * 8,
+                paddr_dw_aligned: invalidate_buf[ib_idx].paddr_cl_aligned + db_in_cl_idx * 8,
                 byte_in_dw_idx: 0,
                 satp: 0,
                 data: 0
@@ -3214,7 +3233,7 @@ module Cache
             ib_update_to_during_wb[read_req_to_cb_counter] = '{
                 valid: 1,
                 ib_idx: MSHR_IDX_WIDTH'(ib_idx),
-                dw_in_cl_idx: DW_IN_CL_IDX_WIDTH'(dw_in_cl_idx)
+                db_in_cl_idx: DB_IN_CL_IDX_WIDTH'(db_in_cl_idx)
             };
             read_req_to_cb_counter++;
           end
@@ -3228,8 +3247,8 @@ module Cache
         has_written_back_all = 0;
         for (int unsigned i = 0; i < NUM_OF_MSHR; i++) begin
           has_written_back_all = 1;
-          for (int unsigned j = 0; j < NUM_OF_DW_IN_CL; j++) begin
-            if (invalidate_buf[i].state_per_dw[j] != BEFORE_REQUEST) begin
+          for (int unsigned j = 0; j < NUM_OF_DB_IN_CL; j++) begin
+            if (invalidate_buf[i].state_per_db[j] != BEFORE_REQUEST) begin
               has_written_back_all = 0;
             end
           end
@@ -3295,7 +3314,7 @@ module Cache
             paddr_cl_aligned: 0,
             set_idx: new_ib_ent.set_idx,
             way_idx: new_ib_ent.way_idx,
-            state_per_dw: '{default: BEFORE_CB_ALLOCATION}
+            state_per_db: '{default: BEFORE_CB_ALLOCATION}
         };
       end
 
@@ -3307,14 +3326,14 @@ module Cache
       // paddr_cl_alignedの取得による更新,及びdirtyならBEFORE_WRITE_BACKに,そうでないならBEFORE_REQUESTに状態を更新.
       if (ib_update_paddr.valid) begin
         invalidate_buf[ib_update_paddr.ib_idx].paddr_cl_aligned <= ib_update_paddr.paddr_cl_aligned;
-        invalidate_buf[ib_update_paddr.ib_idx].state_per_dw <= '{
-            default: ib_update_paddr.state_per_dw
+        invalidate_buf[ib_update_paddr.ib_idx].state_per_db <= '{
+            default: ib_update_paddr.state_per_db
         };
       end
 
       // BEFORE_CB_ALLOCATION => DURING_CB_ALLOCATION
       if (ib_update_entire_to_during_cb_alloc.valid) begin
-        invalidate_buf[ib_update_entire_to_during_cb_alloc.ib_idx].state_per_dw <= '{
+        invalidate_buf[ib_update_entire_to_during_cb_alloc.ib_idx].state_per_db <= '{
             default: DURING_CB_ALLOCATION
         };
       end
@@ -3322,7 +3341,7 @@ module Cache
       // BEFORE_WRITE_BACK => DURING_WRITE_BACK
       for (int unsigned i = 0; i < NUM_OF_CB_READ_REQ; i++) begin
         if (ib_update_to_during_wb[i].valid) begin
-          invalidate_buf[ib_update_to_during_wb[i].ib_idx].state_per_dw[ib_update_to_during_wb[i].dw_in_cl_idx] <= DURING_WRITE_BACK;
+          invalidate_buf[ib_update_to_during_wb[i].ib_idx].state_per_db[ib_update_to_during_wb[i].db_in_cl_idx] <= DURING_WRITE_BACK;
         end
       end
 
@@ -3330,7 +3349,7 @@ module Cache
       // DURING_WRITE_BACK => BEFORE_REQUEST
       for (int unsigned i = 0; i < NUM_OF_REQ_OUT; i++) begin
         if (mshr_update_to_before_request[i].valid) begin
-          invalidate_buf[mshr_update_to_before_request[i].mshr_idx].state_per_dw[mshr_update_to_before_request[i].dw_in_cl_idx] <= BEFORE_REQUEST;
+          invalidate_buf[mshr_update_to_before_request[i].mshr_idx].state_per_db[mshr_update_to_before_request[i].db_in_cl_idx] <= BEFORE_REQUEST;
         end
       end
 
@@ -3585,57 +3604,57 @@ module Cache
       // 状態更新
       // => BEFORE_CB_ALLOCATION
       if (mshr_entire_update_to_before_cb_alloc.valid) begin
-        for (int unsigned i = 0; i < NUM_OF_DW_IN_CL; i++) begin
-          mshr_info[mshr_entire_update_to_before_cb_alloc.mshr_idx].state_per_dw[i] <= BEFORE_CB_ALLOCATION;
+        for (int unsigned i = 0; i < NUM_OF_DB_IN_CL; i++) begin
+          mshr_info[mshr_entire_update_to_before_cb_alloc.mshr_idx].state_per_db[i] <= BEFORE_CB_ALLOCATION;
         end
       end
 
       // BEFORE_CB_ALLOCATION => DURING_CB_ALLOCATION
       if (mshr_entire_update_to_during_cb_alloc.valid) begin
-        for (int unsigned i = 0; i < NUM_OF_DW_IN_CL; i++) begin
-          mshr_info[mshr_entire_update_to_during_cb_alloc.mshr_idx].state_per_dw[i] <= DURING_CB_ALLOCATION;
+        for (int unsigned i = 0; i < NUM_OF_DB_IN_CL; i++) begin
+          mshr_info[mshr_entire_update_to_during_cb_alloc.mshr_idx].state_per_db[i] <= DURING_CB_ALLOCATION;
         end
       end
 
       // DURING_CB_ALLOCATION => BEFORE_WRITE_BACK
       if (mshr_entire_update_to_before_wb.valid) begin
-        for (int unsigned i = 0; i < NUM_OF_DW_IN_CL; i++) begin
-          mshr_info[mshr_entire_update_to_before_wb.mshr_idx].state_per_dw[i] <= BEFORE_WRITE_BACK;
+        for (int unsigned i = 0; i < NUM_OF_DB_IN_CL; i++) begin
+          mshr_info[mshr_entire_update_to_before_wb.mshr_idx].state_per_db[i] <= BEFORE_WRITE_BACK;
         end
       end
 
       // BEFORE_WRITE_BACK => DURING_WRITE_BACK
       for (int unsigned i = 0; i < NUM_OF_CB_READ_REQ + NUM_OF_CB_WRITE_REQ; i++) begin
         if (mshr_update_to_during_wb[i].valid) begin
-          mshr_info[mshr_update_to_during_wb[i].mshr_idx].state_per_dw[mshr_update_to_during_wb[i].dw_in_cl_idx] <= DURING_WRITE_BACK;
+          mshr_info[mshr_update_to_during_wb[i].mshr_idx].state_per_db[mshr_update_to_during_wb[i].db_in_cl_idx] <= DURING_WRITE_BACK;
         end
       end
 
       // DURING_CB_ALLOCATION => BEFORE_REQUEST 
       if (mshr_entire_update_to_before_request.valid) begin
         for (int unsigned i = 0; i < NUM_OF_DW_IN_CL; i++) begin
-          mshr_info[mshr_entire_update_to_before_request.mshr_idx].state_per_dw[i] <= BEFORE_REQUEST;
+          mshr_info[mshr_entire_update_to_before_request.mshr_idx].state_per_db[i] <= BEFORE_REQUEST;
         end
       end
 
       // DURING_WRITE_BACK => BEFORE_REQUEST
       for (int unsigned i = 0; i < NUM_OF_REQ_OUT; i++) begin
         if (mshr_update_to_before_request[i].valid) begin
-          mshr_info[mshr_update_to_before_request[i].mshr_idx].state_per_dw[mshr_update_to_before_request[i].dw_in_cl_idx] <= BEFORE_REQUEST;
+          mshr_info[mshr_update_to_before_request[i].mshr_idx].state_per_db[mshr_update_to_before_request[i].db_in_cl_idx] <= BEFORE_REQUEST;
         end
       end
 
       // BEFORE_REQUEST => DURING_REQUEST
       for (int unsigned i = 0; i < NUM_OF_REQ_OUT; i++) begin
         if (mshr_update_to_during_request[i].valid) begin
-          mshr_info[mshr_update_to_during_request[i].mshr_idx].state_per_dw[mshr_update_to_during_request[i].dw_in_cl_idx] <= DURING_REQUEST;
+          mshr_info[mshr_update_to_during_request[i].mshr_idx].state_per_db[mshr_update_to_during_request[i].db_in_cl_idx] <= DURING_REQUEST;
         end
       end
 
       // DURING_REQUEST => CB_UPDATED
       for (int unsigned i = 0; i < NUM_OF_CB_READ_REQ + NUM_OF_CB_WRITE_REQ; i++) begin
         if (mshr_update_to_cb_updated[i].valid) begin
-          mshr_info[mshr_update_to_cb_updated[i].mshr_idx].state_per_dw[mshr_update_to_cb_updated[i].dw_in_cl_idx] <= CB_UPDATED;
+          mshr_info[mshr_update_to_cb_updated[i].mshr_idx].state_per_db[mshr_update_to_cb_updated[i].db_in_cl_idx] <= CB_UPDATED;
         end
       end
 
@@ -3733,7 +3752,7 @@ module Cache
         dw_states = "";
         for (j = 0; j < NUM_OF_DW_IN_CL; j++) begin
           if (j != 0) dw_states = {dw_states, ", "};
-          dw_states = {dw_states, $sformatf("[%0d]=%s", j, mshr_info[i].state_per_dw[j].name())};
+          dw_states = {dw_states, $sformatf("[%0d]=%s", j, mshr_info[i].state_per_db[j].name())};
         end
 
         $display("mshr_info[%0d]:", i);
@@ -3745,7 +3764,7 @@ module Cache
         $display("  reqq_rp              = %0d", mshr_info_reqq[i].reqq_rp);
         $display("  reqq_wp              = %0d", mshr_info_reqq[i].reqq_wp);
         $display("  noei_reqq            = %0d", mshr_info_reqq[i].noei_reqq);
-        $display("  state_per_dw         = { %s }", dw_states);
+        $display("  state_per_db         = { %s }", dw_states);
       end
       $display("====================================");
     end
@@ -4196,7 +4215,7 @@ module Cache
         dw_states = "";
         for (int unsigned j = 0; j < NUM_OF_DW_IN_CL; j++) begin
           if (j != 0) dw_states = {dw_states, ", "};
-          dw_states = {dw_states, $sformatf("[%0d]=%s", j, mshr_info[i].state_per_dw[j].name())};
+          dw_states = {dw_states, $sformatf("[%0d]=%s", j, mshr_info[i].state_per_db[j].name())};
         end
 
         $fdisplay(
@@ -4234,7 +4253,7 @@ module Cache
         for (int unsigned j = 0; j < NUM_OF_DW_IN_CL; j++) begin
           if (j != 0) ib_states = {ib_states, ", "};
           ib_states = {
-            ib_states, $sformatf("[%0d]=%s", j, invalidate_buf[i].state_per_dw[j].name())
+            ib_states, $sformatf("[%0d]=%s", j, invalidate_buf[i].state_per_db[j].name())
           };
         end
 
@@ -4365,7 +4384,7 @@ module Cache
       //       fp,
       //       "write_buf[%0d]: valid=%0b req_policy=%s cb_req_type=%s tag=0x%0h dw_idx=%0d byte_idx=%0d set=%0d way=%0d data=0x%016h",
       //       i, write_buf[i].valid, write_buf[i].req_policy.name(), write_buf[i].cb_req_type.name(),
-      //       write_buf[i].tag, write_buf[i].dw_in_cl_idx, write_buf[i].byte_in_dw_idx,
+      //       write_buf[i].tag, write_buf[i].db_in_cl_idx, write_buf[i].byte_in_dw_idx,
       //       write_buf[i].set_idx, write_buf[i].way_idx, write_buf[i].data);
       // end
 
@@ -4374,8 +4393,8 @@ module Cache
       //   cache_periodic_log_dump_res(fp, "cb.res_to_tmb", i, cb_port.res_to_tmb[i]);
       //   $fdisplay(fp, "cb.mshr_new_state[%0d]: valid=%0b paddr_cl=0x%0h dw_idx=%0d state=%s", i,
       //             cb_port.mshr_new_state[i].valid, cb_port.mshr_new_state[i].paddr_cl_aligned,
-      //             cb_port.mshr_new_state[i].dw_in_cl_idx,
-      //             cb_port.mshr_new_state[i].state_per_dw.name());
+      //             cb_port.mshr_new_state[i].db_in_cl_idx,
+      //             cb_port.mshr_new_state[i].state_per_db.name());
       // end
 
       $fdisplay(fp, "");

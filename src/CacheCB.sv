@@ -70,6 +70,12 @@ module CacheCB
     parameter int unsigned REQ_TO_TLB   = NUM_OF_CB_READ_REQ + NUM_OF_CB_WRITE_REQ,
     parameter int unsigned RES_FROM_TLB = NUM_OF_CB_READ_REQ + NUM_OF_CB_WRITE_REQ,
 
+
+    // reqのデータサイズを64bitと128bitで切り返る.
+    parameter type cache_req_t = cache_req64_t,
+    parameter type cache_res_t = cache_res64_t,
+    parameter int unsigned DATA_BULK_SIZE = 64,
+
     parameter int unsigned CACHE_CAT = 0
 ) (
     input logic clock,
@@ -101,33 +107,46 @@ module CacheCB
   // write_bufからの書き込み時に更新する.あと,allocate_req用
   localparam int unsigned NUM_OF_CB_INFO_WRITE_PORT = NUM_OF_CB_WRITE_REQ;
 
-  localparam int unsigned NUM_OF_DW_IN_CL = CL_SIZE / DW_SIZE;
-  localparam int unsigned CACHE_RAM_IDX_WIDTH = $clog2(NUM_OF_SETS) + $clog2(NUM_OF_DW_IN_CL);
+  // localparam int unsigned NUM_OF_DW_IN_CL = CL_SIZE / DW_SIZE;
+  // localparam int unsigned CACHE_RAM_IDX_WIDTH = $clog2(NUM_OF_SETS) + $clog2(NUM_OF_DW_IN_CL);
+
+  localparam int unsigned NUM_OF_DB_IN_CL = CL_SIZE / DATA_BULK_SIZE;
+  localparam int unsigned CACHE_RAM_IDX_WIDTH = $clog2(NUM_OF_SETS) + $clog2(NUM_OF_DB_IN_CL);
 
 
   // ------------------------------------------------------------
   // 物理アドレスの分解用パラメータ
   // ------------------------------------------------------------
 
-  // DW_OFFSET
-  localparam int unsigned DW_OFFSET_WIDTH = $clog2(DW_SIZE);
-  localparam int unsigned DW_OFFSET_MSB = DW_OFFSET_WIDTH - 1;
-  localparam int unsigned DW_OFFSET_LSB = 0;
+  // // DW_OFFSET
+  // localparam int unsigned DW_OFFSET_WIDTH = $clog2(DW_SIZE);
+  // localparam int unsigned DW_OFFSET_MSB = DW_OFFSET_WIDTH - 1;
+  // localparam int unsigned DW_OFFSET_LSB = 0;
+
+  // // DW_IN_CL_IDX
+  // localparam int unsigned DW_IN_CL_IDX_WIDTH = $clog2(NUM_OF_DW_IN_CL);
+  // localparam int unsigned DW_IN_CL_IDX_MSB = DW_IN_CL_IDX_WIDTH + DW_OFFSET_WIDTH - 1;
+  // localparam int unsigned DW_IN_CL_IDX_LSB = DW_OFFSET_WIDTH;
+
+
+  localparam int unsigned DB_OFFSET_WIDTH = $clog2(DATA_BULK_SIZE);
+  localparam int unsigned DB_OFFSET_MSB = DB_OFFSET_WIDTH - 1;
+  localparam int unsigned DB_OFFSET_LSB = 0;
 
   // DW_IN_CL_IDX
-  localparam int unsigned DW_IN_CL_IDX_WIDTH = $clog2(NUM_OF_DW_IN_CL);
-  localparam int unsigned DW_IN_CL_IDX_MSB = DW_IN_CL_IDX_WIDTH + DW_OFFSET_WIDTH - 1;
-  localparam int unsigned DW_IN_CL_IDX_LSB = DW_OFFSET_WIDTH;
+  localparam int unsigned DB_IN_CL_IDX_WIDTH = $clog2(NUM_OF_DB_IN_CL);
+  localparam int unsigned DB_IN_CL_IDX_MSB = DB_IN_CL_IDX_WIDTH + DB_OFFSET_WIDTH - 1;
+  localparam int unsigned DB_IN_CL_IDX_LSB = DB_OFFSET_WIDTH;
 
   // SET_IDX
   localparam int unsigned SET_IDX_WIDTH = $clog2(NUM_OF_SETS);
-  localparam int unsigned SET_IDX_MSB = SET_IDX_WIDTH + DW_IN_CL_IDX_WIDTH + DW_OFFSET_WIDTH - 1;
-  localparam int unsigned SET_IDX_LSB = DW_IN_CL_IDX_WIDTH + DW_OFFSET_WIDTH;
+  localparam int unsigned SET_IDX_MSB = SET_IDX_WIDTH + DB_IN_CL_IDX_WIDTH + DB_OFFSET_WIDTH - 1;
+  localparam int unsigned SET_IDX_LSB = DB_IN_CL_IDX_WIDTH + DB_OFFSET_WIDTH;
 
   // TAG
-  localparam int unsigned TAG_WIDTH = PADDR_WIDTH - SET_IDX_WIDTH - DW_IN_CL_IDX_WIDTH - DW_OFFSET_WIDTH;
+  localparam int unsigned TAG_WIDTH = PADDR_WIDTH - SET_IDX_WIDTH - DB_IN_CL_IDX_WIDTH - DB_OFFSET_WIDTH;
   localparam int unsigned TAG_MSB = PADDR_WIDTH - 1;
-  localparam int unsigned TAG_LSB = SET_IDX_WIDTH + DW_IN_CL_IDX_WIDTH + DW_OFFSET_WIDTH;
+  localparam int unsigned TAG_LSB = SET_IDX_WIDTH + DB_IN_CL_IDX_WIDTH + DB_OFFSET_WIDTH;
 
   // localparam int unsigned WAY_IDX_WIDTH = $clog2(NUM_OF_WAYS);
   localparam int unsigned WAY_IDX_WIDTH = NUM_OF_WAYS == 1 ? 1 : $clog2(NUM_OF_WAYS);
@@ -253,29 +272,29 @@ module CacheCB
   // cb_data
   // ----------------------------------------------------------------------------------------------
   // 幅が8Byte * 深さがNUM_OF_SETS*NUM_OF_DW_IN_CL の 2R+1W のramを NUM_OF_WAYS だけ用意する.
-  // cb[way_idx][set_idx*NUM_OF_DW_IN_CL+dw_in_cl_idx] でアクセスする.
+  // cb[way_idx][set_idx*NUM_OF_DW_IN_CL+db_in_cl_idx] でアクセスする.
 
   logic cb_data_r_en[NUM_OF_CB_READ_REQ];
-  logic [SET_IDX_WIDTH+DW_IN_CL_IDX_WIDTH-1:0] cb_data_r_ram_idx[NUM_OF_CB_READ_REQ];
-  logic [DW_SIZE*8-1:0] cb_data_r_data[NUM_OF_WAYS][NUM_OF_CB_READ_REQ];
+  logic [SET_IDX_WIDTH+DB_IN_CL_IDX_WIDTH-1:0] cb_data_r_ram_idx[NUM_OF_CB_READ_REQ];
+  logic [DATA_BULK_SIZE*8-1:0] cb_data_r_data[NUM_OF_WAYS][NUM_OF_CB_READ_REQ];
 
   logic cb_data_w_en[NUM_OF_WAYS][NUM_OF_CB_WRITE_REQ];
-  logic [SET_IDX_WIDTH+DW_IN_CL_IDX_WIDTH-1:0] cb_data_w_ram_idx[NUM_OF_WAYS][NUM_OF_CB_WRITE_REQ];
-  logic [DW_SIZE*8-1:0] cb_data_w_data[NUM_OF_WAYS][NUM_OF_CB_WRITE_REQ];
-  logic [DW_SIZE-1:0] cb_data_w_mask[NUM_OF_WAYS][NUM_OF_CB_WRITE_REQ];
+  logic [SET_IDX_WIDTH+DB_IN_CL_IDX_WIDTH-1:0] cb_data_w_ram_idx[NUM_OF_WAYS][NUM_OF_CB_WRITE_REQ];
+  logic [DATA_BULK_SIZE*8-1:0] cb_data_w_data[NUM_OF_WAYS][NUM_OF_CB_WRITE_REQ];
+  logic [DATA_BULK_SIZE-1:0] cb_data_w_mask[NUM_OF_WAYS][NUM_OF_CB_WRITE_REQ];
 
   genvar cb_gen_way_idx;
   generate
     for (cb_gen_way_idx = 0; cb_gen_way_idx < NUM_OF_WAYS; cb_gen_way_idx++) begin
       LVTRAM_MASKED #(
-          .RAM_WIDTH(DW_SIZE * 8),
-          .RAM_DEPTH(NUM_OF_SETS * NUM_OF_DW_IN_CL),
+          .RAM_WIDTH(DATA_BULK_SIZE * 8),
+          .RAM_DEPTH(NUM_OF_SETS * NUM_OF_DB_IN_CL),
           .NUM_OF_READ_PORT(NUM_OF_CB_READ_REQ),
           .NUM_OF_WRITE_PORT(NUM_OF_CB_WRITE_REQ)
       ) cb_data (
           .clock(clock),
           .reset(reset),
-          .r_en(cb_data_r_en),
+          DB_SIZE.r_en(cb_data_r_en),
           .r_ram_idx(cb_data_r_ram_idx),
           .r_data(cb_data_r_data[cb_gen_way_idx]),
           .w_en(cb_data_w_en[cb_gen_way_idx]),
@@ -336,8 +355,8 @@ module CacheCB
     cb_req_type_e cb_req_type;
 
     logic [TAG_WIDTH-1:0] tag;
-    logic [DW_IN_CL_IDX_WIDTH-1:0] dw_in_cl_idx;
-    logic [$clog2(DW_SIZE)-1:0] byte_in_dw_idx;
+    logic [DB_IN_CL_IDX_WIDTH-1:0] db_in_cl_idx;
+    logic [$clog2(DATA_BULK_SIZE)-1:0] byte_in_dw_idx;
 
     logic [SET_IDX_WIDTH-1:0] set_idx;
     logic [WAY_IDX_WIDTH-1:0] way_idx;
@@ -398,11 +417,6 @@ module CacheCB
   function automatic logic [PADDR_WIDTH-1:0] to_cl_aligned_paddr(
       input logic [PADDR_WIDTH-1:0] original_paddr);
     return {original_paddr[PADDR_WIDTH-1:CL_OFFSET_WIDTH], CL_OFFSET_WIDTH'(1'b0)};
-  endfunction
-
-  function automatic logic [PADDR_WIDTH-1:0] to_dw_aligned_paddr(
-      input logic [PADDR_WIDTH-1:0] original_paddr);
-    return {original_paddr[PADDR_WIDTH-1:$clog2(DW_SIZE)], $clog2(DW_SIZE)'(1'b0)};
   endfunction
 
 
@@ -485,8 +499,8 @@ module CacheCB
         cb_data_r_en[i] = 1;
         // cb_data_r_ram_idx[i] = CACHE_RAM_IDX_WIDTH'(cb_port.read_req[i].paddr_dw_aligned[SET_IDX_MSB:SET_IDX_LSB]*NUM_OF_DW_IN_CL) + 
         //                 CACHE_RAM_IDX_WIDTH'(cb_port.read_req[i].paddr_dw_aligned[DW_IN_CL_IDX_MSB:DW_IN_CL_IDX_LSB]);
-        cb_data_r_ram_idx[i] = cb_port.read_req[i].paddr_valid ?  cb_port.read_req[i].paddr_dw_aligned[SET_IDX_MSB:DW_IN_CL_IDX_LSB] :
-                               cb_port.read_req[i].vaddr_dw_aligned[SET_IDX_MSB:DW_IN_CL_IDX_LSB];
+        cb_data_r_ram_idx[i] = cb_port.read_req[i].paddr_valid ?  cb_port.read_req[i].paddr_dw_aligned[SET_IDX_MSB:DB_IN_CL_IDX_LSB] :
+                               cb_port.read_req[i].vaddr_dw_aligned[SET_IDX_MSB:DB_IN_CL_IDX_LSB];
 
         // paddrが判明していなければtlbに突っ込む.
         if (!cb_port.read_req[i].paddr_valid) begin
@@ -587,7 +601,7 @@ module CacheCB
         //   $display("  req_policy     = %s", write_buf[i].req_policy.name());
         //   $display("  cb_req_type    = %s", write_buf[i].cb_req_type.name());
         //   $display("  tag            = %h", write_buf[i].tag);
-        //   $display("  dw_in_cl_idx   = %0d", write_buf[i].dw_in_cl_idx);
+        //   $display("  db_in_cl_idx   = %0d", write_buf[i].db_in_cl_idx);
         //   $display("  byte_in_dw_idx = %0d", write_buf[i].byte_in_dw_idx);
         //   $display("  set_idx        = %0d", write_buf[i].set_idx);
         //   $display("  way_idx        = %0d", write_buf[i].way_idx);
@@ -597,8 +611,8 @@ module CacheCB
 
         // cb本体への書き込み.
         cb_data_w_en[write_buf[i].way_idx][i] = 1;
-        cb_data_w_ram_idx[write_buf[i].way_idx][i] = CACHE_RAM_IDX_WIDTH'(write_buf[i].set_idx * NUM_OF_DW_IN_CL) + 
-                                                CACHE_RAM_IDX_WIDTH'(write_buf[i].dw_in_cl_idx);
+        cb_data_w_ram_idx[write_buf[i].way_idx][i] = CACHE_RAM_IDX_WIDTH'(write_buf[i].set_idx * NUM_OF_DB_IN_CL) + 
+                                                CACHE_RAM_IDX_WIDTH'(write_buf[i].db_in_cl_idx);
         cb_data_w_data[write_buf[i].way_idx][i] = write_buf[i].data;
 
         // マスクの製作.
@@ -613,7 +627,7 @@ module CacheCB
         for (int unsigned j = 0; j < 8; j++) begin
           if (j < write_length) begin
             cb_data_w_mask[write_buf[i].way_idx][i][
-                write_buf[i].byte_in_dw_idx+$clog2(DW_SIZE)'(j)] = 1'b1;
+                write_buf[i].byte_in_dw_idx+$clog2(DATA_BULK_SIZE)'(j)] = 1'b1;
           end
         end
 
@@ -692,7 +706,7 @@ module CacheCB
           cb_req_type: CB_REQ_TYPE_NONE,
           req_policy: REQ_POLICY_NONE
       };
-      cb_port.mshr_new_state[i] = '{default: 0, state_per_dw : STATE_PER_DW_NONE};
+      cb_port.mshr_new_state[i] = '{default: 0, state_per_db : STATE_PER_DW_NONE};
     end
     cb_port.allocate_res = '{default: 0};
 
@@ -741,7 +755,7 @@ module CacheCB
 
       // mshrで処理中かの判定.
       for (int unsigned j = 0; j < MSHR_SIZE; j++) begin
-        if (cb_port.mshr_processing_info[j].valid && !cb_port.mshr_processing_info[j].is_all_dw_updated &&
+        if (cb_port.mshr_processing_info[j].valid && !cb_port.mshr_processing_info[j].is_all_db_updated &&
           cb_port.mshr_processing_info[j].paddr_cl_aligned == to_cl_aligned_paddr(
                 read_req_paddr
             )) begin
@@ -798,8 +812,8 @@ module CacheCB
           cb_port.mshr_new_state[i] = '{
               valid: 1,
               paddr_cl_aligned: to_cl_aligned_paddr(read_req_prev[i].paddr_dw_aligned),
-              dw_in_cl_idx: read_req_prev[i].paddr_dw_aligned[DW_IN_CL_IDX_MSB:DW_IN_CL_IDX_LSB],
-              state_per_dw: BEFORE_REQUEST
+              db_in_cl_idx: read_req_prev[i].paddr_dw_aligned[DB_IN_CL_IDX_MSB:DB_IN_CL_IDX_LSB],
+              state_per_db: BEFORE_REQUEST
           };
         end else if (read_req_paddr_valid && way_search_result.valid && !is_processing) begin
           // タグがヒットするものが存在して,かつそれがmshrで処理中でないならres_out
@@ -870,7 +884,7 @@ module CacheCB
 
       // mshrで処理中かの判定.
       for (int unsigned j = 0; j < MSHR_SIZE; j++) begin
-        if (cb_port.mshr_processing_info[j].valid &&  !cb_port.mshr_processing_info[j].is_all_dw_updated &&
+        if (cb_port.mshr_processing_info[j].valid &&  !cb_port.mshr_processing_info[j].is_all_db_updated &&
             cb_port.mshr_processing_info[j].paddr_cl_aligned == to_cl_aligned_paddr(
                 write_req_paddr
             )) begin
@@ -886,22 +900,22 @@ module CacheCB
 
         if (write_req_prev[i].cb_req_type == WRITE_UPDATE) begin
           // 下位レイヤからのUPDATE用のデータが帰ってきたので書き込む.
-          // mshr_new_stateで state_per_dwを DURING_REQUESTからCB_UPDATEDに
+          // mshr_new_stateで state_per_dbを DURING_REQUESTからCB_UPDATEDに
           // if (CACHE_CAT == 3) begin
           //   $display("[LGO] cb_updateded: paddr_dw_aligned:%h", write_req_prev[i].paddr_dw_aligned);
           // end
           cb_port.mshr_new_state[NUM_OF_CB_READ_REQ+i] = '{
               valid: 1,
               paddr_cl_aligned: to_cl_aligned_paddr(write_req_prev[i].paddr_dw_aligned),
-              dw_in_cl_idx: write_req_prev[i].paddr_dw_aligned[DW_IN_CL_IDX_MSB:DW_IN_CL_IDX_LSB],
-              state_per_dw: CB_UPDATED
+              db_in_cl_idx: write_req_prev[i].paddr_dw_aligned[DB_IN_CL_IDX_MSB:DB_IN_CL_IDX_LSB],
+              state_per_db: CB_UPDATED
           };
           write_buf[i] = '{
               valid: 1,
               req_policy: write_req_prev[i].req_policy,
               cb_req_type: write_req_prev[i].cb_req_type,
               tag: write_req_paddr[TAG_MSB:TAG_LSB],
-              dw_in_cl_idx: write_req_paddr[DW_IN_CL_IDX_MSB:DW_IN_CL_IDX_LSB],
+              db_in_cl_idx: write_req_paddr[DB_IN_CL_IDX_MSB:DB_IN_CL_IDX_LSB],
               byte_in_dw_idx: write_req_prev[i].byte_in_dw_idx,
               set_idx: write_req_paddr[SET_IDX_MSB:SET_IDX_LSB],
               // 下位レイヤからのアップデートの場合,一番始めのwrite_updateはタグの書き込みを行うので,
@@ -922,7 +936,7 @@ module CacheCB
               req_policy: write_req_prev[i].req_policy,
               cb_req_type: write_req_prev[i].cb_req_type,
               tag: write_req_paddr[TAG_MSB:TAG_LSB],
-              dw_in_cl_idx: write_req_paddr[DW_IN_CL_IDX_MSB:DW_IN_CL_IDX_LSB],
+              db_in_cl_idx: write_req_paddr[DB_IN_CL_IDX_MSB:DB_IN_CL_IDX_LSB],
               byte_in_dw_idx: write_req_prev[i].byte_in_dw_idx,
               set_idx: write_req_paddr[SET_IDX_MSB:SET_IDX_LSB],
               way_idx: way_search_result.way_idx,  //TODO

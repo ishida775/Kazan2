@@ -213,6 +213,9 @@ package COMMON_PARAMS;
   localparam int unsigned NUM_OF_DCACHE_REQ_OUT = 1;
 
 
+
+
+
   // --------------------------------
   // ICacheのパラメータ
   // --------------------------------
