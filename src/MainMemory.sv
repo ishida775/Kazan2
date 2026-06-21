@@ -61,7 +61,7 @@ module MainMemory
     end else begin
 
       // icache_port
-      for (int unsigned i = 0; i < NUM_OF_ICACHE_REQ_OUT; i++) begin
+      for (int unsigned i = 0; i < NUM_OF_REQ_FROM_ICACHE_TO_MM; i++) begin
         if (icache_port.req[i].valid) begin
           if (icache_port.req[i].is_write) begin
 
@@ -78,12 +78,10 @@ module MainMemory
                 id: icache_port.req[i].id,
                 id_sub: icache_port.req[i].id_sub,
                 paddr_mig_aligned: icache_port.req[i].paddr_mig_aligned,
-                data:{mem[
-                icache_port.req[i].paddr_mig_aligned[MEM_BLOCK_IDX_MSB:MEM_BLOCK_IDX_LSB]+1
-                ],
-                mem[
-                icache_port.req[i].paddr_mig_aligned[MEM_BLOCK_IDX_MSB:MEM_BLOCK_IDX_LSB]
-                ]}
+                data: {
+                  mem[icache_port.req[i].paddr_mig_aligned[MEM_BLOCK_IDX_MSB:MEM_BLOCK_IDX_LSB]+1],
+                  mem[icache_port.req[i].paddr_mig_aligned[MEM_BLOCK_IDX_MSB:MEM_BLOCK_IDX_LSB]]
+                }
             };
           end
         end else begin
@@ -93,7 +91,7 @@ module MainMemory
       end
 
       // dcache_port
-      for (int unsigned i = 0; i < NUM_OF_DCACHE_REQ_OUT; i++) begin
+      for (int unsigned i = 0; i < NUM_OF_REQ_FROM_DCACHE_TO_MM; i++) begin
         if (dcache_port.req[i].valid) begin
           if (dcache_port.req[i].is_write) begin
 
@@ -145,14 +143,14 @@ module MainMemory
     end
   end
 
-  always_comb begin
-    for (int unsigned i = 0; i < NUM_OF_ICACHE_REQ_OUT; i++) begin
-      if (icache_port.req[i].valid && icache_port.req[i].paddr_mig_aligned == 0) begin
+  // always_comb begin
+  //   for (int unsigned i = 0; i < NUM_OF_ICACHE_REQ_OUT; i++) begin
+  //     if (icache_port.req[i].valid && icache_port.req[i].paddr_mig_aligned == 0) begin
 
-        $display("[ERROR][Mainmemory.sv] paddr is 0");
-        $finish;
-      end
-    end
-  end
+  //       $display("[ERROR][Mainmemory.sv] paddr is 0");
+  //       $finish;
+  //     end
+  //   end
+  // end
 
 endmodule

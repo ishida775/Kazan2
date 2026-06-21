@@ -38,8 +38,8 @@ module Top (
     output axi_icache_port_awvalid,
     input axi_icache_port_awready,
 
-    output [63:0] axi_icache_port_wdata,
-    output [7:0] axi_icache_port_wstrb,
+    output [127:0] axi_icache_port_wdata,
+    output [15:0] axi_icache_port_wstrb,
     output axi_icache_port_wlast,
     output axi_icache_port_wvalid,
     input axi_icache_port_wready,
@@ -61,7 +61,7 @@ module Top (
     input axi_icache_port_arready,
 
     input [5:0] axi_icache_port_rid,
-    input [63:0] axi_icache_port_rdata,
+    input [127:0] axi_icache_port_rdata,
     input [1:0] axi_icache_port_rresp,
     input axi_icache_port_rlast,
     input axi_icache_port_rvalid,
@@ -134,118 +134,6 @@ module Top (
 
 
 
-  // ------------------------------------------------------------------------------
-  // interfaceに信号をまとめる
-  // ------------------------------------------------------------------------------
-`ifdef VIVADO_COMPILE
-  // AXI_stream_if axi_stream_port ();
-  // AXI_frame_buffer_ctrl_if axi_fb_ctrl_port ();
-
-  AXI_if axi_icache_port ();
-  AXI_if axi_dcache_port ();
-
-
-
-  // -------------------------------------------------------------
-  // axi_icache_port
-  // -------------------------------------------------------------
-  assign axi_icache_port_awuser  = axi_icache_port.awuser;
-  assign axi_icache_port_aruser  = axi_icache_port.aruser;
-
-  assign axi_icache_port_awid    = axi_icache_port.awid;
-  assign axi_icache_port_awaddr  = axi_icache_port.awaddr;
-  assign axi_icache_port_awlen   = axi_icache_port.awlen;
-  assign axi_icache_port_awsize  = axi_icache_port.awsize;
-  assign axi_icache_port_awburst = axi_icache_port.awburst;
-  assign axi_icache_port_awlock  = axi_icache_port.awlock;
-  assign axi_icache_port_awcache = axi_icache_port.awcache;
-  assign axi_icache_port_awprot  = axi_icache_port.awprot;
-  assign axi_icache_port_awvalid = axi_icache_port.awvalid;
-  assign axi_icache_port.awready = axi_icache_port_awready;
-
-  assign axi_icache_port_wdata   = axi_icache_port.wdata;
-  assign axi_icache_port_wstrb   = axi_icache_port.wstrb;
-  assign axi_icache_port_wlast   = axi_icache_port.wlast;
-  assign axi_icache_port_wvalid  = axi_icache_port.wvalid;
-  assign axi_icache_port.wready  = axi_icache_port_wready;
-
-  assign axi_icache_port.bid     = axi_icache_port_bid;
-  assign axi_icache_port.bresp   = axi_icache_port_bresp;
-  assign axi_icache_port.bvalid  = axi_icache_port_bvalid;
-  assign axi_icache_port_bready  = axi_icache_port.bready;
-
-  assign axi_icache_port_arid    = axi_icache_port.arid;
-  assign axi_icache_port_araddr  = axi_icache_port.araddr;
-  assign axi_icache_port_arlen   = axi_icache_port.arlen;
-  assign axi_icache_port_arsize  = axi_icache_port.arsize;
-  assign axi_icache_port_arburst = axi_icache_port.arburst;
-  assign axi_icache_port_arlock  = axi_icache_port.arlock;
-  assign axi_icache_port_arcache = axi_icache_port.arcache;
-  assign axi_icache_port_arprot  = axi_icache_port.arprot;
-  assign axi_icache_port_arvalid = axi_icache_port.arvalid;
-  assign axi_icache_port.arready = axi_icache_port_arready;
-
-  assign axi_icache_port.rid     = axi_icache_port_rid;
-  assign axi_icache_port.rdata   = axi_icache_port_rdata;
-  assign axi_icache_port.rresp   = axi_icache_port_rresp;
-  assign axi_icache_port.rlast   = axi_icache_port_rlast;
-  assign axi_icache_port.rvalid  = axi_icache_port_rvalid;
-  assign axi_icache_port_rready  = axi_icache_port.rready;
-
-  assign axi_icache_port_awqos   = axi_icache_port.awqos;
-  assign axi_icache_port_arqos   = axi_icache_port.arqos;
-
-  // -------------------------------------------------------------
-  // axi_dcache_port
-  // -------------------------------------------------------------
-  assign axi_dcache_port_awuser  = axi_dcache_port.awuser;
-  assign axi_dcache_port_aruser  = axi_dcache_port.aruser;
-
-  assign axi_dcache_port_awid    = axi_dcache_port.awid;
-  assign axi_dcache_port_awaddr  = axi_dcache_port.awaddr;
-  assign axi_dcache_port_awlen   = axi_dcache_port.awlen;
-  assign axi_dcache_port_awsize  = axi_dcache_port.awsize;
-  assign axi_dcache_port_awburst = axi_dcache_port.awburst;
-  assign axi_dcache_port_awlock  = axi_dcache_port.awlock;
-  assign axi_dcache_port_awcache = axi_dcache_port.awcache;
-  assign axi_dcache_port_awprot  = axi_dcache_port.awprot;
-  assign axi_dcache_port_awvalid = axi_dcache_port.awvalid;
-  assign axi_dcache_port.awready = axi_dcache_port_awready;
-
-  assign axi_dcache_port_wdata   = axi_dcache_port.wdata;
-  assign axi_dcache_port_wstrb   = axi_dcache_port.wstrb;
-  assign axi_dcache_port_wlast   = axi_dcache_port.wlast;
-  assign axi_dcache_port_wvalid  = axi_dcache_port.wvalid;
-  assign axi_dcache_port.wready  = axi_dcache_port_wready;
-
-  assign axi_dcache_port.bid     = axi_dcache_port_bid;
-  assign axi_dcache_port.bresp   = axi_dcache_port_bresp;
-  assign axi_dcache_port.bvalid  = axi_dcache_port_bvalid;
-  assign axi_dcache_port_bready  = axi_dcache_port.bready;
-
-  assign axi_dcache_port_arid    = axi_dcache_port.arid;
-  assign axi_dcache_port_araddr  = axi_dcache_port.araddr;
-  assign axi_dcache_port_arlen   = axi_dcache_port.arlen;
-  assign axi_dcache_port_arsize  = axi_dcache_port.arsize;
-  assign axi_dcache_port_arburst = axi_dcache_port.arburst;
-  assign axi_dcache_port_arlock  = axi_dcache_port.arlock;
-  assign axi_dcache_port_arcache = axi_dcache_port.arcache;
-  assign axi_dcache_port_arprot  = axi_dcache_port.arprot;
-  assign axi_dcache_port_arvalid = axi_dcache_port.arvalid;
-  assign axi_dcache_port.arready = axi_dcache_port_arready;
-
-  assign axi_dcache_port.rid     = axi_dcache_port_rid;
-  assign axi_dcache_port.rdata   = axi_dcache_port_rdata;
-  assign axi_dcache_port.rresp   = axi_dcache_port_rresp;
-  assign axi_dcache_port.rlast   = axi_dcache_port_rlast;
-  assign axi_dcache_port.rvalid  = axi_dcache_port_rvalid;
-  assign axi_dcache_port_rready  = axi_dcache_port.rready;
-
-  assign axi_dcache_port_awqos   = axi_dcache_port.awqos;
-  assign axi_dcache_port_arqos   = axi_dcache_port.arqos;
-
-
-`endif
   // ----------------------------------------------------------------------------------
   // cpu,clock,cpu_resetの設定
   // ----------------------------------------------------------------------------------
@@ -476,14 +364,14 @@ module Top (
 
   // icache <=> メインメモリ
   mm_icache_if #(
-      .NUM_OF_REQS(NUM_OF_ICACHE_REQ_OUT),
-      .NUM_OF_RES (NUM_OF_ICACHE_REQ_OUT)
+      .NUM_OF_REQS(NUM_OF_REQ_FROM_ICACHE_TO_MM),
+      .NUM_OF_RES (NUM_OF_RES_FROM_MM_TO_ICACHE)
   ) mm_icache_port ();
 
-  // dcache <=> メインメモリ  
+  // dcache <=> メインメモリ
   mm_dcache_if #(
-      .NUM_OF_REQS(NUM_OF_DCACHE_REQ_OUT),
-      .NUM_OF_RES (NUM_OF_DCACHE_REQ_OUT)
+      .NUM_OF_REQS(NUM_OF_REQ_FROM_DCACHE_TO_MM),
+      .NUM_OF_RES (NUM_OF_RES_FROM_MM_TO_DCACHE)
   ) mm_dcache_port ();
 
   BootLoader bl (
@@ -1068,7 +956,160 @@ module Top (
 
   assign led0 = 1;
 
+  // ------------------------------------------------------------------------------------------------------------------------------------
+  // メモリ調停とキャッシュの接続.
+  // ------------------------------------------------------------------------------------------------------------------------------------
 
+  mm_req128_t req_from_icache_to_mm[NUM_OF_REQ_FROM_ICACHE_TO_MM];
+  mm_res128_t res_from_mm_to_icache[NUM_OF_RES_FROM_MM_TO_ICACHE];
+  mm_req64_t req_from_dcache_to_mm[NUM_OF_REQ_FROM_DCACHE_TO_MM];
+  mm_res64_t res_from_mm_to_dcache[NUM_OF_RES_FROM_MM_TO_DCACHE];
+  logic ready_from_mm_to_icache;
+  logic ready_from_mm_to_dcache;
+  always_comb begin
+    // icacheとmmの接続.
+    mm_icache_port.req = req_from_icache_to_mm;
+    mm_icache_port.ready = ready_from_mm_to_icache;
+    res_from_mm_to_icache = mm_icache_port.res;
+
+    // dcacheとmmの接続.
+    mm_dcache_port.req = req_from_dcache_to_mm;
+    mm_dcache_port.ready = ready_from_mm_to_dcache;
+    res_from_mm_to_dcache = mm_dcache_port.res;
+  end
+
+  // ------------------------------------------------------------------------------------------------------------------------------------
+  // メモリ調停とdramの接続
+  // ------------------------------------------------------------------------------------------------------------------------------------
+  axi_req128_t req_from_icache_to_dram;
+  axi_res128_t res_from_dram_to_icache;
+  axi_req64_t req_from_dcache_to_dram;
+  axi_res64_t res_from_dram_to_dcache;
+  always_comb begin
+    // ---------------------------------------------------------------------------------------
+    // icacheのメモリ調停と,dramの接続
+    // ---------------------------------------------------------------------------------------
+    // Write address channel: ICache -> DRAM
+    axi_icache_port_awuser  = req_from_icache_to_dram.awuser;
+    axi_icache_port_awid    = req_from_icache_to_dram.awid;
+    axi_icache_port_awaddr  = req_from_icache_to_dram.awaddr;
+    axi_icache_port_awlen   = req_from_icache_to_dram.awlen;
+    axi_icache_port_awsize  = req_from_icache_to_dram.awsize;
+    axi_icache_port_awburst = req_from_icache_to_dram.awburst;
+    axi_icache_port_awlock  = req_from_icache_to_dram.awlock;
+    axi_icache_port_awcache = req_from_icache_to_dram.awcache;
+    axi_icache_port_awprot  = req_from_icache_to_dram.awprot;
+    axi_icache_port_awqos   = req_from_icache_to_dram.awqos;
+    axi_icache_port_awvalid = req_from_icache_to_dram.awvalid;
+
+    // Write address ready: DRAM -> ICache
+    res_from_dram_to_icache.awready = axi_icache_port_awready;
+
+    // Write data channel: ICache -> DRAM
+    axi_icache_port_wdata  = req_from_icache_to_dram.wdata;
+    axi_icache_port_wstrb  = req_from_icache_to_dram.wstrb;
+    axi_icache_port_wlast  = req_from_icache_to_dram.wlast;
+    axi_icache_port_wvalid = req_from_icache_to_dram.wvalid;
+
+    // Write data ready: DRAM -> ICache
+    res_from_dram_to_icache.wready = axi_icache_port_wready;
+
+    // Write response channel
+    res_from_dram_to_icache.bid    = axi_icache_port_bid;
+    res_from_dram_to_icache.bresp  = axi_icache_port_bresp;
+    res_from_dram_to_icache.bvalid = axi_icache_port_bvalid;
+
+    // ICache -> DRAM
+    axi_icache_port_bready = req_from_icache_to_dram.bready;
+
+    // Read address channel: ICache -> DRAM
+    axi_icache_port_aruser  = req_from_icache_to_dram.aruser;
+    axi_icache_port_arid    = req_from_icache_to_dram.arid;
+    axi_icache_port_araddr  = req_from_icache_to_dram.araddr;
+    axi_icache_port_arlen   = req_from_icache_to_dram.arlen;
+    axi_icache_port_arsize  = req_from_icache_to_dram.arsize;
+    axi_icache_port_arburst = req_from_icache_to_dram.arburst;
+    axi_icache_port_arlock  = req_from_icache_to_dram.arlock;
+    axi_icache_port_arcache = req_from_icache_to_dram.arcache;
+    axi_icache_port_arprot  = req_from_icache_to_dram.arprot;
+    axi_icache_port_arqos   = req_from_icache_to_dram.arqos;
+    axi_icache_port_arvalid = req_from_icache_to_dram.arvalid;
+
+    // Read address ready: DRAM -> ICache
+    res_from_dram_to_icache.arready = axi_icache_port_arready;
+
+    // Read data channel: DRAM -> ICache
+    res_from_dram_to_icache.rid    = axi_icache_port_rid;
+    res_from_dram_to_icache.rdata  = axi_icache_port_rdata;
+    res_from_dram_to_icache.rresp  = axi_icache_port_rresp;
+    res_from_dram_to_icache.rlast  = axi_icache_port_rlast;
+    res_from_dram_to_icache.rvalid = axi_icache_port_rvalid;
+
+    // ICache -> DRAM
+    axi_icache_port_rready = req_from_icache_to_dram.rready;
+
+    // ------------------------------------------------------------------------------------------------
+    // dcacheのメモリ調停と,dramの接続
+    // ------------------------------------------------------------------------------------------------
+    // Write address channel: DCache -> DRAM
+    axi_dcache_port_awuser  = req_from_dcache_to_dram.awuser;
+    axi_dcache_port_awid    = req_from_dcache_to_dram.awid;
+    axi_dcache_port_awaddr  = req_from_dcache_to_dram.awaddr;
+    axi_dcache_port_awlen   = req_from_dcache_to_dram.awlen;
+    axi_dcache_port_awsize  = req_from_dcache_to_dram.awsize;
+    axi_dcache_port_awburst = req_from_dcache_to_dram.awburst;
+    axi_dcache_port_awlock  = req_from_dcache_to_dram.awlock;
+    axi_dcache_port_awcache = req_from_dcache_to_dram.awcache;
+    axi_dcache_port_awprot  = req_from_dcache_to_dram.awprot;
+    axi_dcache_port_awqos   = req_from_dcache_to_dram.awqos;
+    axi_dcache_port_awvalid = req_from_dcache_to_dram.awvalid;
+
+    // DRAM -> DCache
+    res_from_dram_to_dcache.awready = axi_dcache_port_awready;
+
+    // Write data channel: DCache -> DRAM
+    axi_dcache_port_wdata  = req_from_dcache_to_dram.wdata;
+    axi_dcache_port_wstrb  = req_from_dcache_to_dram.wstrb;
+    axi_dcache_port_wlast  = req_from_dcache_to_dram.wlast;
+    axi_dcache_port_wvalid = req_from_dcache_to_dram.wvalid;
+
+    // DRAM -> DCache
+    res_from_dram_to_dcache.wready = axi_dcache_port_wready;
+
+    // Write response channel
+    res_from_dram_to_dcache.bid    = axi_dcache_port_bid;
+    res_from_dram_to_dcache.bresp  = axi_dcache_port_bresp;
+    res_from_dram_to_dcache.bvalid = axi_dcache_port_bvalid;
+
+    // DCache -> DRAM
+    axi_dcache_port_bready = req_from_dcache_to_dram.bready;
+
+    // Read address channel: DCache -> DRAM
+    axi_dcache_port_aruser  = req_from_dcache_to_dram.aruser;
+    axi_dcache_port_arid    = req_from_dcache_to_dram.arid;
+    axi_dcache_port_araddr  = req_from_dcache_to_dram.araddr;
+    axi_dcache_port_arlen   = req_from_dcache_to_dram.arlen;
+    axi_dcache_port_arsize  = req_from_dcache_to_dram.arsize;
+    axi_dcache_port_arburst = req_from_dcache_to_dram.arburst;
+    axi_dcache_port_arlock  = req_from_dcache_to_dram.arlock;
+    axi_dcache_port_arcache = req_from_dcache_to_dram.arcache;
+    axi_dcache_port_arprot  = req_from_dcache_to_dram.arprot;
+    axi_dcache_port_arqos   = req_from_dcache_to_dram.arqos;
+    axi_dcache_port_arvalid = req_from_dcache_to_dram.arvalid;
+
+    // DRAM -> DCache
+    res_from_dram_to_dcache.arready = axi_dcache_port_arready;
+
+    // Read data channel: DRAM -> DCache
+    res_from_dram_to_dcache.rid    = axi_dcache_port_rid;
+    res_from_dram_to_dcache.rdata  = axi_dcache_port_rdata;
+    res_from_dram_to_dcache.rresp  = axi_dcache_port_rresp;
+    res_from_dram_to_dcache.rlast  = axi_dcache_port_rlast;
+    res_from_dram_to_dcache.rvalid = axi_dcache_port_rvalid;
+
+    // DCache -> DRAM
+    axi_dcache_port_rready = req_from_dcache_to_dram.rready;
+  end
 
   uart_debug #(
       .BUF_SIZE(DEBUG_BUF_SIZE)
@@ -1086,36 +1127,46 @@ module Top (
   );
   // iacacheとdramとの接続
   AXI_memory_arbiter_buf #(
-      .NUM_OF_CACHE_REQ_OUT(NUM_OF_ICACHE_REQ_OUT),
       .CACHE_BUF_SIZE(8),
+      .mm_req_t(mm_req128_t),
+      .mm_res_t(mm_res128_t),
+      .axi_req_t(axi_req128_t),
+      .axi_res_t(axi_res128_t),
+      .DATA_SIZE(16),
+      .NUM_OF_REQ_FROM_CACHE(NUM_OF_REQ_FROM_ICACHE_TO_MM),
+      .NUM_OF_RES_TO_CACHE(NUM_OF_RES_FROM_MM_TO_ICACHE),
       .DEBUG_BUF_SIZE(DEBUG_BUF_SIZE)
   ) axi_icache_memory_arbiter_buf (
       .clock(cpu_clock),
       .reset(cpu_reset),
-      .cache_port(mm_icache_port),
-      .axi_cache_port(axi_icache_port)
+      .req_from_cache(req_from_icache_to_mm),
+      .res_to_cache(res_from_mm_to_icache),
+      .ready_to_cache(ready_from_mm_to_icache),
+      .req_to_dram(req_from_icache_to_dram),
+      .res_from_dram(res_from_dram_to_icache)
+
   );
 
   // dcacheとdramとの接続.
   AXI_memory_arbiter_buf #(
-      .NUM_OF_CACHE_REQ_OUT(NUM_OF_DCACHE_REQ_OUT),
       .CACHE_BUF_SIZE(8),
+      .mm_req_t(mm_req64_t),
+      .mm_res_t(mm_res64_t),
+      .axi_req_t(axi_req64_t),
+      .axi_res_t(axi_res64_t),
+      .DATA_SIZE(8),
+      .NUM_OF_REQ_FROM_CACHE(NUM_OF_REQ_FROM_DCACHE_TO_MM),
+      .NUM_OF_RES_TO_CACHE(NUM_OF_RES_FROM_MM_TO_DCACHE),
       .DEBUG_BUF_SIZE(DEBUG_BUF_SIZE)
   ) axi_dcache_memory_arbiter_buf (
       .clock(cpu_clock),
       .reset(cpu_reset),
-      .cache_port(mm_dcache_port),
-      .axi_cache_port(axi_dcache_port)
+      .req_from_cache(req_from_dcache_to_mm),
+      .res_to_cache(res_from_mm_to_dcache),
+      .ready_to_cache(ready_from_mm_to_dcache),
+      .req_to_dram(req_from_dcache_to_dram),
+      .res_from_dram(res_from_dram_to_dcache)
   );
-
-  // // axiナシでも少しだけ動くための一時的なmm
-  // debug_mm dm (
-  //     .clock(cpu_clock),
-  //     .reset(cpu_reset),
-  //     .icache_port(mm_icache_port),
-  //     .dcache_port(mm_dcache_port)
-  // );
-
 
 `endif
 

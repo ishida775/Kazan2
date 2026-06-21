@@ -119,8 +119,8 @@ module design_1_smartconnect_0_0 (
   input bit [0 : 0] S01_AXI_awuser,
   input bit_as_bool S01_AXI_awvalid,
   output bit_as_bool S01_AXI_awready,
-  input bit [63 : 0] S01_AXI_wdata,
-  input bit [7 : 0] S01_AXI_wstrb,
+  input bit [127 : 0] S01_AXI_wdata,
+  input bit [15 : 0] S01_AXI_wstrb,
   input bit_as_bool S01_AXI_wlast,
   input bit_as_bool S01_AXI_wvalid,
   output bit_as_bool S01_AXI_wready,
@@ -141,7 +141,7 @@ module design_1_smartconnect_0_0 (
   input bit_as_bool S01_AXI_arvalid,
   output bit_as_bool S01_AXI_arready,
   output bit [5 : 0] S01_AXI_rid,
-  output bit [63 : 0] S01_AXI_rdata,
+  output bit [127 : 0] S01_AXI_rdata,
   output bit [1 : 0] S01_AXI_rresp,
   output bit_as_bool S01_AXI_rlast,
   output bit_as_bool S01_AXI_rvalid,
@@ -243,8 +243,8 @@ module design_1_smartconnect_0_0 (aclk,aresetn,S00_AXI_awid,S00_AXI_awaddr,S00_A
   input bit [0 : 0] S01_AXI_awuser;
   input bit S01_AXI_awvalid;
   output wire S01_AXI_awready;
-  input bit [63 : 0] S01_AXI_wdata;
-  input bit [7 : 0] S01_AXI_wstrb;
+  input bit [127 : 0] S01_AXI_wdata;
+  input bit [15 : 0] S01_AXI_wstrb;
   input bit S01_AXI_wlast;
   input bit S01_AXI_wvalid;
   output wire S01_AXI_wready;
@@ -265,7 +265,7 @@ module design_1_smartconnect_0_0 (aclk,aresetn,S00_AXI_awid,S00_AXI_awaddr,S00_A
   input bit S01_AXI_arvalid;
   output wire S01_AXI_arready;
   output wire [5 : 0] S01_AXI_rid;
-  output wire [63 : 0] S01_AXI_rdata;
+  output wire [127 : 0] S01_AXI_rdata;
   output wire [1 : 0] S01_AXI_rresp;
   output wire S01_AXI_rlast;
   output wire S01_AXI_rvalid;

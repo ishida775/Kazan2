@@ -3,30 +3,38 @@
   "verilog.linting.linter": "verilator",
   "verilog.linting.verilator.arguments": "-Wno-DECLFILENAME --unroll-count 300 --lint-only",
   "verilog.languageServer.veribleVerilogLs.enabled": true,
-  "workbench.colorCustomizations": {
-    "editor.background": "#e5e5d5",
-    "sideBar.background": "#eee8d5",
-    "sideBar.foreground": "#7d7d7d",
-    "activityBar.background": "#00512d",
-    "activityBar.foreground": "#ffffff",
-    "statusBar.background": "#00512d",
-    "statusBar.foreground": "#ffffff",
-    "tab.activeBackground": "#e0e0d0",
-    "titleBar.activeBackground": "#00512d",
-    "titleBar.activeForeground": "#ffffff",
-    "editor.selectionBackground": "#FFCC00AA",
-    "editor.inactiveSelectionBackground": "#264F7888",
-    "editor.selectionHighlightBackground": "#ffffff22"
-  },
-  "workbench.colorTheme": "Solarized Light",
+  "verilog.languageServer.veribleVerilogLs.path": "/opt/verible/bin/verible-verilog-ls",
+  "verilog.project.enabled": true,
+  "verilog.project.includeDirs": [
+    "src"
+  ],
+  "verilog.project.exclude": [
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/build/**",
+    "**/obj_dir/**",
+    "**/vivado/**/*.runs/**",
+    "**/vivado/**/*.cache/**",
+    "**/vivado/**/*.gen/**"
+  ],
+  "verilog.completion.ports.enabled": true,
+  "verilog.completion.parameters.enabled": true,
+  "verilog.completion.autoConnectPorts": true,
+  "verilog.completion.autoConnectParameters": true,
   "verilog.formatting.systemVerilog.formatter": "verible-verilog-format",
   "verilog.formatting.veribleVerilogFormatter.path": "/opt/verible/bin/verible-verilog-format",
   "verilog.formatting.veribleVerilogFormatter.arguments": "--module_net_variable_alignment=flush-left --max_search_states=100000",
-  "ctags-companion.command": "ctags -R --fields=+nKz --langmap=SystemVerilog:+.sv -R rtl /opt/uvm-1.2/src",
-  "ctags-companion.readtagsGoToDefinitionCommand": "readtags -en",
-  "ctags-companion.readtagsGoToSymbolInWorkspaceCommand": "readtags -enpi",
-  "ctags-companion.ctagsGoToSymbolInEditorCommand": "ctags --fields=+nKz -f -",
+  "[systemverilog]": {
+    "editor.quickSuggestions": {
+      "other": true,
+      "comments": false,
+      "strings": false
+    },
+    "editor.suggestOnTriggerCharacters": true
+  },
   "files.associations": {
+    "*.sv": "systemverilog",
+    "*.svh": "systemverilog",
     "any": "cpp",
     "bitset": "cpp",
     "memory": "cpp",

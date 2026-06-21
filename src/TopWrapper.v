@@ -67,8 +67,8 @@ module TopWrapper(
     output wire axi_icache_port_awvalid,
     input  wire axi_icache_port_awready,
 
-    output wire [63:0] axi_icache_port_wdata,
-    output wire [7:0] axi_icache_port_wstrb,
+    output wire [127:0] axi_icache_port_wdata,
+    output wire [15:0] axi_icache_port_wstrb,
     output wire axi_icache_port_wlast,
     output wire axi_icache_port_wvalid,
     input  wire axi_icache_port_wready,
@@ -90,7 +90,7 @@ module TopWrapper(
     input  wire axi_icache_port_arready,
 
     input  wire [5:0] axi_icache_port_rid,
-    input  wire [63:0] axi_icache_port_rdata,
+    input  wire [127:0] axi_icache_port_rdata,
     input  wire [1:0] axi_icache_port_rresp,
     input  wire axi_icache_port_rlast,
     input  wire axi_icache_port_rvalid,

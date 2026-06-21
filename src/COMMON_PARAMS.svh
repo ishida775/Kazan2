@@ -3,6 +3,14 @@
 `ifndef COMMON_PARAMS_IFDEF
 `define COMMON_PARAMS_IFDEF
 
+// `ifndef VIVADO_COMPILE
+// `define VIVADO_COMPILE
+// `endif
+
+`ifndef VERILATOR_COMPILE
+`define VERILATOR_COMPILE
+`endif
+
 // -----------------------------------
 // デバッグ用パラメータ
 // -----------------------------------
@@ -210,10 +218,11 @@ package COMMON_PARAMS;
 
 
   // DCacheからメインメモリへのリクエスト.
-  localparam int unsigned NUM_OF_DCACHE_REQ_OUT = 1;
+  // localparam int unsigned NUM_OF_DCACHE_REQ_OUT = 1;
+  // localparam int unsigned NUM_OF_DCACHE_RES_IN = 1;
 
-
-
+  localparam int unsigned NUM_OF_REQ_FROM_DCACHE_TO_MM = 1;
+  localparam int unsigned NUM_OF_RES_FROM_MM_TO_DCACHE = NUM_OF_REQ_FROM_DCACHE_TO_MM;
 
 
   // --------------------------------
@@ -228,7 +237,11 @@ package COMMON_PARAMS;
   localparam int unsigned NUM_OF_ICACHE_CB_WRITE_REQ = 1;
 
   // Icacheからメインメモリへのリクエスト.
-  localparam int unsigned NUM_OF_ICACHE_REQ_OUT = 1;
+  // localparam int unsigned NUM_OF_ICACHE_REQ_OUT = 1;
+  // localparam int unsigned NUM_OF_ICACHE_RES_IN = NUM_OF_ICACHE_REQ_OUT;
+
+  localparam int unsigned NUM_OF_REQ_FROM_ICACHE_TO_MM = 1;
+  localparam int unsigned NUM_OF_RES_FROM_MM_TO_ICACHE = NUM_OF_REQ_FROM_ICACHE_TO_MM;
 
   // ------------------------------------------------
   // L2Cacheのパラメータ

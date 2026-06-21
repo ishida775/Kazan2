@@ -87,6 +87,8 @@ module CacheSubsystem
   // localparam int unsigned NUM_OF_ICACHE_RES_IN = NUM_OF_L2CACHE_RES_OUT;
   // localparam int unsigned NUM_OF_DCACHE_RES_IN = NUM_OF_L2CACHE_RES_OUT;
   // 今は2でとりあえず.
+  localparam int unsigned NUM_OF_ICACHE_REQ_OUT = NUM_OF_REQ_FROM_ICACHE_TO_MM;
+  localparam int unsigned NUM_OF_DCACHE_REQ_OUT = NUM_OF_REQ_FROM_DCACHE_TO_MM;
   localparam int unsigned NUM_OF_ICACHE_RES_IN = NUM_OF_ICACHE_REQ_OUT;
   localparam int unsigned NUM_OF_DCACHE_RES_IN = NUM_OF_DCACHE_REQ_OUT;
   localparam int unsigned NUM_OF_ICACHE_RES_OUT = NUM_OF_RES_FROM_ICACHE;
@@ -473,7 +475,7 @@ module CacheSubsystem
       .CL_SIZE(DCACHE_CL_SIZE),
       .REQ_TO_TLB(NUM_OF_REQ_TO_DTLB),
       .RES_FROM_TLB(NUM_OF_RES_FROM_DTLB),
-       .cache_req_t(cache_req64_t),
+      .cache_req_t(cache_req64_t),
       .cache_res_t(cache_res64_t),
       .DATA_BULK_SIZE(8),
       .CACHE_CAT(2)

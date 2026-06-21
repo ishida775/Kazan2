@@ -160,8 +160,8 @@ input wire reset_in0;
 input wire reset_in1;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 axi_icache_port AWUSER" *)
 (* X_INTERFACE_MODE = "master" *)
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME axi_icache_port, DATA_WIDTH 64, PROTOCOL AXI4, FREQ_HZ 11999880, ID_WIDTH 6, ADDR_WIDTH 49, AWUSER_WIDTH 1, ARUSER_WIDTH 1, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 1, NUM_READ_OUTSTANDING 2, NUM_WRITE_OUTSTANDING 2, MAX_BURST_LENGTH 256, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, NUM_READ_THREAD\
-S 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME axi_icache_port, DATA_WIDTH 128, PROTOCOL AXI4, FREQ_HZ 11999880, ID_WIDTH 6, ADDR_WIDTH 49, AWUSER_WIDTH 1, ARUSER_WIDTH 1, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 1, NUM_READ_OUTSTANDING 2, NUM_WRITE_OUTSTANDING 2, MAX_BURST_LENGTH 256, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, NUM_READ_THREA\
+DS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
 output wire axi_icache_port_awuser;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 axi_icache_port ARUSER" *)
 output wire axi_icache_port_aruser;
@@ -186,9 +186,9 @@ output wire axi_icache_port_awvalid;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 axi_icache_port AWREADY" *)
 input wire axi_icache_port_awready;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 axi_icache_port WDATA" *)
-output wire [63 : 0] axi_icache_port_wdata;
+output wire [127 : 0] axi_icache_port_wdata;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 axi_icache_port WSTRB" *)
-output wire [7 : 0] axi_icache_port_wstrb;
+output wire [15 : 0] axi_icache_port_wstrb;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 axi_icache_port WLAST" *)
 output wire axi_icache_port_wlast;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 axi_icache_port WVALID" *)
@@ -226,7 +226,7 @@ input wire axi_icache_port_arready;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 axi_icache_port RID" *)
 input wire [5 : 0] axi_icache_port_rid;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 axi_icache_port RDATA" *)
-input wire [63 : 0] axi_icache_port_rdata;
+input wire [127 : 0] axi_icache_port_rdata;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 axi_icache_port RRESP" *)
 input wire [1 : 0] axi_icache_port_rresp;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 axi_icache_port RLAST" *)

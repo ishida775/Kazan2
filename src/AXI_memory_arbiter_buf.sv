@@ -22,7 +22,6 @@ module AXI_memory_arbiter_buf
   import COMMON_PARAMS::*;
   import CACHE_PROPS::*;
 #(
-    parameter int unsigned NUM_OF_CACHE_REQ_OUT = 1,
     // このモジュールのbufはaxiへのプロトコル変更に必要なだけなのでそこまで大きくなくて良い.
     parameter int unsigned CACHE_BUF_SIZE = 8,
 
@@ -31,16 +30,35 @@ module AXI_memory_arbiter_buf
     parameter int unsigned AXI_BASE_ADDR = 32'h1000_0000,
     parameter int unsigned BUF_SIZE = 256,
 
+    parameter type mm_req_t = mm_req64_t,
+    parameter type mm_res_t = mm_res64_t,
+
+    parameter type axi_req_t = axi_req64_t,
+    parameter type axi_res_t = axi_res64_t,
+    // byte単位.
+    parameter int unsigned DATA_SIZE = 8,
+
+    parameter int unsigned NUM_OF_REQ_FROM_CACHE = 1,
+    parameter int unsigned NUM_OF_RES_TO_CACHE   = 1,
+
     parameter int unsigned DEBUG_BUF_SIZE = 256
 ) (
     input logic clock,
     input logic reset,
 
     // cache_port
-    mm_if.host cache_port,
+    // mm_if.host cache_port,
+
+    // 今はNUM_OF_REQ_FROM_CACHE,NUM_OF_RES_TO_CACHEは両方とも1.
+    input mm_req_t req_from_cache[NUM_OF_REQ_FROM_CACHE],
+    output mm_res_t res_to_cache[NUM_OF_RES_TO_CACHE],
+    output ready_to_cache,
 
     // axi_port
-    AXI_if.master axi_cache_port
+    // AXI_if.master axi_cache_port
+
+    output axi_req_t req_to_dram,
+    input  axi_res_t res_from_dram
 
     // redがdramへの
     // output logic data_print_en,
@@ -55,7 +73,7 @@ module AXI_memory_arbiter_buf
     if (reset) begin
       cache_port0 <= '0;
     end else begin
-      cache_port0 <= cache_port.req[0];
+      cache_port0 <= req_from_cache[0];
     end
   end
 
@@ -64,7 +82,7 @@ module AXI_memory_arbiter_buf
   // ------------------------------------------------------------------------------------------------------
   localparam int unsigned CACHE_BUF_IDX_WIDTH = $clog2(CACHE_BUF_SIZE);
 
-  localparam int unsigned NUM_OF_CACHE_BUF_BANK = NUM_OF_CACHE_REQ_OUT;
+  localparam int unsigned NUM_OF_CACHE_BUF_BANK = NUM_OF_REQ_FROM_CACHE;
   localparam int unsigned CACHE_BUF_BANK_IDX_WIDTH = $clog2(NUM_OF_CACHE_BUF_BANK);
 
   localparam int unsigned CACHE_BUF_BANK_SIZE = CACHE_BUF_SIZE / NUM_OF_CACHE_BUF_BANK;
@@ -129,7 +147,7 @@ module AXI_memory_arbiter_buf
   logic [CACHE_BUF_IDX_WIDTH-1:0] cache_buf_wp_next;
   logic [CACHE_BUF_IDX_WIDTH:0] noei_cache_buf_next;
 
-  logic [$clog2(NUM_OF_CACHE_REQ_OUT):0] num_of_new_cache_req;
+  logic [$clog2(NUM_OF_REQ_FROM_CACHE):0] num_of_new_cache_req;
   logic num_of_used_cache_req;
 
   // axiで送るときに確認
@@ -208,7 +226,7 @@ module AXI_memory_arbiter_buf
     // data_print_en = 0;
     // data_print = 0;
 
-    for (int unsigned i = 0; i < NUM_OF_CACHE_REQ_OUT; i++) begin
+    for (int unsigned i = 0; i < NUM_OF_REQ_FROM_CACHE; i++) begin
       automatic
       logic [CACHE_BUF_IDX_WIDTH-1:0]
       cache_idx = cache_buf_wp + CACHE_BUF_IDX_WIDTH'(num_of_new_cache_req);
@@ -219,7 +237,7 @@ module AXI_memory_arbiter_buf
       int unsigned
       cache_bank_idx = NUM_OF_CACHE_BUF_BANK == 1 ? 0 : 32'(cache_idx[CACHE_BUF_BANK_IDX_MSB_MOD:CACHE_BUF_BANK_IDX_LSB_MOD]);
 
-      if (cache_port.req[i].valid) begin
+      if (req_from_cache[i].valid) begin
         // data_print_en = 1;
         // data_print[7:0] = 8'h0a;
         // data_print[23:8] = 16'h4141;
@@ -227,7 +245,7 @@ module AXI_memory_arbiter_buf
 
         cache_buf_w_en[cache_bank_idx] = 1;
         cache_buf_w_idx[cache_bank_idx] = cache_inbank_idx;
-        cache_buf_w_data_strc[cache_bank_idx] = cache_port.req[i];
+        cache_buf_w_data_strc[cache_bank_idx] = req_from_cache[i];
         num_of_new_cache_req++;
       end
     end
@@ -273,38 +291,39 @@ module AXI_memory_arbiter_buf
 
   end
 
-  // 前サイクルに出したリクエストに対応するcache\bufから読み出した値をaxiで出力
+
+
   always_comb begin
     // 初期化
 
-    axi_cache_port.awuser = 0;
-    axi_cache_port.awqos = 0;
-    axi_cache_port.awid = 0;
-    axi_cache_port.awaddr = 0;
-    axi_cache_port.awlen = 0;
-    axi_cache_port.awsize = 0;
-    axi_cache_port.awburst = 0;
-    axi_cache_port.awlock = 0;
-    axi_cache_port.awcache = 0;
-    axi_cache_port.awprot = 0;
-    axi_cache_port.awvalid = 0;
+    req_to_dram.awuser = 0;
+    req_to_dram.awqos = 0;
+    req_to_dram.awid = 0;
+    req_to_dram.awaddr = 0;
+    req_to_dram.awlen = 0;
+    req_to_dram.awsize = 0;
+    req_to_dram.awburst = 0;
+    req_to_dram.awlock = 0;
+    req_to_dram.awcache = 0;
+    req_to_dram.awprot = 0;
+    req_to_dram.awvalid = 0;
 
-    axi_cache_port.wdata = 0;
-    axi_cache_port.wstrb = 0;
-    axi_cache_port.wlast = 0;
-    axi_cache_port.wvalid = 0;
+    req_to_dram.wdata = 0;
+    req_to_dram.wstrb = 0;
+    req_to_dram.wlast = 0;
+    req_to_dram.wvalid = 0;
 
-    axi_cache_port.arqos = 0;
-    axi_cache_port.aruser = 0;
-    axi_cache_port.arid = 0;
-    axi_cache_port.araddr = 0;
-    axi_cache_port.arlen = 0;
-    axi_cache_port.arsize = 0;
-    axi_cache_port.arburst = 0;
-    axi_cache_port.arlock = 0;
-    axi_cache_port.arcache = 0;
-    axi_cache_port.arprot = 0;
-    axi_cache_port.arvalid = 0;
+    req_to_dram.arqos = 0;
+    req_to_dram.aruser = 0;
+    req_to_dram.arid = 0;
+    req_to_dram.araddr = 0;
+    req_to_dram.arlen = 0;
+    req_to_dram.arsize = 0;
+    req_to_dram.arburst = 0;
+    req_to_dram.arlock = 0;
+    req_to_dram.arcache = 0;
+    req_to_dram.arprot = 0;
+    req_to_dram.arvalid = 0;
 
 
     if (cache_buf_r_en_prev[cache_buf_read_idx_prev.bank_idx]) begin
@@ -315,59 +334,56 @@ module AXI_memory_arbiter_buf
 
           if (!during_w_addr_request) begin
             // アドレスの内容がまだ送信していない場合,アドレスの内容を送る.
-            axi_cache_port.awuser = 0;
-            axi_cache_port.awid = 0;
-            axi_cache_port.awaddr = 49'(cache_buf_r_data_strc[cache_buf_read_idx_prev.bank_idx].paddr_mig_aligned) 
+            req_to_dram.awuser = 0;
+            req_to_dram.awid = 0;
+            req_to_dram.awaddr = 49'(cache_buf_r_data_strc[cache_buf_read_idx_prev.bank_idx].paddr_mig_aligned) 
                                   - 49'(ADDR_OFFSET);
-            axi_cache_port.awlen = 0;
-            axi_cache_port.awsize = 3'b011;  // 64bitなので011.
-            axi_cache_port.awburst = 2'b01;  // INCR
-            axi_cache_port.awlock = 0;
-            axi_cache_port.awcache = 0;
-            axi_cache_port.awprot = 3'b001;
-            axi_cache_port.awvalid = 1;
+            req_to_dram.awlen = 0;
+            req_to_dram.awsize = 3'b011;  // 64bitなので011.
+            req_to_dram.awburst = 2'b01;  // INCR
+            req_to_dram.awlock = 0;
+            req_to_dram.awcache = 0;
+            req_to_dram.awprot = 3'b001;
+            req_to_dram.awvalid = 1;
 
           end
           if (!during_w_data_request) begin
             // データを送信していない場合,データを送る.
-            axi_cache_port.wdata  = cache_buf_r_data_strc[cache_buf_read_idx_prev.bank_idx].data;
-            axi_cache_port.wstrb  = 8'hff;  // 全バイト有効にする.
-            axi_cache_port.wlast  = 1;  // 1回の転送で完結するので常に1.
-            axi_cache_port.wvalid = 1;
+            req_to_dram.wdata  = cache_buf_r_data_strc[cache_buf_read_idx_prev.bank_idx].data;
+            req_to_dram.wstrb  = 8'hff;  // 全バイト有効にする.
+            req_to_dram.wlast  = 1;  // 1回の転送で完結するので常に1.
+            req_to_dram.wvalid = 1;
           end
 
         end else begin
           if (!during_r_request) begin
             // read
-            axi_cache_port.aruser = 0;
-            axi_cache_port.arid = 0;
-            axi_cache_port.araddr = 49'(cache_buf_r_data_strc[cache_buf_read_idx_prev.bank_idx].paddr_mig_aligned)
+            req_to_dram.aruser = 0;
+            req_to_dram.arid = 0;
+            req_to_dram.araddr = 49'(cache_buf_r_data_strc[cache_buf_read_idx_prev.bank_idx].paddr_mig_aligned)
                                    - 49'(ADDR_OFFSET);
             // burstの転送回数. 0=> 1beat, 1 => 2beat, 15 => 16beat
-            axi_cache_port.arlen = 0;
+            req_to_dram.arlen = 0;
             // 1beatあたりの転送サイズ. 000 => 1Byte, 001 => 2Byte, 011 => 8Byte
-            axi_cache_port.arsize = 3'b011;
+            req_to_dram.arsize = 3'b011;
             // Burstのアドレスの進み方. 00(FIXED) => 全ビート同アドレス, 01(INCR) => beatごとにアドレスが増える.
-            axi_cache_port.arburst = 2'b01;
+            req_to_dram.arburst = 2'b01;
             // lrscのlrに相当する.
-            axi_cache_port.arlock = 0;
+            req_to_dram.arlock = 0;
             // transactionのキャッシュ属性. 
             // arcache[0]=>
-            axi_cache_port.arcache = 4'b0000;
+            req_to_dram.arcache = 4'b0000;
             // 保護属性.arprot[0]=>都県命令か,aprot[1]=>non-secureか,aprot[2]=>命令アクセスかどうか.
-            axi_cache_port.arprot = 3'b000;
-            axi_cache_port.arvalid = 1;
+            req_to_dram.arprot = 3'b000;
+            req_to_dram.arvalid = 1;
 
           end
         end
       end
-
-
-
     end
-
-
   end
+
+
 
   // -----------------------------------------------------------------------------------------------------------
   // リクエストの送信が成功したかの確認,及びリクエスト中かどうかのフラグ管理
@@ -382,10 +398,10 @@ module AXI_memory_arbiter_buf
     during_r_request_next = during_r_request;
     requesting_cache_req_next = requesting_cache_req;
 
-    if (axi_cache_port.awvalid && axi_cache_port.awready) begin
+    if (req_to_dram.awvalid && res_from_dram.awready) begin
       during_w_addr_request_next = 1;
     end
-    if (axi_cache_port.wvalid && axi_cache_port.wready) begin
+    if (req_to_dram.wvalid && res_from_dram.wready) begin
       during_w_data_request_next = 1;
     end
     // w,aw両方の成功が確定した瞬間
@@ -398,7 +414,7 @@ module AXI_memory_arbiter_buf
 
 
     // readのreq
-    if (axi_cache_port.arvalid && axi_cache_port.arready) begin
+    if (req_to_dram.arvalid && res_from_dram.arready) begin
       num_of_used_cache_req = 1;
       during_r_request_next = 1;
       requesting_cache_req_next = cache_buf_r_data_strc[cache_buf_read_idx_prev.bank_idx];
@@ -408,8 +424,8 @@ module AXI_memory_arbiter_buf
     // メインメモリからの返却
     // ---------------------------------------------------------------------------------------------------
 
-    cache_port.res = '{default: 0};
-    if (axi_cache_port.bvalid) begin
+    res_to_cache = '{default: 0};
+    if (res_from_dram.bvalid) begin
       // 書き込みリクエストが帰ってきたとき.
       during_w_addr_request_next = 0;
       during_w_data_request_next = 0;
@@ -418,11 +434,11 @@ module AXI_memory_arbiter_buf
       requesting_cache_req_next = '0;
 
       // cache_port.resを返す必要はない.
-      if (axi_cache_port.bresp != 2'b00 && axi_cache_port.bresp != 2'b01) begin
+      if (res_from_dram.bresp != 2'b00 && res_from_dram.bresp != 2'b01) begin
         $display("[ERROR][AXI_memory_arbiter_buf.sv] response error in axi request.");
         // $finish;
       end
-    end else if (axi_cache_port.rvalid) begin
+    end else if (res_from_dram.rvalid) begin
       // 読み込みリクエストが帰ってきたとき,
       during_w_addr_request_next = 0;
       during_w_data_request_next = 0;
@@ -430,13 +446,13 @@ module AXI_memory_arbiter_buf
       during_r_request_next = 0;
       requesting_cache_req_next = '0;
 
-      if (axi_cache_port.rresp == 2'b00 || axi_cache_port.rresp == 2'b01) begin
-        cache_port.res[0] = '{
+      if (res_from_dram.rresp == 2'b00 || res_from_dram.rresp == 2'b01) begin
+        res_to_cache[0] = '{
             valid: 1,
             id: requesting_cache_req.id,
             id_sub: requesting_cache_req.id_sub,
             paddr_mig_aligned: requesting_cache_req.paddr_mig_aligned,
-            data: axi_cache_port.rdata
+            data: res_from_dram.rdata
         };
       end else begin
         $display("[ERROR][AXI_memory_arbiter_buf.sv] response error in axi request.");
@@ -473,11 +489,11 @@ module AXI_memory_arbiter_buf
   // readyの作成,固定値の出力
   // ----------------------------------------------------------------------------------------------------
   always_comb begin
-    cache_port.ready = CACHE_BUF_SIZE - 32'(noei_cache_buf_next) >= NUM_OF_CACHE_REQ_OUT;
-  end
-  always_comb begin
-    axi_cache_port.rready = 1;
-    axi_cache_port.bready = 1;
+    ready_to_cache = CACHE_BUF_SIZE - 32'(noei_cache_buf_next) >= NUM_OF_REQ_FROM_CACHE;
+
+    // 
+    req_to_dram.rready = 1;
+    req_to_dram.bready = 1;
   end
 
   // ----------------------------------------------------------------------------------------------------

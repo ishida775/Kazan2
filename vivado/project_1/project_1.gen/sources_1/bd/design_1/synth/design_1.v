@@ -2,7 +2,7 @@
 //Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-//Date        : Sun Jun 21 12:35:35 2026
+//Date        : Mon Jun 22 00:31:01 2026
 //Host        : Triton running 64-bit Ubuntu 24.04.4 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -96,16 +96,16 @@ module design_1
   wire TopWrapper_0_axi_icache_port_BREADY;
   wire [1:0]TopWrapper_0_axi_icache_port_BRESP;
   wire TopWrapper_0_axi_icache_port_BVALID;
-  wire [63:0]TopWrapper_0_axi_icache_port_RDATA;
+  wire [127:0]TopWrapper_0_axi_icache_port_RDATA;
   wire [5:0]TopWrapper_0_axi_icache_port_RID;
   wire TopWrapper_0_axi_icache_port_RLAST;
   wire TopWrapper_0_axi_icache_port_RREADY;
   wire [1:0]TopWrapper_0_axi_icache_port_RRESP;
   wire TopWrapper_0_axi_icache_port_RVALID;
-  wire [63:0]TopWrapper_0_axi_icache_port_WDATA;
+  wire [127:0]TopWrapper_0_axi_icache_port_WDATA;
   wire TopWrapper_0_axi_icache_port_WLAST;
   wire TopWrapper_0_axi_icache_port_WREADY;
-  wire [7:0]TopWrapper_0_axi_icache_port_WSTRB;
+  wire [15:0]TopWrapper_0_axi_icache_port_WSTRB;
   wire TopWrapper_0_axi_icache_port_WVALID;
   wire btn;
   wire cts;

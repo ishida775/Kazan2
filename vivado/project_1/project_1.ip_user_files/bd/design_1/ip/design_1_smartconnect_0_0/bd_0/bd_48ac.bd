@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xDD8D8C24A7D0F2A5",
+      "boundary_crc": "0xBF554174D071BA84",
       "design_src": "SBD",
       "device": "xck26-sfvc784-2LV-c",
       "name": "bd_48ac",
@@ -223,7 +223,7 @@
             "value_src": "default_prop"
           },
           "DATA_WIDTH": {
-            "value": "64",
+            "value": "128",
             "value_src": "const_prop"
           },
           "FREQ_HZ": {
@@ -780,7 +780,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "85"
+                "value": "149"
               },
               "S_LATENCY": {
                 "value": "0"
@@ -872,7 +872,7 @@
                 "value": "2"
               },
               "PAYLD_WIDTH": {
-                "value": "88"
+                "value": "160"
               },
               "S_LATENCY": {
                 "value": "0"
@@ -1503,13 +1503,13 @@
             "value": "2"
           },
           "SC_RDATA_WIDTH": {
-            "value": "64"
+            "value": "128"
           },
           "SC_RUSER_BITS_PER_BYTE": {
             "value": "0"
           },
           "SC_WDATA_WIDTH": {
-            "value": "64"
+            "value": "128"
           },
           "SC_WUSER_BITS_PER_BYTE": {
             "value": "0"
@@ -1624,55 +1624,55 @@
                 "value": "2"
               },
               "M00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_PIPELINE": {
                 "value": "0"
@@ -1825,7 +1825,7 @@
                 "value": "8"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_SEND_PIPELINE": {
                 "value": "0"
@@ -1840,55 +1840,55 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "85"
+                "value": "149"
               },
               "S00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "SC_ROUTE_WIDTH": {
                 "value": "2"
@@ -1933,55 +1933,55 @@
                 "value": "2"
               },
               "M00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_PIPELINE": {
                 "value": "0"
@@ -2086,55 +2086,55 @@
                 "value": "2"
               },
               "M00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_PIPELINE": {
                 "value": "0"
@@ -2149,7 +2149,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "88"
+                "value": "160"
               },
               "S00_NUM_BYTES": {
                 "value": "8"
@@ -2287,7 +2287,7 @@
                 "value": "8"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_SEND_PIPELINE": {
                 "value": "0"
@@ -2305,52 +2305,52 @@
                 "value": "7"
               },
               "S00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "SC_ROUTE_WIDTH": {
                 "value": "2"
@@ -2537,7 +2537,7 @@
                 "value": "2"
               },
               "RDATA_WIDTH": {
-                "value": "64"
+                "value": "128"
               },
               "READ_WRITE_MODE": {
                 "value": "READ_WRITE"
@@ -2648,7 +2648,7 @@
                 "value": "0"
               },
               "WDATA_WIDTH": {
-                "value": "64"
+                "value": "128"
               }
             },
             "interface_ports": {
@@ -2693,7 +2693,7 @@
                 "value": "1"
               },
               "RDATA_WIDTH": {
-                "value": "64"
+                "value": "128"
               },
               "READ_WRITE_MODE": {
                 "value": "READ_WRITE"
@@ -2711,7 +2711,7 @@
                 "value": "6"
               },
               "WDATA_WIDTH": {
-                "value": "64"
+                "value": "128"
               }
             },
             "interface_ports": {
@@ -2741,12 +2741,6 @@
                 "value": "2"
               },
               "IS_CASCADED": {
-                "value": "0"
-              },
-              "LIMIT_READ_LENGTH": {
-                "value": "0"
-              },
-              "LIMIT_WRITE_LENGTH": {
                 "value": "0"
               },
               "MAX_RUSER_BITS_PER_BYTE": {
@@ -2783,7 +2777,7 @@
                 "value": "1"
               },
               "RDATA_WIDTH": {
-                "value": "64"
+                "value": "128"
               },
               "READ_WRITE_MODE": {
                 "value": "READ_WRITE"
@@ -2834,7 +2828,7 @@
                 "value": "0"
               },
               "WDATA_WIDTH": {
-                "value": "64"
+                "value": "128"
               }
             },
             "interface_ports": {
@@ -2907,10 +2901,10 @@
             "value": "2"
           },
           "AXI_RDATA_WIDTH": {
-            "value": "64"
+            "value": "128"
           },
           "AXI_WDATA_WIDTH": {
-            "value": "64"
+            "value": "128"
           },
           "MSC_ROUTE_WIDTH": {
             "value": "1"
@@ -2934,13 +2928,13 @@
             "value": "2"
           },
           "SC_RDATA_WIDTH": {
-            "value": "64"
+            "value": "128"
           },
           "SC_RUSER_BITS_PER_BYTE": {
             "value": "0"
           },
           "SC_WDATA_WIDTH": {
-            "value": "64"
+            "value": "128"
           },
           "SC_WUSER_BITS_PER_BYTE": {
             "value": "0"
@@ -3055,55 +3049,55 @@
                 "value": "2"
               },
               "M00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_PIPELINE": {
                 "value": "0"
@@ -3121,52 +3115,52 @@
                 "value": "157"
               },
               "S00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "SC_ROUTE_WIDTH": {
                 "value": "1"
@@ -3208,55 +3202,55 @@
                 "value": "2"
               },
               "M00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_SEND_PIPELINE": {
                 "value": "0"
@@ -3271,55 +3265,55 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "85"
+                "value": "149"
               },
               "S00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "SC_ROUTE_WIDTH": {
                 "value": "2"
@@ -3364,55 +3358,55 @@
                 "value": "2"
               },
               "M00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_PIPELINE": {
                 "value": "0"
@@ -3430,52 +3424,52 @@
                 "value": "157"
               },
               "S00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "SC_ROUTE_WIDTH": {
                 "value": "1"
@@ -3517,55 +3511,55 @@
                 "value": "2"
               },
               "M00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_PIPELINE": {
                 "value": "0"
@@ -3580,55 +3574,55 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "88"
+                "value": "160"
               },
               "S00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "SC_ROUTE_WIDTH": {
                 "value": "1"
@@ -3670,55 +3664,55 @@
                 "value": "2"
               },
               "M00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_SEND_PIPELINE": {
                 "value": "0"
@@ -3736,52 +3730,52 @@
                 "value": "7"
               },
               "S00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "SC_ROUTE_WIDTH": {
                 "value": "2"
@@ -3950,13 +3944,13 @@
             "value": "2"
           },
           "SC_RDATA_WIDTH": {
-            "value": "64"
+            "value": "128"
           },
           "SC_RUSER_BITS_PER_BYTE": {
             "value": "0"
           },
           "SC_WDATA_WIDTH": {
-            "value": "64"
+            "value": "128"
           },
           "SC_WUSER_BITS_PER_BYTE": {
             "value": "0"
@@ -4115,7 +4109,7 @@
                 "value": "8"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_SEND_PIPELINE": {
                 "value": "0"
@@ -4133,52 +4127,52 @@
                 "value": "157"
               },
               "S00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "SC_ROUTE_WIDTH": {
                 "value": "1"
@@ -4220,55 +4214,55 @@
                 "value": "2"
               },
               "M00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_PIPELINE": {
                 "value": "0"
@@ -4283,7 +4277,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "85"
+                "value": "149"
               },
               "S00_NUM_BYTES": {
                 "value": "8"
@@ -4421,7 +4415,7 @@
                 "value": "8"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_SEND_PIPELINE": {
                 "value": "0"
@@ -4439,52 +4433,52 @@
                 "value": "157"
               },
               "S00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "SC_ROUTE_WIDTH": {
                 "value": "1"
@@ -4574,7 +4568,7 @@
                 "value": "8"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_SEND_PIPELINE": {
                 "value": "0"
@@ -4589,55 +4583,55 @@
                 "value": "2"
               },
               "PAYLD_WIDTH": {
-                "value": "88"
+                "value": "160"
               },
               "S00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "S15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "SC_ROUTE_WIDTH": {
                 "value": "1"
@@ -4682,55 +4676,55 @@
                 "value": "2"
               },
               "M00_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M01_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M02_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M03_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M04_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M05_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M06_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M07_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M08_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M09_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M10_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M11_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M12_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M13_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M14_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M15_NUM_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "MAX_PAYLD_BYTES": {
-                "value": "8"
+                "value": "16"
               },
               "M_PIPELINE": {
                 "value": "0"

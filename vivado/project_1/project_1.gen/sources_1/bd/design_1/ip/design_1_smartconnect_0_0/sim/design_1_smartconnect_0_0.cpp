@@ -195,7 +195,7 @@ void design_1_smartconnect_0_0::before_end_of_elaboration()
 
   // 'S01_AXI' transactor parameters
     xsc::common_cpp::properties S01_AXI_transactor_param_props;
-    S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "64");
+    S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "128");
     S01_AXI_transactor_param_props.addLong("FREQ_HZ", "11999880");
     S01_AXI_transactor_param_props.addLong("ID_WIDTH", "6");
     S01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "49");
@@ -228,7 +228,7 @@ void design_1_smartconnect_0_0::before_end_of_elaboration()
     S01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S01_AXI_transactor_param_props.addString("CLK_DOMAIN", "design_1_zynq_ultra_ps_e_0_0_pl_clk0");
 
-    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<64,49,6,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
+    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<128,49,6,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
 
     // S01_AXI' transactor ports
 
@@ -529,7 +529,7 @@ void design_1_smartconnect_0_0::before_end_of_elaboration()
 
   // 'S01_AXI' transactor parameters
     xsc::common_cpp::properties S01_AXI_transactor_param_props;
-    S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "64");
+    S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "128");
     S01_AXI_transactor_param_props.addLong("FREQ_HZ", "11999880");
     S01_AXI_transactor_param_props.addLong("ID_WIDTH", "6");
     S01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "49");
@@ -562,7 +562,7 @@ void design_1_smartconnect_0_0::before_end_of_elaboration()
     S01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S01_AXI_transactor_param_props.addString("CLK_DOMAIN", "design_1_zynq_ultra_ps_e_0_0_pl_clk0");
 
-    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<64,49,6,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
+    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<128,49,6,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
 
     // S01_AXI' transactor ports
 
@@ -863,7 +863,7 @@ void design_1_smartconnect_0_0::before_end_of_elaboration()
 
   // 'S01_AXI' transactor parameters
     xsc::common_cpp::properties S01_AXI_transactor_param_props;
-    S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "64");
+    S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "128");
     S01_AXI_transactor_param_props.addLong("FREQ_HZ", "11999880");
     S01_AXI_transactor_param_props.addLong("ID_WIDTH", "6");
     S01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "49");
@@ -896,7 +896,7 @@ void design_1_smartconnect_0_0::before_end_of_elaboration()
     S01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S01_AXI_transactor_param_props.addString("CLK_DOMAIN", "design_1_zynq_ultra_ps_e_0_0_pl_clk0");
 
-    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<64,49,6,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
+    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<128,49,6,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
 
     // S01_AXI' transactor ports
 
@@ -1167,7 +1167,7 @@ design_1_smartconnect_0_0::design_1_smartconnect_0_0(const sc_core::sc_module_na
   mp_S00_AXI_transactor->RST(aresetn);
   // configure S01_AXI_transactor
     xsc::common_cpp::properties S01_AXI_transactor_param_props;
-    S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "64");
+    S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "128");
     S01_AXI_transactor_param_props.addLong("FREQ_HZ", "11999880");
     S01_AXI_transactor_param_props.addLong("ID_WIDTH", "6");
     S01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "49");
@@ -1200,7 +1200,7 @@ design_1_smartconnect_0_0::design_1_smartconnect_0_0(const sc_core::sc_module_na
     S01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S01_AXI_transactor_param_props.addString("CLK_DOMAIN", "design_1_zynq_ultra_ps_e_0_0_pl_clk0");
 
-    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<64,49,6,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
+    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<128,49,6,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
   mp_S01_AXI_transactor->AWID(S01_AXI_awid);
   mp_S01_AXI_transactor->AWADDR(S01_AXI_awaddr);
   mp_S01_AXI_transactor->AWLEN(S01_AXI_awlen);
@@ -1500,7 +1500,7 @@ design_1_smartconnect_0_0::design_1_smartconnect_0_0(const sc_core::sc_module_na
   mp_S00_AXI_transactor->RST(aresetn);
   // configure S01_AXI_transactor
     xsc::common_cpp::properties S01_AXI_transactor_param_props;
-    S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "64");
+    S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "128");
     S01_AXI_transactor_param_props.addLong("FREQ_HZ", "11999880");
     S01_AXI_transactor_param_props.addLong("ID_WIDTH", "6");
     S01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "49");
@@ -1533,7 +1533,7 @@ design_1_smartconnect_0_0::design_1_smartconnect_0_0(const sc_core::sc_module_na
     S01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S01_AXI_transactor_param_props.addString("CLK_DOMAIN", "design_1_zynq_ultra_ps_e_0_0_pl_clk0");
 
-    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<64,49,6,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
+    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<128,49,6,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
   mp_S01_AXI_transactor->AWID(S01_AXI_awid);
   mp_S01_AXI_transactor->AWADDR(S01_AXI_awaddr);
   mp_S01_AXI_transactor->AWLEN(S01_AXI_awlen);
@@ -1754,6 +1754,6 @@ XMSC_MODULE_EXPORT(design_1_smartconnect_0_0);
 
 #ifdef RIVIERA
 SC_MODULE_EXPORT(design_1_smartconnect_0_0);
-SC_REGISTER_BV(64);
+SC_REGISTER_BV(128);
 #endif
 

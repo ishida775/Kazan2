@@ -56,12 +56,7 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "design_1_TopWrapper_0_0_synth_1" START { ROLLUP_AUTO }
-set_param power.BramSDPPropagationFix 1
-set_param chipscope.maxJobs 4
 set_param bd.open.in_stealth_mode 1
-set_param power.enableUnconnectedCarry8PinPower 1
-set_param power.enableCarry8RouteBelPower 1
-set_param power.enableLutRouteBelPower 1
 set_msg_config -id {HDL-1065} -limit 10000
 set_param project.vivado.isBlockSynthRun true
 OPTRACE "Creating in-memory project" START { }
@@ -102,7 +97,6 @@ set_property file_type "Verilog Header" [get_files /home/ishida/Documents/Kazan2
 set_property file_type "Verilog Header" [get_files /home/ishida/Documents/Kazan2/src/Renamer_PROPS.svh]
 read_verilog -library xil_defaultlib -sv {
   /home/ishida/Documents/Kazan2/src/ALU.sv
-  /home/ishida/Documents/Kazan2/src/AXI_if.sv
   /home/ishida/Documents/Kazan2/src/AXI_memory_arbiter_buf.sv
   /home/ishida/Documents/Kazan2/src/ArithmeticUnit.sv
   /home/ishida/Documents/Kazan2/src/BTB.sv
@@ -143,7 +137,8 @@ read_verilog -library xil_defaultlib -sv {
   /home/ishida/Documents/Kazan2/src/csru_renamer_if.sv
   /home/ishida/Documents/Kazan2/src/dtlb_if.sv
   /home/ishida/Documents/Kazan2/src/itlb_if.sv
-  /home/ishida/Documents/Kazan2/src/mm_if.sv
+  /home/ishida/Documents/Kazan2/src/mm_dcache_if.sv
+  /home/ishida/Documents/Kazan2/src/mm_icache_if.sv
   /home/ishida/Documents/Kazan2/src/pcgen.sv
   /home/ishida/Documents/Kazan2/src/ram_1r1w_bram.sv
   /home/ishida/Documents/Kazan2/src/ram_1r1w_lutram.sv

@@ -3,8 +3,8 @@
 # SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
 # IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
 # SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
-# Start of session at: Sun Jun 21 12:35:49 2026
-# Process ID         : 237029
+# Start of session at: Mon Jun 22 00:31:05 2026
+# Process ID         : 22724
 # Current directory  : /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_smartconnect_0_0_synth_1
 # Command line       : vivado -log design_1_smartconnect_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_smartconnect_0_0.tcl
 # Log file           : /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_smartconnect_0_0_synth_1/design_1_smartconnect_0_0.vds
@@ -13,13 +13,13 @@
 # Platform           : Ubuntu
 # Operating System   : Ubuntu 24.04.4 LTS
 # Processor Detail   : AMD Ryzen 7 9700X 8-Core Processor
-# CPU Frequency      : 5028.775 MHz
+# CPU Frequency      : 5381.166 MHz
 # CPU Physical cores : 8
 # CPU Logical cores  : 16
 # Host memory        : 32679 MB
 # Swap memory        : 8589 MB
 # Total Virtual      : 41269 MB
-# Available Virtual  : 26966 MB
+# Available Virtual  : 33594 MB
 #-----------------------------------------------------------
 source design_1_smartconnect_0_0.tcl -notrace
 INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_smartconnect_0_0
@@ -30,9 +30,9 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xck26'
 INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 237371
+INFO: [Synth 8-7075] Helper process launched with PID 22794
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2468.156 ; gain = 127.688 ; free physical = 2607 ; free virtual = 17522
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2468.082 ; gain = 127.688 ; free physical = 16420 ; free virtual = 28897
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-10507] attribute 'X_INTERFACE_MODE' is already specified; last one will take precedence [/home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_2/synth/bd_48ac_arsw_0.sv:83]
 WARNING: [Synth 8-10507] attribute 'X_INTERFACE_PARAMETER' is already specified; last one will take precedence [/home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_2/synth/bd_48ac_arsw_0.sv:84]
@@ -239,13 +239,18 @@ INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_r
 INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
 INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
 INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_AB_reg_slice.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
 WARNING: [Synth 8-7129] Port aclk in module sc_util_v1_0_4_pipeline__parameterized0 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port aclken in module sc_util_v1_0_4_pipeline__parameterized0 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port areset in module sc_util_v1_0_4_pipeline__parameterized0 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port din[0] in module sc_util_v1_0_4_onehot_to_binary__parameterized1 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port aclk in module sc_util_v1_0_4_pipeline__parameterized7 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port aclken in module sc_util_v1_0_4_pipeline__parameterized7 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port areset in module sc_util_v1_0_4_pipeline__parameterized7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port aclk in module sc_util_v1_0_4_pipeline__parameterized8 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port aclken in module sc_util_v1_0_4_pipeline__parameterized8 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port areset in module sc_util_v1_0_4_pipeline__parameterized8 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port connectivity[1] in module sc_switchboard_v1_0_8_top__parameterized2 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port connectivity[0] in module sc_switchboard_v1_0_8_top__parameterized2 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port din[0] in module sc_util_v1_0_4_onehot_to_binary__parameterized2 is either unconnected or has no load
@@ -274,85 +279,85 @@ WARNING: [Synth 8-7129] Port injectdbiterra in module xpm_memory_base__parameter
 WARNING: [Synth 8-7129] Port clkb in module xpm_memory_base__parameterized10 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port regceb in module xpm_memory_base__parameterized10 is either unconnected or has no load
 WARNING: [Synth 8-7129] Port web[0] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[87] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[86] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[85] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[84] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[83] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[82] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[81] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[80] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[79] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[78] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[77] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[76] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[75] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[74] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[73] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[72] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[71] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[70] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[69] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[68] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[67] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[66] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[65] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[64] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[63] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[62] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[61] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[60] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[59] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[58] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[57] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[56] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[55] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[54] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[53] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[52] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[51] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[50] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[49] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[48] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[47] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[46] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[45] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[44] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[43] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[42] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[41] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[40] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[39] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[38] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[37] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[36] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[35] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[34] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[33] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[32] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[31] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[30] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[29] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[28] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[27] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[26] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[25] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[24] in module xpm_memory_base__parameterized10 is either unconnected or has no load
-WARNING: [Synth 8-7129] Port dinb[23] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[159] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[158] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[157] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[156] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[155] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[154] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[153] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[152] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[151] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[150] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[149] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[148] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[147] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[146] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[145] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[144] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[143] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[142] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[141] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[140] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[139] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[138] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[137] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[136] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[135] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[134] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[133] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[132] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[131] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[130] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[129] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[128] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[127] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[126] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[125] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[124] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[123] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[122] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[121] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[120] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[119] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[118] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[117] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[116] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[115] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[114] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[113] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[112] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[111] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[110] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[109] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[108] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[107] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[106] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[105] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[104] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[103] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[102] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[101] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[100] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[99] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[98] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[97] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[96] in module xpm_memory_base__parameterized10 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[95] in module xpm_memory_base__parameterized10 is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2676.094 ; gain = 335.625 ; free physical = 1970 ; free virtual = 16889
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2743.590 ; gain = 403.195 ; free physical = 16073 ; free virtual = 28563
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2676.094 ; gain = 335.625 ; free physical = 1958 ; free virtual = 16877
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2746.559 ; gain = 406.164 ; free physical = 16205 ; free virtual = 28695
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2676.094 ; gain = 335.625 ; free physical = 1958 ; free virtual = 16877
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2746.559 ; gain = 406.164 ; free physical = 16205 ; free virtual = 28695
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2839.492 ; gain = 0.000 ; free physical = 1097 ; free virtual = 16020
+Netlist sorting complete. Time (s): cpu = 00:00:00.99 ; elapsed = 00:00:01 . Memory (MB): peak = 2955.449 ; gain = 0.000 ; free physical = 16128 ; free virtual = 28618
 INFO: [Netlist 29-17] Analyzing 13 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
@@ -376,16 +381,16 @@ Resolution: To avoid this warning, move constraints listed in [.Xil/design_1_sma
 INFO: [Project 1-1714] 69 XPM XDC files have been applied to the design.
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3330.359 ; gain = 0.000 ; free physical = 575 ; free virtual = 13993
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3480.652 ; gain = 0.000 ; free physical = 17236 ; free virtual = 29735
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 13 instances were transformed.
   FDR => FDRE: 12 instances
   SRL16 => SRL16E: 1 instance 
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.75 ; elapsed = 00:00:00.34 . Memory (MB): peak = 3330.359 ; gain = 0.000 ; free physical = 535 ; free virtual = 13953
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.78 ; elapsed = 00:00:00.34 . Memory (MB): peak = 3480.652 ; gain = 0.000 ; free physical = 17257 ; free virtual = 29755
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:22 ; elapsed = 00:00:20 . Memory (MB): peak = 3330.359 ; gain = 989.891 ; free physical = 283 ; free virtual = 13655
+Finished Constraint Validation : Time (s): cpu = 00:00:22 ; elapsed = 00:00:20 . Memory (MB): peak = 3480.652 ; gain = 1140.258 ; free physical = 17273 ; free virtual = 29797
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
@@ -393,7 +398,7 @@ Start Loading Part and Timing Information
 Loading part: xck26-sfvc784-2LV-c
 INFO: [Synth 8-6742] Reading net delay rules and data
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:22 ; elapsed = 00:00:20 . Memory (MB): peak = 3338.363 ; gain = 997.895 ; free physical = 287 ; free virtual = 13659
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:22 ; elapsed = 00:00:20 . Memory (MB): peak = 3488.656 ; gain = 1148.262 ; free physical = 17273 ; free virtual = 29796
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
@@ -469,7 +474,7 @@ Applied set_property KEEP_HIERARCHY = SOFT for inst/s01_nodes/s01_r_node/inst/in
 Applied set_property KEEP_HIERARCHY = SOFT for inst/s00_nodes/s00_w_node/inst/inst_mi_handler/\gen_normal_area.inst_fifo_node_payld /\gen_xpm_memory_fifo.inst_fifo /\gen_mem_rep[0].inst_xpm_memory . (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for inst/s01_nodes/s01_w_node/inst/inst_mi_handler/\gen_normal_area.inst_fifo_node_payld /\gen_xpm_memory_fifo.inst_fifo /\gen_mem_rep[0].inst_xpm_memory . (constraint file  auto generated constraint).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:22 ; elapsed = 00:00:20 . Memory (MB): peak = 3338.363 ; gain = 997.895 ; free physical = 287 ; free virtual = 13659
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:22 ; elapsed = 00:00:20 . Memory (MB): peak = 3488.656 ; gain = 1148.262 ; free physical = 17273 ; free virtual = 29796
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
 INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
@@ -480,22 +485,33 @@ INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_r
 INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_AB_reg_slice.state_reg' through user attribute
 INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_AB_reg_slice.state_reg' through user attribute
 INFO: [Synth 8-802] inferred FSM for state register 'gen_axi.gen_write.write_cs_reg' in module 'sc_mmu_v1_0_14_decerr_slave'
-INFO: [Synth 8-802] inferred FSM for state register 'gen_endpoint.w_state_reg' in module 'sc_mmu_v1_0_14_top__xdcDup__1'
-INFO: [Synth 8-802] inferred FSM for state register 'gen_endpoint.r_state_reg' in module 'sc_mmu_v1_0_14_top__xdcDup__1'
-INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
-INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
-INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
-INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
-INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
-INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
-INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
-INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
-INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
-INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
-INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_AB_reg_slice.state_reg' through user attribute
-INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_AB_reg_slice.state_reg' through user attribute
 INFO: [Synth 8-802] inferred FSM for state register 'gen_endpoint.w_state_reg' in module 'sc_mmu_v1_0_14_top'
 INFO: [Synth 8-802] inferred FSM for state register 'gen_endpoint.r_state_reg' in module 'sc_mmu_v1_0_14_top'
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_AB_reg_slice.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_AB_reg_slice.state_reg' through user attribute
+INFO: [Synth 8-802] inferred FSM for state register 'gen_axi.gen_write.write_cs_reg' in module 'sc_mmu_v1_0_14_decerr_slave__parameterized0'
+INFO: [Synth 8-802] inferred FSM for state register 'gen_endpoint.w_state_reg' in module 'sc_mmu_v1_0_14_top__parameterized0'
+INFO: [Synth 8-802] inferred FSM for state register 'gen_endpoint.r_state_reg' in module 'sc_mmu_v1_0_14_top__parameterized0'
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_pipelined.state_reg' through user attribute
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
@@ -504,26 +520,6 @@ INFO: [Synth 8-802] inferred FSM for state register 'gen_endpoint.r_state_reg' i
             P_WRITE_RESP |                              100 |                               10
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'gen_axi.gen_write.write_cs_reg' using encoding 'one-hot' in module 'sc_mmu_v1_0_14_decerr_slave'
----------------------------------------------------------------------------------------------------
-                   State |                     New Encoding |                Previous Encoding 
----------------------------------------------------------------------------------------------------
-                  iSTATE |                               00 | 00000000000000000000000000000000
-*
-                 W_STALL |                               01 | 00000000000000000000000000000001
-               W_PENDING |                               10 | 00000000000000000000000000000010
-                W_DECERR |                               11 | 00000000000000000000000000000011
----------------------------------------------------------------------------------------------------
-INFO: [Synth 8-3354] encoded FSM with state register 'gen_endpoint.w_state_reg' using encoding 'sequential' in module 'sc_mmu_v1_0_14_top__xdcDup__1'
----------------------------------------------------------------------------------------------------
-                   State |                     New Encoding |                Previous Encoding 
----------------------------------------------------------------------------------------------------
-                  iSTATE |                             0001 | 00000000000000000000000000000000
-*
-                 R_STALL |                             0010 | 00000000000000000000000000000001
-               R_PENDING |                             0100 | 00000000000000000000000000000010
-                R_DECERR |                             1000 | 00000000000000000000000000000011
----------------------------------------------------------------------------------------------------
-INFO: [Synth 8-3354] encoded FSM with state register 'gen_endpoint.r_state_reg' using encoding 'one-hot' in module 'sc_mmu_v1_0_14_top__xdcDup__1'
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
@@ -544,92 +540,143 @@ INFO: [Synth 8-3354] encoded FSM with state register 'gen_endpoint.w_state_reg' 
                 R_DECERR |                             1000 | 00000000000000000000000000000011
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'gen_endpoint.r_state_reg' using encoding 'one-hot' in module 'sc_mmu_v1_0_14_top'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+            P_WRITE_IDLE |                              001 |                               00
+            P_WRITE_DATA |                              010 |                               01
+            P_WRITE_RESP |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'gen_axi.gen_write.write_cs_reg' using encoding 'one-hot' in module 'sc_mmu_v1_0_14_decerr_slave__parameterized0'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  iSTATE |                               00 | 00000000000000000000000000000000
+*
+                 W_STALL |                               01 | 00000000000000000000000000000001
+               W_PENDING |                               10 | 00000000000000000000000000000010
+                W_DECERR |                               11 | 00000000000000000000000000000011
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'gen_endpoint.w_state_reg' using encoding 'sequential' in module 'sc_mmu_v1_0_14_top__parameterized0'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  iSTATE |                             0001 | 00000000000000000000000000000000
+*
+                 R_STALL |                             0010 | 00000000000000000000000000000001
+               R_PENDING |                             0100 | 00000000000000000000000000000010
+                R_DECERR |                             1000 | 00000000000000000000000000000011
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'gen_endpoint.r_state_reg' using encoding 'one-hot' in module 'sc_mmu_v1_0_14_top__parameterized0'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:24 ; elapsed = 00:00:22 . Memory (MB): peak = 3338.363 ; gain = 997.895 ; free physical = 273 ; free virtual = 13754
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:25 ; elapsed = 00:00:23 . Memory (MB): peak = 3488.656 ; gain = 1148.262 ; free physical = 17254 ; free virtual = 29784
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
 ---------------------------------------------------------------------------------
 Detailed RTL Component Info : 
 +---Adders : 
-	   2 Input    8 Bit       Adders := 16    
+	   2 Input   32 Bit       Adders := 1     
+	   2 Input    8 Bit       Adders := 19    
+	   3 Input    8 Bit       Adders := 2     
+	   4 Input    8 Bit       Adders := 4     
 	   2 Input    7 Bit       Adders := 8     
 	   3 Input    6 Bit       Adders := 4     
 	   2 Input    6 Bit       Adders := 185   
-	   2 Input    5 Bit       Adders := 6     
-	   3 Input    5 Bit       Adders := 4     
+	   2 Input    5 Bit       Adders := 8     
+	   3 Input    5 Bit       Adders := 6     
 	   4 Input    5 Bit       Adders := 4     
-	   2 Input    4 Bit       Adders := 40    
+	   2 Input    4 Bit       Adders := 46    
 	   3 Input    4 Bit       Adders := 4     
-	   2 Input    3 Bit       Adders := 20    
+	   2 Input    3 Bit       Adders := 17    
 	   2 Input    2 Bit       Adders := 4     
+	   2 Input    1 Bit       Adders := 6     
 	   3 Input    1 Bit       Adders := 6     
 +---XORs : 
 	   2 Input      1 Bit         XORs := 284   
 +---Registers : 
-	             2178 Bit    Registers := 54    
+	             2178 Bit    Registers := 58    
+	              512 Bit    Registers := 2     
+	              224 Bit    Registers := 1     
+	              178 Bit    Registers := 1     
 	              175 Bit    Registers := 2     
+	              167 Bit    Registers := 2     
+	              160 Bit    Registers := 3     
 	              157 Bit    Registers := 6     
-	              144 Bit    Registers := 2     
-	              106 Bit    Registers := 1     
-	              103 Bit    Registers := 2     
-	               88 Bit    Registers := 3     
-	               85 Bit    Registers := 3     
-	               76 Bit    Registers := 4     
-	               64 Bit    Registers := 6     
+	              149 Bit    Registers := 3     
+	              148 Bit    Registers := 2     
+	              144 Bit    Registers := 1     
+	              128 Bit    Registers := 2     
+	               76 Bit    Registers := 2     
+	               64 Bit    Registers := 8     
 	               47 Bit    Registers := 1     
 	               33 Bit    Registers := 1     
 	               25 Bit    Registers := 2     
-	               22 Bit    Registers := 2     
-	               19 Bit    Registers := 2     
+	               23 Bit    Registers := 1     
+	               22 Bit    Registers := 1     
+	               20 Bit    Registers := 1     
+	               19 Bit    Registers := 3     
 	               18 Bit    Registers := 8     
-	               16 Bit    Registers := 1     
-	               14 Bit    Registers := 2     
+	               16 Bit    Registers := 8     
+	               14 Bit    Registers := 1     
 	               12 Bit    Registers := 4     
-	                8 Bit    Registers := 26    
-	                7 Bit    Registers := 3     
+	                9 Bit    Registers := 1     
+	                8 Bit    Registers := 62    
+	                7 Bit    Registers := 11    
 	                6 Bit    Registers := 103   
-	                5 Bit    Registers := 14    
-	                4 Bit    Registers := 38    
-	                3 Bit    Registers := 69    
-	                2 Bit    Registers := 26    
-	                1 Bit    Registers := 725   
+	                5 Bit    Registers := 16    
+	                4 Bit    Registers := 48    
+	                3 Bit    Registers := 73    
+	                2 Bit    Registers := 33    
+	                1 Bit    Registers := 781   
 +---Muxes : 
-	   2 Input 2178 Bit        Muxes := 27    
+	   2 Input 2178 Bit        Muxes := 29    
+	   2 Input  512 Bit        Muxes := 2     
+	   2 Input  160 Bit        Muxes := 1     
 	   2 Input  157 Bit        Muxes := 2     
-	   2 Input   88 Bit        Muxes := 1     
-	   2 Input   85 Bit        Muxes := 2     
-	   2 Input   76 Bit        Muxes := 2     
-	   2 Input   64 Bit        Muxes := 22    
-	   2 Input   49 Bit        Muxes := 8     
+	   2 Input  149 Bit        Muxes := 2     
+	   2 Input  148 Bit        Muxes := 1     
+	   2 Input  144 Bit        Muxes := 1     
+	   2 Input  128 Bit        Muxes := 11    
+	   2 Input   76 Bit        Muxes := 1     
+	   2 Input   64 Bit        Muxes := 15    
+	   2 Input   49 Bit        Muxes := 10    
 	   2 Input   47 Bit        Muxes := 1     
 	   2 Input   33 Bit        Muxes := 1     
-	   2 Input   22 Bit        Muxes := 2     
-	   2 Input   18 Bit        Muxes := 2     
-	   2 Input   16 Bit        Muxes := 1     
-	   2 Input   14 Bit        Muxes := 2     
+	   2 Input   32 Bit        Muxes := 4     
+	   2 Input   23 Bit        Muxes := 1     
+	   2 Input   22 Bit        Muxes := 1     
+	   2 Input   20 Bit        Muxes := 1     
+	   2 Input   18 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 15    
+	   4 Input   16 Bit        Muxes := 1     
+	   2 Input   14 Bit        Muxes := 1     
 	   2 Input   12 Bit        Muxes := 4     
-	   2 Input    8 Bit        Muxes := 110   
-	   4 Input    8 Bit        Muxes := 8     
-	   3 Input    8 Bit        Muxes := 2     
+	   2 Input    9 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 152   
+	   4 Input    8 Bit        Muxes := 6     
+	   3 Input    8 Bit        Muxes := 1     
+	   7 Input    8 Bit        Muxes := 4     
 	   4 Input    7 Bit        Muxes := 16    
-	   2 Input    7 Bit        Muxes := 10    
+	   2 Input    7 Bit        Muxes := 28    
 	   2 Input    6 Bit        Muxes := 39    
 	   2 Input    5 Bit        Muxes := 12    
 	   4 Input    4 Bit        Muxes := 6     
-	   2 Input    4 Bit        Muxes := 24    
-	   4 Input    3 Bit        Muxes := 17    
-	   2 Input    3 Bit        Muxes := 20    
-	   5 Input    3 Bit        Muxes := 2     
-	   2 Input    2 Bit        Muxes := 154   
-	   4 Input    2 Bit        Muxes := 6     
+	   2 Input    4 Bit        Muxes := 43    
+	   5 Input    4 Bit        Muxes := 1     
+	   4 Input    3 Bit        Muxes := 21    
+	   2 Input    3 Bit        Muxes := 19    
+	   5 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 162   
+	   4 Input    2 Bit        Muxes := 7     
 	   7 Input    2 Bit        Muxes := 8     
-	   6 Input    1 Bit        Muxes := 193   
-	   4 Input    1 Bit        Muxes := 64    
-	   7 Input    1 Bit        Muxes := 54    
-	  12 Input    1 Bit        Muxes := 17    
-	   2 Input    1 Bit        Muxes := 432   
+	   6 Input    1 Bit        Muxes := 221   
+	   4 Input    1 Bit        Muxes := 68    
+	   7 Input    1 Bit        Muxes := 58    
+	  12 Input    1 Bit        Muxes := 21    
+	   2 Input    1 Bit        Muxes := 480   
 	   3 Input    1 Bit        Muxes := 18    
+	   5 Input    1 Bit        Muxes := 1     
 ---------------------------------------------------------------------------------
 Finished RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -647,7 +694,7 @@ Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:51 ; elapsed = 00:00:49 . Memory (MB): peak = 3338.363 ; gain = 997.895 ; free physical = 3198 ; free virtual = 16552
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:54 ; elapsed = 00:00:53 . Memory (MB): peak = 3488.656 ; gain = 1148.262 ; free physical = 17111 ; free virtual = 29661
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -662,22 +709,22 @@ Distributed RAM: Preliminary Mapping Report (see note below)
 |inst/i_0/\m00_nodes/m00_b_node/inst /\inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                     | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 19              | RAM32M16 x 2   | 
 |inst/i_0/\m00_nodes/m00_b_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 7               | RAM32M16 x 1   | 
 |inst/i_0/\m00_nodes/m00_r_node/inst /\inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                     | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 19              | RAM32M16 x 2   | 
-|inst/i_0/\m00_nodes/m00_r_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 85              | RAM32M16 x 7   | 
+|inst/i_0/\m00_nodes/m00_r_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 149             | RAM32M16 x 11  | 
 |inst/i_0/\m00_nodes/m00_w_node/inst /\inst_si_handler/gen_si_handler.gen_request_fifos.gen_req_fifo[0].inst_req_fifo/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 4 x 1                | RAM16X1D x 1   | 
 |inst/i_0/\m00_nodes/m00_w_node/inst /\inst_si_handler/gen_si_handler.gen_request_fifos.gen_req_fifo[1].inst_req_fifo/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 4 x 1                | RAM16X1D x 1   | 
-|inst/i_0/\m00_nodes/m00_w_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 106             | RAM32M16 x 8   | 
+|inst/i_0/\m00_nodes/m00_w_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 178             | RAM32M16 x 13  | 
 |inst/i_0/\s00_nodes/s00_ar_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                          | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 157             | RAM32M16 x 12  | 
 |inst/i_0/\s00_nodes/s00_aw_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                          | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 157             | RAM32M16 x 12  | 
 |inst/i_0/\s00_nodes/s00_b_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 25              | RAM32M16 x 2   | 
-|inst/i_0/\s00_nodes/s00_r_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 103             | RAM32M16 x 8   | 
+|inst/i_0/\s00_nodes/s00_r_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 167             | RAM32M16 x 12  | 
 |inst/i_0/\s00_nodes/s00_w_node/inst /\inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                     | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 18              | RAM32M16 x 2   | 
-|inst/i_0/\s00_nodes/s00_w_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 88              | RAM32M16 x 7   | 
+|inst/i_0/\s00_nodes/s00_w_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 160             | RAM32M16 x 12  | 
 |inst/i_0/\s01_nodes/s01_ar_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                          | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 157             | RAM32M16 x 12  | 
 |inst/i_0/\s01_nodes/s01_aw_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                          | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 157             | RAM32M16 x 12  | 
 |inst/i_0/\s01_nodes/s01_b_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 25              | RAM32M16 x 2   | 
-|inst/i_0/\s01_nodes/s01_r_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 103             | RAM32M16 x 8   | 
+|inst/i_0/\s01_nodes/s01_r_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 167             | RAM32M16 x 12  | 
 |inst/i_0/\s01_nodes/s01_w_node/inst /\inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                     | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 18              | RAM32M16 x 2   | 
-|inst/i_0/\s01_nodes/s01_w_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 88              | RAM32M16 x 7   | 
+|inst/i_0/\s01_nodes/s01_w_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 160             | RAM32M16 x 12  | 
 +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------+----------------+----------------------+----------------+
 
 Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
@@ -688,13 +735,13 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:56 ; elapsed = 00:00:54 . Memory (MB): peak = 3556.070 ; gain = 1215.602 ; free physical = 2927 ; free virtual = 16284
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:58 ; elapsed = 00:00:57 . Memory (MB): peak = 3625.941 ; gain = 1285.547 ; free physical = 16993 ; free virtual = 29574
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:58 ; elapsed = 00:00:56 . Memory (MB): peak = 3657.445 ; gain = 1316.977 ; free physical = 2821 ; free virtual = 16179
+Finished Timing Optimization : Time (s): cpu = 00:01:00 ; elapsed = 00:00:59 . Memory (MB): peak = 3692.113 ; gain = 1351.719 ; free physical = 16939 ; free virtual = 29520
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -709,22 +756,22 @@ Distributed RAM: Final Mapping Report
 |inst/i_0/\m00_nodes/m00_b_node/inst /\inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                     | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 19              | RAM32M16 x 2   | 
 |inst/i_0/\m00_nodes/m00_b_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 7               | RAM32M16 x 1   | 
 |inst/i_0/\m00_nodes/m00_r_node/inst /\inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                     | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 19              | RAM32M16 x 2   | 
-|inst/i_0/\m00_nodes/m00_r_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 85              | RAM32M16 x 7   | 
+|inst/i_0/\m00_nodes/m00_r_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 149             | RAM32M16 x 11  | 
 |inst/i_0/\m00_nodes/m00_w_node/inst /\inst_si_handler/gen_si_handler.gen_request_fifos.gen_req_fifo[0].inst_req_fifo/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 4 x 1                | RAM16X1D x 1   | 
 |inst/i_0/\m00_nodes/m00_w_node/inst /\inst_si_handler/gen_si_handler.gen_request_fifos.gen_req_fifo[1].inst_req_fifo/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 4 x 1                | RAM16X1D x 1   | 
-|inst/i_0/\m00_nodes/m00_w_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 106             | RAM32M16 x 8   | 
+|inst/i_0/\m00_nodes/m00_w_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 178             | RAM32M16 x 13  | 
 |inst/i_0/\s00_nodes/s00_ar_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                          | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 157             | RAM32M16 x 12  | 
 |inst/i_0/\s00_nodes/s00_aw_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                          | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 157             | RAM32M16 x 12  | 
 |inst/i_0/\s00_nodes/s00_b_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 25              | RAM32M16 x 2   | 
-|inst/i_0/\s00_nodes/s00_r_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 103             | RAM32M16 x 8   | 
+|inst/i_0/\s00_nodes/s00_r_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 167             | RAM32M16 x 12  | 
 |inst/i_0/\s00_nodes/s00_w_node/inst /\inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                     | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 18              | RAM32M16 x 2   | 
-|inst/i_0/\s00_nodes/s00_w_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 88              | RAM32M16 x 7   | 
+|inst/i_0/\s00_nodes/s00_w_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 160             | RAM32M16 x 12  | 
 |inst/i_0/\s01_nodes/s01_ar_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                          | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 157             | RAM32M16 x 12  | 
 |inst/i_0/\s01_nodes/s01_aw_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                          | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 157             | RAM32M16 x 12  | 
 |inst/i_0/\s01_nodes/s01_b_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 25              | RAM32M16 x 2   | 
-|inst/i_0/\s01_nodes/s01_r_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 103             | RAM32M16 x 8   | 
+|inst/i_0/\s01_nodes/s01_r_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 167             | RAM32M16 x 12  | 
 |inst/i_0/\s01_nodes/s01_w_node/inst /\inst_mi_handler/gen_normal_area.gen_fifo_req.inst_fifo_req/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                     | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 18              | RAM32M16 x 2   | 
-|inst/i_0/\s01_nodes/s01_w_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 88              | RAM32M16 x 7   | 
+|inst/i_0/\s01_nodes/s01_w_node/inst /\inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory /xpm_memory_base_inst                           | gen_wr_a.gen_word_narrow.mem_reg | User Attribute | 32 x 160             | RAM32M16 x 12  | 
 +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------+----------------+----------------------+----------------+
 
 ---------------------------------------------------------------------------------
@@ -734,7 +781,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:01:00 ; elapsed = 00:00:58 . Memory (MB): peak = 3673.461 ; gain = 1332.992 ; free physical = 2822 ; free virtual = 16180
+Finished Technology Mapping : Time (s): cpu = 00:01:02 ; elapsed = 00:01:01 . Memory (MB): peak = 3716.137 ; gain = 1375.742 ; free physical = 16931 ; free virtual = 29512
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -752,37 +799,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:01:02 ; elapsed = 00:01:00 . Memory (MB): peak = 3714.273 ; gain = 1373.805 ; free physical = 2836 ; free virtual = 16195
+Finished IO Insertion : Time (s): cpu = 00:01:04 ; elapsed = 00:01:03 . Memory (MB): peak = 3782.949 ; gain = 1442.555 ; free physical = 16895 ; free virtual = 29476
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:01:02 ; elapsed = 00:01:00 . Memory (MB): peak = 3714.273 ; gain = 1373.805 ; free physical = 2836 ; free virtual = 16194
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:04 ; elapsed = 00:01:03 . Memory (MB): peak = 3782.949 ; gain = 1442.555 ; free physical = 16895 ; free virtual = 29476
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:02 ; elapsed = 00:01:01 . Memory (MB): peak = 3714.273 ; gain = 1373.805 ; free physical = 2822 ; free virtual = 16180
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:04 ; elapsed = 00:01:03 . Memory (MB): peak = 3782.949 ; gain = 1442.555 ; free physical = 16877 ; free virtual = 29458
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:01:02 ; elapsed = 00:01:01 . Memory (MB): peak = 3714.273 ; gain = 1373.805 ; free physical = 2822 ; free virtual = 16180
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:05 ; elapsed = 00:01:04 . Memory (MB): peak = 3782.949 ; gain = 1442.555 ; free physical = 16879 ; free virtual = 29460
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:01:02 ; elapsed = 00:01:01 . Memory (MB): peak = 3714.273 ; gain = 1373.805 ; free physical = 2819 ; free virtual = 16178
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:05 ; elapsed = 00:01:04 . Memory (MB): peak = 3782.949 ; gain = 1442.555 ; free physical = 16879 ; free virtual = 29460
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:01:02 ; elapsed = 00:01:01 . Memory (MB): peak = 3714.273 ; gain = 1373.805 ; free physical = 2824 ; free virtual = 16183
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:05 ; elapsed = 00:01:04 . Memory (MB): peak = 3782.949 ; gain = 1442.555 ; free physical = 16879 ; free virtual = 29460
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -813,59 +860,58 @@ Report Cell Usage:
 +------+---------+------+
 |      |Cell     |Count |
 +------+---------+------+
-|1     |LUT1     |   245|
-|2     |LUT2     |   439|
-|3     |LUT3     |  2504|
-|4     |LUT4     |   874|
-|5     |LUT5     |   736|
-|6     |LUT6     |  1276|
-|7     |MUXF7    |    18|
-|8     |RAM16X1D |     2|
-|9     |RAM32M   |     6|
-|10    |RAM32M16 |    87|
-|11    |RAM32X1D |     1|
+|1     |CARRY8   |    10|
+|2     |LUT1     |   254|
+|3     |LUT2     |   564|
+|4     |LUT3     |  2972|
+|5     |LUT4     |  1056|
+|6     |LUT5     |  1074|
+|7     |LUT6     |  1508|
+|8     |MUXF7    |     9|
+|9     |RAM16X1D |     2|
+|10    |RAM32M   |     6|
+|11    |RAM32M16 |   115|
 |12    |SRL16    |     1|
-|13    |SRL16E   |   200|
-|14    |SRLC32E  |   276|
+|13    |SRL16E   |   212|
+|14    |SRLC32E  |   412|
 |15    |FDCE     |   111|
 |16    |FDR      |     4|
-|17    |FDRE     |  7362|
-|18    |FDSE     |   250|
+|17    |FDRE     |  9445|
+|18    |FDSE     |   269|
 +------+---------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:01:02 ; elapsed = 00:01:01 . Memory (MB): peak = 3714.273 ; gain = 1373.805 ; free physical = 2827 ; free virtual = 16186
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:05 ; elapsed = 00:01:04 . Memory (MB): peak = 3782.949 ; gain = 1442.555 ; free physical = 16879 ; free virtual = 29460
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 9259 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:49 ; elapsed = 00:00:49 . Memory (MB): peak = 3714.273 ; gain = 719.539 ; free physical = 2817 ; free virtual = 16176
-Synthesis Optimization Complete : Time (s): cpu = 00:01:03 ; elapsed = 00:01:01 . Memory (MB): peak = 3714.273 ; gain = 1373.805 ; free physical = 2817 ; free virtual = 16176
+Synthesis finished with 0 errors, 0 critical warnings and 9337 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:51 ; elapsed = 00:00:52 . Memory (MB): peak = 3782.949 ; gain = 708.461 ; free physical = 16879 ; free virtual = 29460
+Synthesis Optimization Complete : Time (s): cpu = 00:01:05 ; elapsed = 00:01:04 . Memory (MB): peak = 3782.949 ; gain = 1442.555 ; free physical = 16879 ; free virtual = 29460
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00.17 ; elapsed = 00:00:00.17 . Memory (MB): peak = 3714.273 ; gain = 0.000 ; free physical = 2991 ; free virtual = 16350
-INFO: [Netlist 29-17] Analyzing 119 Unisim elements for replacement
+Netlist sorting complete. Time (s): cpu = 00:00:00.2 ; elapsed = 00:00:00.2 . Memory (MB): peak = 3782.949 ; gain = 0.000 ; free physical = 17047 ; free virtual = 29629
+INFO: [Netlist 29-17] Analyzing 147 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3714.273 ; gain = 0.000 ; free physical = 2993 ; free virtual = 16354
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3782.949 ; gain = 0.000 ; free physical = 17051 ; free virtual = 29633
 INFO: [Project 1-111] Unisim Transformation Summary:
-  A total of 101 instances were transformed.
+  A total of 128 instances were transformed.
   FDR => FDRE: 4 instances
   RAM16X1D => RAM32X1D (RAMD32(x2)): 2 instances
   RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 6 instances
-  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 87 instances
-  RAM32X1D => RAM32X1D (RAMD32(x2)): 1 instance 
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 115 instances
   SRL16 => SRL16E: 1 instance 
 
-Synth Design complete | Checksum: d5a3e64f
+Synth Design complete | Checksum: 5a76d6cd
 INFO: [Common 17-83] Releasing license: Synthesis
-224 Infos, 115 Warnings, 0 Critical Warnings and 0 Errors encountered.
+241 Infos, 115 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:01:08 ; elapsed = 00:01:05 . Memory (MB): peak = 3714.273 ; gain = 2253.746 ; free physical = 2989 ; free virtual = 16350
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2819.846; main = 2648.774; forked = 226.441
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4630.875; main = 3696.473; forked = 942.410
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3720.480 ; gain = 0.000 ; free physical = 2988 ; free virtual = 16350
+synth_design: Time (s): cpu = 00:01:11 ; elapsed = 00:01:08 . Memory (MB): peak = 3782.949 ; gain = 2298.402 ; free physical = 17050 ; free virtual = 29633
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3097.159; main = 2927.151; forked = 267.158
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4658.547; main = 3765.148; forked = 942.406
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3789.156 ; gain = 0.000 ; free physical = 17043 ; free virtual = 29626
 INFO: [Common 17-1381] The checkpoint '/home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_smartconnect_0_0_synth_1/design_1_smartconnect_0_0.dcp' has been generated.
-INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_smartconnect_0_0, cache-ID = 517db07bf536fb28
-INFO: [Coretcl 2-1174] Renamed 919 cell refs.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3720.480 ; gain = 0.000 ; free physical = 2920 ; free virtual = 16321
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_smartconnect_0_0, cache-ID = 28cced4ad3de6ba4
+INFO: [Coretcl 2-1174] Renamed 1080 cell refs.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3789.156 ; gain = 0.000 ; free physical = 16999 ; free virtual = 29615
 INFO: [Common 17-1381] The checkpoint '/home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_smartconnect_0_0_synth_1/design_1_smartconnect_0_0.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_smartconnect_0_0_utilization_synth.rpt -pb design_1_smartconnect_0_0_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Sun Jun 21 12:37:01 2026...
+INFO: [Common 17-206] Exiting Vivado at Mon Jun 22 00:32:20 2026...
