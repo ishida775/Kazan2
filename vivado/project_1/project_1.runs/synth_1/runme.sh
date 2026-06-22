@@ -8,9 +8,9 @@
 # 
 
 if [ -z "$PATH" ]; then
-  PATH=/tools/Xilinx/Vitis/2024.2/bin:/tools/Xilinx/Vivado/2024.2/ids_lite/ISE/bin/lin64:/tools/Xilinx/Vivado/2024.2/bin
+  PATH=/tools/Xilinx2024_1/Vitis/2024.2/bin:/tools/Xilinx2024_1/Vivado/2024.2/ids_lite/ISE/bin/lin64:/tools/Xilinx2024_1/Vivado/2024.2/bin
 else
-  PATH=/tools/Xilinx/Vitis/2024.2/bin:/tools/Xilinx/Vivado/2024.2/ids_lite/ISE/bin/lin64:/tools/Xilinx/Vivado/2024.2/bin:$PATH
+  PATH=/tools/Xilinx2024_1/Vitis/2024.2/bin:/tools/Xilinx2024_1/Vivado/2024.2/ids_lite/ISE/bin/lin64:/tools/Xilinx2024_1/Vivado/2024.2/bin:$PATH
 fi
 export PATH
 
@@ -21,7 +21,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='/home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/synth_1'
+HD_PWD='/home/denjo/Documents/Kazan2/vivado/project_1/project_1.runs/synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

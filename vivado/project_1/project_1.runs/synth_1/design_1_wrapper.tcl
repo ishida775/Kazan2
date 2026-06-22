@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "/home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/synth_1/design_1_wrapper.tcl"
+  variable script "/home/denjo/Documents/Kazan2/vivado/project_1/project_1.runs/synth_1/design_1_wrapper.tcl"
   variable category "vivado_synth"
 }
 
@@ -56,12 +56,6 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "synth_1" START { ROLLUP_AUTO }
-set_param power.BramSDPPropagationFix 1
-set_param chipscope.maxJobs 4
-set_param bd.open.in_stealth_mode 1
-set_param power.enableUnconnectedCarry8PinPower 1
-set_param power.enableCarry8RouteBelPower 1
-set_param power.enableLutRouteBelPower 1
 set_msg_config -id {HDL-1065} -limit 10000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xck26-sfvc784-2LV-c
@@ -70,54 +64,49 @@ set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
 set_msg_config -source 4 -id {IP_Flow 19-2162} -severity warning -new_severity info
-set_property webtalk.parent_dir /home/ishida/Documents/Kazan2/vivado/project_1/project_1.cache/wt [current_project]
-set_property parent.project_path /home/ishida/Documents/Kazan2/vivado/project_1/project_1.xpr [current_project]
+set_property webtalk.parent_dir /home/denjo/Documents/Kazan2/vivado/project_1/project_1.cache/wt [current_project]
+set_property parent.project_path /home/denjo/Documents/Kazan2/vivado/project_1/project_1.xpr [current_project]
 set_property XPM_LIBRARIES {XPM_FIFO XPM_MEMORY} [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
 set_property board_part xilinx.com:kv260_som:part0:1.4 [current_project]
-set_property ip_output_repo /home/ishida/Documents/Kazan2/vivado/project_1/project_1.cache/ip [current_project]
+set_property ip_output_repo /home/denjo/Documents/Kazan2/vivado/project_1/project_1.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 set_property verilog_define VIVADO_COMPILE=1 [current_fileset]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-read_verilog -library xil_defaultlib /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
-add_files /home/ishida/Documents/Kazan2/vivado/project_1/project_1.srcs/sources_1/bd/design_1/design_1.bd
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_zynq_ultra_ps_e_0_0/design_1_zynq_ultra_ps_e_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_zynq_ultra_ps_e_0_0/design_1_zynq_ultra_ps_e_0_0.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_proc_sys_reset_0_0/design_1_proc_sys_reset_0_0_board.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_proc_sys_reset_0_0/design_1_proc_sys_reset_0_0.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_proc_sys_reset_0_0/design_1_proc_sys_reset_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_vio_0_0/design_1_vio_0_0.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_vio_0_0/design_1_vio_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_1/bd_48ac_psr_aclk_0_board.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_1/bd_48ac_psr_aclk_0.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_2/bd_48ac_arsw_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_3/bd_48ac_rsw_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_4/bd_48ac_awsw_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_5/bd_48ac_wsw_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_6/bd_48ac_bsw_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_10/bd_48ac_s00a2s_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_11/bd_48ac_sarn_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_12/bd_48ac_srn_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_13/bd_48ac_sawn_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_14/bd_48ac_swn_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_15/bd_48ac_sbn_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_19/bd_48ac_s01a2s_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_20/bd_48ac_sarn_1_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_21/bd_48ac_srn_1_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_22/bd_48ac_sawn_1_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_23/bd_48ac_swn_1_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_24/bd_48ac_sbn_1_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_25/bd_48ac_m00s2a_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_26/bd_48ac_m00arn_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_27/bd_48ac_m00rn_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_28/bd_48ac_m00awn_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_29/bd_48ac_m00wn_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_30/bd_48ac_m00bn_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/smartconnect.xdc]
-set_property used_in_implementation false [get_files -all /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/design_1_ooc.xdc]
+read_verilog -library xil_defaultlib /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+add_files /home/denjo/Documents/Kazan2/vivado/project_1/project_1.srcs/sources_1/bd/design_1/design_1.bd
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_zynq_ultra_ps_e_0_0/design_1_zynq_ultra_ps_e_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_zynq_ultra_ps_e_0_0/design_1_zynq_ultra_ps_e_0_0.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_proc_sys_reset_0_0/design_1_proc_sys_reset_0_0_board.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_proc_sys_reset_0_0/design_1_proc_sys_reset_0_0.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_proc_sys_reset_0_0/design_1_proc_sys_reset_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_vio_0_0/design_1_vio_0_0.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_vio_0_0/design_1_vio_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_1/bd_afc3_psr_aclk_0_board.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_1/bd_afc3_psr_aclk_0.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_5/bd_afc3_s00a2s_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_6/bd_afc3_sarn_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_7/bd_afc3_srn_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_8/bd_afc3_sawn_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_9/bd_afc3_swn_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_10/bd_afc3_sbn_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_11/bd_afc3_m00s2a_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/smartconnect.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_1/bd_a878_psr_aclk_0_board.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_1/bd_a878_psr_aclk_0.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_5/bd_a878_s00a2s_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_6/bd_a878_sarn_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_7/bd_a878_srn_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_8/bd_a878_sawn_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_9/bd_a878_swn_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_10/bd_a878_sbn_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_11/bd_a878_m00s2a_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/smartconnect.xdc]
+set_property used_in_implementation false [get_files -all /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/design_1_ooc.xdc]
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -128,14 +117,14 @@ OPTRACE "Adding files" END { }
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
-read_xdc /home/ishida/Documents/Kazan2/kv260.xdc
-set_property used_in_implementation false [get_files /home/ishida/Documents/Kazan2/kv260.xdc]
+read_xdc /home/denjo/Documents/Kazan2/kv260.xdc
+set_property used_in_implementation false [get_files /home/denjo/Documents/Kazan2/kv260.xdc]
 
 read_xdc dont_touch.xdc
 set_property used_in_implementation false [get_files dont_touch.xdc]
 set_param ips.enableIPCacheLiteLoad 1
 
-read_checkpoint -auto_incremental -incremental /home/ishida/Documents/Kazan2/vivado/project_1/project_1.srcs/utils_1/imports/synth_1/design_1_wrapper.dcp
+read_checkpoint -auto_incremental -incremental /home/denjo/Documents/Kazan2/vivado/project_1/project_1.srcs/utils_1/imports/synth_1/design_1_wrapper.dcp
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }

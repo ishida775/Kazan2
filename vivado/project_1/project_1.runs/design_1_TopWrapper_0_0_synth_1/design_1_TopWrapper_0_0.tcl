@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "/home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_TopWrapper_0_0_synth_1/design_1_TopWrapper_0_0.tcl"
+  variable script "/home/denjo/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_TopWrapper_0_0_synth_1/design_1_TopWrapper_0_0.tcl"
   variable category "vivado_synth"
 }
 
@@ -56,98 +56,97 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "design_1_TopWrapper_0_0_synth_1" START { ROLLUP_AUTO }
-set_param bd.open.in_stealth_mode 1
 set_msg_config -id {HDL-1065} -limit 10000
 set_param project.vivado.isBlockSynthRun true
 OPTRACE "Creating in-memory project" START { }
-set_param ips.modRefOverrideMrefDirPath /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/mref
+set_param ips.modRefOverrideMrefDirPath /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/mref
 create_project -in_memory -part xck26-sfvc784-2LV-c
 
 set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
 set_msg_config -source 4 -id {IP_Flow 19-2162} -severity warning -new_severity info
-set_property webtalk.parent_dir /home/ishida/Documents/Kazan2/vivado/project_1/project_1.cache/wt [current_project]
-set_property parent.project_path /home/ishida/Documents/Kazan2/vivado/project_1/project_1.xpr [current_project]
+set_property webtalk.parent_dir /home/denjo/Documents/Kazan2/vivado/project_1/project_1.cache/wt [current_project]
+set_property parent.project_path /home/denjo/Documents/Kazan2/vivado/project_1/project_1.xpr [current_project]
 set_property XPM_LIBRARIES {XPM_FIFO XPM_MEMORY} [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
 set_property board_part xilinx.com:kv260_som:part0:1.4 [current_project]
 update_ip_catalog
-set_property ip_output_repo /home/ishida/Documents/Kazan2/vivado/project_1/project_1.cache/ip [current_project]
+set_property ip_output_repo /home/denjo/Documents/Kazan2/vivado/project_1/project_1.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 set_property verilog_define VIVADO_COMPILE=1 [current_fileset]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_verilog {
-  /home/ishida/Documents/Kazan2/src/HART_DEFS.svh
-  /home/ishida/Documents/Kazan2/src/CSR_PROPS.svh
-  /home/ishida/Documents/Kazan2/src/COMMON_PARAMS.svh
-  /home/ishida/Documents/Kazan2/src/CACHE_PROPS.svh
-  /home/ishida/Documents/Kazan2/src/COMMON_FUNCS.svh
-  /home/ishida/Documents/Kazan2/src/MemoryLayout.svh
-  /home/ishida/Documents/Kazan2/src/Renamer_PROPS.svh
+  /home/denjo/Documents/Kazan2/src/CSR_PROPS.svh
+  /home/denjo/Documents/Kazan2/src/HART_DEFS.svh
+  /home/denjo/Documents/Kazan2/src/COMMON_PARAMS.svh
+  /home/denjo/Documents/Kazan2/src/CACHE_PROPS.svh
+  /home/denjo/Documents/Kazan2/src/COMMON_FUNCS.svh
+  /home/denjo/Documents/Kazan2/src/MemoryLayout.svh
+  /home/denjo/Documents/Kazan2/src/Renamer_PROPS.svh
 }
-set_property file_type "Verilog Header" [get_files /home/ishida/Documents/Kazan2/src/HART_DEFS.svh]
-set_property file_type "Verilog Header" [get_files /home/ishida/Documents/Kazan2/src/CSR_PROPS.svh]
-set_property file_type "Verilog Header" [get_files /home/ishida/Documents/Kazan2/src/COMMON_PARAMS.svh]
-set_property file_type "Verilog Header" [get_files /home/ishida/Documents/Kazan2/src/CACHE_PROPS.svh]
-set_property file_type "Verilog Header" [get_files /home/ishida/Documents/Kazan2/src/COMMON_FUNCS.svh]
-set_property file_type "Verilog Header" [get_files /home/ishida/Documents/Kazan2/src/MemoryLayout.svh]
-set_property file_type "Verilog Header" [get_files /home/ishida/Documents/Kazan2/src/Renamer_PROPS.svh]
+set_property file_type "Verilog Header" [get_files /home/denjo/Documents/Kazan2/src/CSR_PROPS.svh]
+set_property file_type "Verilog Header" [get_files /home/denjo/Documents/Kazan2/src/HART_DEFS.svh]
+set_property file_type "Verilog Header" [get_files /home/denjo/Documents/Kazan2/src/COMMON_PARAMS.svh]
+set_property file_type "Verilog Header" [get_files /home/denjo/Documents/Kazan2/src/CACHE_PROPS.svh]
+set_property file_type "Verilog Header" [get_files /home/denjo/Documents/Kazan2/src/COMMON_FUNCS.svh]
+set_property file_type "Verilog Header" [get_files /home/denjo/Documents/Kazan2/src/MemoryLayout.svh]
+set_property file_type "Verilog Header" [get_files /home/denjo/Documents/Kazan2/src/Renamer_PROPS.svh]
 read_verilog -library xil_defaultlib -sv {
-  /home/ishida/Documents/Kazan2/src/ALU.sv
-  /home/ishida/Documents/Kazan2/src/AXI_memory_arbiter_buf.sv
-  /home/ishida/Documents/Kazan2/src/ArithmeticUnit.sv
-  /home/ishida/Documents/Kazan2/src/BTB.sv
-  /home/ishida/Documents/Kazan2/src/BootLoader.sv
-  /home/ishida/Documents/Kazan2/src/CLINT.sv
-  /home/ishida/Documents/Kazan2/src/CSRInit.sv
-  /home/ishida/Documents/Kazan2/src/CSRRF.sv
-  /home/ishida/Documents/Kazan2/src/CSRUnit.sv
-  /home/ishida/Documents/Kazan2/src/Cache.sv
-  /home/ishida/Documents/Kazan2/src/CacheCB.sv
-  /home/ishida/Documents/Kazan2/src/CacheSubsystem.sv
-  /home/ishida/Documents/Kazan2/src/Decoder.sv
-  /home/ishida/Documents/Kazan2/src/Divider.sv
-  /home/ishida/Documents/Kazan2/src/FreeList.sv
-  /home/ishida/Documents/Kazan2/src/IFQ.sv
-  /home/ishida/Documents/Kazan2/src/INTPRF.sv
-  /home/ishida/Documents/Kazan2/src/Icache_req_arbiter.sv
-  /home/ishida/Documents/Kazan2/src/IntIssueQueue.sv
-  /home/ishida/Documents/Kazan2/src/LSU.sv
-  /home/ishida/Documents/Kazan2/src/LVTRAM.sv
-  /home/ishida/Documents/Kazan2/src/LVTRAM_MASKED.sv
-  /home/ishida/Documents/Kazan2/src/MMU.sv
-  /home/ishida/Documents/Kazan2/src/PCBypass.sv
-  /home/ishida/Documents/Kazan2/src/PLIC.sv
-  /home/ishida/Documents/Kazan2/src/PageWalker.sv
-  /home/ishida/Documents/Kazan2/src/Predictor.sv
-  /home/ishida/Documents/Kazan2/src/Priv.sv
-  /home/ishida/Documents/Kazan2/src/Renamer.sv
-  /home/ishida/Documents/Kazan2/src/Renamer_LSU_if.sv
-  /home/ishida/Documents/Kazan2/src/TLB.sv
-  /home/ishida/Documents/Kazan2/src/TREE_PLRU_FUNC.sv
-  /home/ishida/Documents/Kazan2/src/Top.sv
-  /home/ishida/Documents/Kazan2/src/cache_cb_if.sv
-  /home/ishida/Documents/Kazan2/src/csr_clint_if.sv
-  /home/ishida/Documents/Kazan2/src/csr_csru_if.sv
-  /home/ishida/Documents/Kazan2/src/csr_plic_if.sv
-  /home/ishida/Documents/Kazan2/src/csr_renamer_if.sv
-  /home/ishida/Documents/Kazan2/src/csru_renamer_if.sv
-  /home/ishida/Documents/Kazan2/src/dtlb_if.sv
-  /home/ishida/Documents/Kazan2/src/itlb_if.sv
-  /home/ishida/Documents/Kazan2/src/mm_dcache_if.sv
-  /home/ishida/Documents/Kazan2/src/mm_icache_if.sv
-  /home/ishida/Documents/Kazan2/src/pcgen.sv
-  /home/ishida/Documents/Kazan2/src/ram_1r1w_bram.sv
-  /home/ishida/Documents/Kazan2/src/ram_1r1w_lutram.sv
-  /home/ishida/Documents/Kazan2/src/resetn_release_debounce.sv
-  /home/ishida/Documents/Kazan2/src/uart_debug.sv
-  /home/ishida/Documents/Kazan2/src/uart_device.sv
+  /home/denjo/Documents/Kazan2/src/ALU.sv
+  /home/denjo/Documents/Kazan2/src/AXI_memory_arbiter_buf.sv
+  /home/denjo/Documents/Kazan2/src/ArithmeticUnit.sv
+  /home/denjo/Documents/Kazan2/src/BTB.sv
+  /home/denjo/Documents/Kazan2/src/BootLoader.sv
+  /home/denjo/Documents/Kazan2/src/CLINT.sv
+  /home/denjo/Documents/Kazan2/src/CSRInit.sv
+  /home/denjo/Documents/Kazan2/src/CSRRF.sv
+  /home/denjo/Documents/Kazan2/src/CSRUnit.sv
+  /home/denjo/Documents/Kazan2/src/Cache.sv
+  /home/denjo/Documents/Kazan2/src/CacheCB.sv
+  /home/denjo/Documents/Kazan2/src/CacheSubsystem.sv
+  /home/denjo/Documents/Kazan2/src/Decoder.sv
+  /home/denjo/Documents/Kazan2/src/Divider.sv
+  /home/denjo/Documents/Kazan2/src/FreeList.sv
+  /home/denjo/Documents/Kazan2/src/IFQ.sv
+  /home/denjo/Documents/Kazan2/src/INTPRF.sv
+  /home/denjo/Documents/Kazan2/src/Icache_req_arbiter.sv
+  /home/denjo/Documents/Kazan2/src/IntIssueQueue.sv
+  /home/denjo/Documents/Kazan2/src/LSU.sv
+  /home/denjo/Documents/Kazan2/src/LVTRAM.sv
+  /home/denjo/Documents/Kazan2/src/LVTRAM_MASKED.sv
+  /home/denjo/Documents/Kazan2/src/MMU.sv
+  /home/denjo/Documents/Kazan2/src/PCBypass.sv
+  /home/denjo/Documents/Kazan2/src/PLIC.sv
+  /home/denjo/Documents/Kazan2/src/PageWalker.sv
+  /home/denjo/Documents/Kazan2/src/Predictor.sv
+  /home/denjo/Documents/Kazan2/src/Priv.sv
+  /home/denjo/Documents/Kazan2/src/Renamer.sv
+  /home/denjo/Documents/Kazan2/src/Renamer_LSU_if.sv
+  /home/denjo/Documents/Kazan2/src/TLB.sv
+  /home/denjo/Documents/Kazan2/src/TREE_PLRU_FUNC.sv
+  /home/denjo/Documents/Kazan2/src/Top.sv
+  /home/denjo/Documents/Kazan2/src/cache_cb_if.sv
+  /home/denjo/Documents/Kazan2/src/csr_clint_if.sv
+  /home/denjo/Documents/Kazan2/src/csr_csru_if.sv
+  /home/denjo/Documents/Kazan2/src/csr_plic_if.sv
+  /home/denjo/Documents/Kazan2/src/csr_renamer_if.sv
+  /home/denjo/Documents/Kazan2/src/csru_renamer_if.sv
+  /home/denjo/Documents/Kazan2/src/dtlb_if.sv
+  /home/denjo/Documents/Kazan2/src/itlb_if.sv
+  /home/denjo/Documents/Kazan2/src/mm_dcache_if.sv
+  /home/denjo/Documents/Kazan2/src/mm_icache_if.sv
+  /home/denjo/Documents/Kazan2/src/pcgen.sv
+  /home/denjo/Documents/Kazan2/src/ram_1r1w_bram.sv
+  /home/denjo/Documents/Kazan2/src/ram_1r1w_lutram.sv
+  /home/denjo/Documents/Kazan2/src/resetn_release_debounce.sv
+  /home/denjo/Documents/Kazan2/src/uart_debug.sv
+  /home/denjo/Documents/Kazan2/src/uart_device.sv
 }
-read_verilog -library xil_defaultlib /home/ishida/Documents/Kazan2/src/TopWrapper.v
-read_ip -quiet /home/ishida/Documents/Kazan2/vivado/project_1/project_1.srcs/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0.xci
+read_verilog -library xil_defaultlib /home/denjo/Documents/Kazan2/src/TopWrapper.v
+read_ip -quiet /home/denjo/Documents/Kazan2/vivado/project_1/project_1.srcs/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0.xci
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -180,45 +179,45 @@ generate_parallel_reports -reports { "report_utilization -file design_1_TopWrapp
 OPTRACE "synth reports" END { }
 
 if { [catch {
-  file copy -force /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_TopWrapper_0_0_synth_1/design_1_TopWrapper_0_0.dcp /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0.dcp
+  file copy -force /home/denjo/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_TopWrapper_0_0_synth_1/design_1_TopWrapper_0_0.dcp /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0.dcp
 } _RESULT ] } { 
   send_msg_id runtcl-3 status "ERROR: Unable to successfully create or copy the sub-design checkpoint file."
   error "ERROR: Unable to successfully create or copy the sub-design checkpoint file."
 }
 
 if { [catch {
-  write_verilog -force -mode synth_stub /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0_stub.v
+  write_verilog -force -mode synth_stub /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0_stub.v
 } _RESULT ] } { 
   puts "CRITICAL WARNING: Unable to successfully create a Verilog synthesis stub for the sub-design. This may lead to errors in top level synthesis of the design. Error reported: $_RESULT"
 }
 
 if { [catch {
-  write_vhdl -force -mode synth_stub /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0_stub.vhdl
+  write_vhdl -force -mode synth_stub /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0_stub.vhdl
 } _RESULT ] } { 
   puts "CRITICAL WARNING: Unable to successfully create a VHDL synthesis stub for the sub-design. This may lead to errors in top level synthesis of the design. Error reported: $_RESULT"
 }
 
 if { [catch {
-  write_verilog -force -mode funcsim /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0_sim_netlist.v
+  write_verilog -force -mode funcsim /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0_sim_netlist.v
 } _RESULT ] } { 
   puts "CRITICAL WARNING: Unable to successfully create the Verilog functional simulation sub-design file. Post-Synthesis Functional Simulation with this file may not be possible or may give incorrect results. Error reported: $_RESULT"
 }
 
 if { [catch {
-  write_vhdl -force -mode funcsim /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0_sim_netlist.vhdl
+  write_vhdl -force -mode funcsim /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0_sim_netlist.vhdl
 } _RESULT ] } { 
   puts "CRITICAL WARNING: Unable to successfully create the VHDL functional simulation sub-design file. Post-Synthesis Functional Simulation with this file may not be possible or may give incorrect results. Error reported: $_RESULT"
 }
 
-if {[file isdir /home/ishida/Documents/Kazan2/vivado/project_1/project_1.ip_user_files/ip/design_1_TopWrapper_0_0]} {
+if {[file isdir /home/denjo/Documents/Kazan2/vivado/project_1/project_1.ip_user_files/ip/design_1_TopWrapper_0_0]} {
   catch { 
-    file copy -force /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0_stub.v /home/ishida/Documents/Kazan2/vivado/project_1/project_1.ip_user_files/ip/design_1_TopWrapper_0_0
+    file copy -force /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0_stub.v /home/denjo/Documents/Kazan2/vivado/project_1/project_1.ip_user_files/ip/design_1_TopWrapper_0_0
   }
 }
 
-if {[file isdir /home/ishida/Documents/Kazan2/vivado/project_1/project_1.ip_user_files/ip/design_1_TopWrapper_0_0]} {
+if {[file isdir /home/denjo/Documents/Kazan2/vivado/project_1/project_1.ip_user_files/ip/design_1_TopWrapper_0_0]} {
   catch { 
-    file copy -force /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0_stub.vhdl /home/ishida/Documents/Kazan2/vivado/project_1/project_1.ip_user_files/ip/design_1_TopWrapper_0_0
+    file copy -force /home/denjo/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/design_1_TopWrapper_0_0_stub.vhdl /home/denjo/Documents/Kazan2/vivado/project_1/project_1.ip_user_files/ip/design_1_TopWrapper_0_0
   }
 }
 file delete __synthesis_is_running__

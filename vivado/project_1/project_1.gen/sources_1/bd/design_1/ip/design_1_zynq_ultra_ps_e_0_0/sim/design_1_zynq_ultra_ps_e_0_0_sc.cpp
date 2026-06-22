@@ -69,7 +69,7 @@ design_1_zynq_ultra_ps_e_0_0_sc::design_1_zynq_ultra_ps_e_0_0_sc(const sc_core::
     model_param_props.addLong("C_SAXIGP0_DATA_WIDTH", "128");
     model_param_props.addLong("C_SAXIGP1_DATA_WIDTH", "128");
     model_param_props.addLong("C_SAXIGP2_DATA_WIDTH", "64");
-    model_param_props.addLong("C_SAXIGP3_DATA_WIDTH", "64");
+    model_param_props.addLong("C_SAXIGP3_DATA_WIDTH", "128");
     model_param_props.addLong("C_SAXIGP4_DATA_WIDTH", "128");
     model_param_props.addLong("C_SAXIGP5_DATA_WIDTH", "128");
     model_param_props.addLong("C_SAXIGP6_DATA_WIDTH", "128");
@@ -105,6 +105,8 @@ design_1_zynq_ultra_ps_e_0_0_sc::design_1_zynq_ultra_ps_e_0_0_sc(const sc_core::
   // initialize AXI sockets
   S_AXI_HP0_FPD_rd_socket = mp_impl->S_AXI_HP0_FPD_rd_socket;
   S_AXI_HP0_FPD_wr_socket = mp_impl->S_AXI_HP0_FPD_wr_socket;
+  S_AXI_HP1_FPD_rd_socket = mp_impl->S_AXI_HP1_FPD_rd_socket;
+  S_AXI_HP1_FPD_wr_socket = mp_impl->S_AXI_HP1_FPD_wr_socket;
 }
 
 design_1_zynq_ultra_ps_e_0_0_sc::~design_1_zynq_ultra_ps_e_0_0_sc()

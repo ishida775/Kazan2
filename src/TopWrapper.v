@@ -16,41 +16,6 @@ module TopWrapper(
     (* X_INTERFACE_PARAMETER = "POLARITY ACTIVE_HIGH" *)
     input wire reset_in1,
 
-    // 映像出力
-    // master_axi_stream_port
-    // output wire [23:0] axi_stream_port_tdata,
-    // output wire axi_stream_port_tdest,
-    // output wire axi_stream_port_tid,
-    // output wire [5:0] axi_stream_port_tkeep,
-    // output wire axi_stream_port_tlast,
-    // input wire axi_stream_port_tready,
-    // output wire [5:0] axi_stream_port_tstrb,
-    // output wire axi_stream_port_tuser,
-    // output wire axi_stream_port_tvalid,
-
-    // axi_fb_ctrl_port
-    // output wire [6:0] axi_fb_ctrl_port_araddr,
-    // input  wire axi_fb_ctrl_port_arready,
-    // output wire axi_fb_ctrl_port_arvalid,
-
-    // output wire [6:0] axi_fb_ctrl_port_awaddr,
-    // input  wire axi_fb_ctrl_port_awready,
-    // output wire axi_fb_ctrl_port_awvalid,
-
-    // output wire axi_fb_ctrl_port_bready,
-    // input  wire [1:0] axi_fb_ctrl_port_bresp,
-    // input  wire axi_fb_ctrl_port_bvalid,
-
-    // input  wire [31:0] axi_fb_ctrl_port_rdata,
-    // output wire axi_fb_ctrl_port_rready,
-    // input  wire [1:0] axi_fb_ctrl_port_rresp,
-    // input  wire axi_fb_ctrl_port_rvalid,
-
-    // output wire [31:0] axi_fb_ctrl_port_wdata,
-    // input  wire axi_fb_ctrl_port_wready,
-    // output wire [3:0] axi_fb_ctrl_port_wstrb,
-    // output wire axi_fb_ctrl_port_wvalid,
-
    
     // axi_icache_port
     output wire axi_icache_port_awuser,
@@ -162,65 +127,9 @@ module TopWrapper(
 );
 
 
-// ------------------------------------------------------------
-// 映像出力
-// master_axi_stream_port
-// ------------------------------------------------------------
-wire [23:0] axi_stream_port_tdata;
-wire        axi_stream_port_tdest;
-wire        axi_stream_port_tid;
-wire [5:0]  axi_stream_port_tkeep;
-wire        axi_stream_port_tlast;
-wire        axi_stream_port_tready;
-wire [5:0]  axi_stream_port_tstrb;
-wire        axi_stream_port_tuser;
-wire        axi_stream_port_tvalid;
-
-// ------------------------------------------------------------
-// axi_fb_ctrl_port
-// ------------------------------------------------------------
-wire [6:0]  axi_fb_ctrl_port_araddr;
-wire        axi_fb_ctrl_port_arready;
-wire        axi_fb_ctrl_port_arvalid;
-
-wire [6:0]  axi_fb_ctrl_port_awaddr;
-wire        axi_fb_ctrl_port_awready;
-wire        axi_fb_ctrl_port_awvalid;
-
-wire        axi_fb_ctrl_port_bready;
-wire [1:0]  axi_fb_ctrl_port_bresp;
-wire        axi_fb_ctrl_port_bvalid;
-
-wire [31:0] axi_fb_ctrl_port_rdata;
-wire        axi_fb_ctrl_port_rready;
-wire [1:0]  axi_fb_ctrl_port_rresp;
-wire        axi_fb_ctrl_port_rvalid;
-
-wire [31:0] axi_fb_ctrl_port_wdata;
-wire        axi_fb_ctrl_port_wready;
-wire [3:0]  axi_fb_ctrl_port_wstrb;
-wire        axi_fb_ctrl_port_wvalid;
 
 wire reset_in;
 wire resetn_in2_clean;
-
-
-// ------------------------------------------------------------
-// 元 input だった信号を 0 固定
-// ------------------------------------------------------------
-assign axi_stream_port_tready = 1'b0;
-
-assign axi_fb_ctrl_port_arready = 1'b0;
-assign axi_fb_ctrl_port_awready = 1'b0;
-
-assign axi_fb_ctrl_port_bresp  = 2'b00;
-assign axi_fb_ctrl_port_bvalid = 1'b0;
-
-assign axi_fb_ctrl_port_rdata  = 32'h0000_0000;
-assign axi_fb_ctrl_port_rresp  = 2'b00;
-assign axi_fb_ctrl_port_rvalid = 1'b0;
-
-assign axi_fb_ctrl_port_wready = 1'b0;
 
 // assign reset_in = reset_in0 | reset_in1 | !resetn_in2_clean;
 assign reset_in = reset_in1 | !resetn_in2_clean;
@@ -236,39 +145,6 @@ assign reset_in = reset_in1 | !resetn_in2_clean;
 
     // VIVADO_COMPILEがVERILATORでは効いていないので,エラーが出るが無視.
     Top top(
-
-
-        // .axi_stream_port_tdata(axi_stream_port_tdata),
-        // .axi_stream_port_tdest(axi_stream_port_tdest),
-        // .axi_stream_port_tid(axi_stream_port_tid),
-        // .axi_stream_port_tkeep(axi_stream_port_tkeep),
-        // .axi_stream_port_tlast(axi_stream_port_tlast),
-        // .axi_stream_port_tready(axi_stream_port_tready),
-        // .axi_stream_port_tstrb(axi_stream_port_tstrb),
-        // .axi_stream_port_tuser(axi_stream_port_tuser),
-        // .axi_stream_port_tvalid(axi_stream_port_tvalid),
-
-        // .axi_fb_ctrl_port_araddr(axi_fb_ctrl_port_araddr),
-        // .axi_fb_ctrl_port_arready(axi_fb_ctrl_port_arready),
-        // .axi_fb_ctrl_port_arvalid(axi_fb_ctrl_port_arvalid),
-
-        // .axi_fb_ctrl_port_awaddr(axi_fb_ctrl_port_awaddr),
-        // .axi_fb_ctrl_port_awready(axi_fb_ctrl_port_awready),
-        // .axi_fb_ctrl_port_awvalid(axi_fb_ctrl_port_awvalid),
-
-        // .axi_fb_ctrl_port_bready(axi_fb_ctrl_port_bready),
-        // .axi_fb_ctrl_port_bresp(axi_fb_ctrl_port_bresp),
-        // .axi_fb_ctrl_port_bvalid(axi_fb_ctrl_port_bvalid),
-
-        // .axi_fb_ctrl_port_rdata(axi_fb_ctrl_port_rdata),
-        // .axi_fb_ctrl_port_rready(axi_fb_ctrl_port_rready),
-        // .axi_fb_ctrl_port_rresp(axi_fb_ctrl_port_rresp),
-        // .axi_fb_ctrl_port_rvalid(axi_fb_ctrl_port_rvalid),
-
-        // .axi_fb_ctrl_port_wdata(axi_fb_ctrl_port_wdata),
-        // .axi_fb_ctrl_port_wready(axi_fb_ctrl_port_wready),
-        // .axi_fb_ctrl_port_wstrb(axi_fb_ctrl_port_wstrb),
-        // .axi_fb_ctrl_port_wvalid(axi_fb_ctrl_port_wvalid),
 
         .axi_icache_port_awuser(axi_icache_port_awuser),
         .axi_icache_port_aruser(axi_icache_port_aruser),

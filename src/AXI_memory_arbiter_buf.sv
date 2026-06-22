@@ -46,25 +46,13 @@ module AXI_memory_arbiter_buf
     input logic clock,
     input logic reset,
 
-    // cache_port
-    // mm_if.host cache_port,
-
     // 今はNUM_OF_REQ_FROM_CACHE,NUM_OF_RES_TO_CACHEは両方とも1.
     input mm_req_t req_from_cache[NUM_OF_REQ_FROM_CACHE],
     output mm_res_t res_to_cache[NUM_OF_RES_TO_CACHE],
-    output ready_to_cache,
-
-    // axi_port
-    // AXI_if.master axi_cache_port
+    output logic ready_to_cache,
 
     output axi_req_t req_to_dram,
     input  axi_res_t res_from_dram
-
-    // redがdramへの
-    // output logic data_print_en,
-    // output logic [DEBUG_BUF_SIZE-1:0] data_print,
-
-    // output logic led1
 
 );
 

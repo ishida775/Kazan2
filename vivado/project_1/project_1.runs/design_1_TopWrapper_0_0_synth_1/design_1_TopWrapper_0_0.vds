@@ -3,28 +3,28 @@
 # SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
 # IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
 # SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
-# Start of session at: Mon Jun 22 00:31:05 2026
-# Process ID         : 22725
-# Current directory  : /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_TopWrapper_0_0_synth_1
+# Start of session at: Mon Jun 22 20:12:05 2026
+# Process ID         : 46437
+# Current directory  : /home/denjo/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_TopWrapper_0_0_synth_1
 # Command line       : vivado -log design_1_TopWrapper_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_TopWrapper_0_0.tcl
-# Log file           : /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_TopWrapper_0_0_synth_1/design_1_TopWrapper_0_0.vds
-# Journal file       : /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_TopWrapper_0_0_synth_1/vivado.jou
-# Running On         : Triton
+# Log file           : /home/denjo/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_TopWrapper_0_0_synth_1/design_1_TopWrapper_0_0.vds
+# Journal file       : /home/denjo/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_TopWrapper_0_0_synth_1/vivado.jou
+# Running On         : EE00077
 # Platform           : Ubuntu
 # Operating System   : Ubuntu 24.04.4 LTS
-# Processor Detail   : AMD Ryzen 7 9700X 8-Core Processor
-# CPU Frequency      : 5381.166 MHz
-# CPU Physical cores : 8
-# CPU Logical cores  : 16
-# Host memory        : 32679 MB
-# Swap memory        : 8589 MB
-# Total Virtual      : 41269 MB
-# Available Virtual  : 33594 MB
+# Processor Detail   : Intel(R) Core(TM) Ultra 5 225U
+# CPU Frequency      : 4599.925 MHz
+# CPU Physical cores : 12
+# CPU Logical cores  : 14
+# Host memory        : 7796 MB
+# Swap memory        : 8192 MB
+# Total Virtual      : 15989 MB
+# Available Virtual  : 8313 MB
 #-----------------------------------------------------------
 source design_1_TopWrapper_0_0.tcl -notrace
 INFO: [IP_Flow 19-234] Refreshing IP repositories
 INFO: [IP_Flow 19-1704] No user IP repositories specified
-INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/Vivado/2024.2/data/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx2024_1/Vivado/2024.2/data/ip'.
 Command: synth_design -top design_1_TopWrapper_0_0 -part xck26-sfvc784-2LV-c -incremental_mode off -mode out_of_context
 Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xck26'
@@ -32,20 +32,20 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xck26'
 INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 22869
+INFO: [Synth 8-7075] Helper process launched with PID 46698
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2468.902 ; gain = 127.688 ; free physical = 16212 ; free virtual = 28693
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2459.234 ; gain = 119.688 ; free physical = 155 ; free virtual = 3039
 ---------------------------------------------------------------------------------
-ERROR: [Synth 8-2577] procedural assignment to a non-register ready_to_cache is not permitted, left-hand side should be reg/integer/time/genvar [/home/ishida/Documents/Kazan2/src/AXI_memory_arbiter_buf.sv:492]
-INFO: [Synth 8-10285] module 'AXI_memory_arbiter_buf' is ignored due to previous errors [/home/ishida/Documents/Kazan2/src/AXI_memory_arbiter_buf.sv:616]
-INFO: [Synth 8-9084] Verilog file '/home/ishida/Documents/Kazan2/src/AXI_memory_arbiter_buf.sv' ignored due to errors
-ERROR: [Synth 8-12188] Failed to read verilog '/home/ishida/Documents/Kazan2/src/AXI_memory_arbiter_buf.sv'
+ERROR: [Synth 8-2577] procedural assignment to a non-register ready_to_cache is not permitted, left-hand side should be reg/integer/time/genvar [/home/denjo/Documents/Kazan2/src/AXI_memory_arbiter_buf.sv:492]
+INFO: [Synth 8-10285] module 'AXI_memory_arbiter_buf' is ignored due to previous errors [/home/denjo/Documents/Kazan2/src/AXI_memory_arbiter_buf.sv:616]
+INFO: [Synth 8-9084] Verilog file '/home/denjo/Documents/Kazan2/src/AXI_memory_arbiter_buf.sv' ignored due to errors
+ERROR: [Synth 8-12188] Failed to read verilog '/home/denjo/Documents/Kazan2/src/AXI_memory_arbiter_buf.sv'
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2541.840 ; gain = 200.625 ; free physical = 16099 ; free virtual = 28580
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2532.172 ; gain = 192.625 ; free physical = 193 ; free virtual = 2976
 ---------------------------------------------------------------------------------
 RTL Elaboration failed
 INFO: [Common 17-83] Releasing license: Synthesis
 11 Infos, 0 Warnings, 0 Critical Warnings and 3 Errors encountered.
 synth_design failed
 ERROR: [Common 17-69] Command failed: Synthesis failed - please see the console or run log file for details
-INFO: [Common 17-206] Exiting Vivado at Mon Jun 22 00:31:13 2026...
+INFO: [Common 17-206] Exiting Vivado at Mon Jun 22 20:12:21 2026...

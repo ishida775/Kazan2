@@ -3,22 +3,22 @@
 # SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
 # IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
 # SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
-# Start of session at: Sun Jun 21 12:35:49 2026
-# Process ID         : 237033
-# Current directory  : /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_zynq_ultra_ps_e_0_0_synth_1
+# Start of session at: Mon Jun 22 19:11:12 2026
+# Process ID         : 36556
+# Current directory  : /home/denjo/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_zynq_ultra_ps_e_0_0_synth_1
 # Command line       : vivado -log design_1_zynq_ultra_ps_e_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_zynq_ultra_ps_e_0_0.tcl
-# Log file           : /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_zynq_ultra_ps_e_0_0_synth_1/design_1_zynq_ultra_ps_e_0_0.vds
-# Journal file       : /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_zynq_ultra_ps_e_0_0_synth_1/vivado.jou
-# Running On         : Triton
+# Log file           : /home/denjo/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_zynq_ultra_ps_e_0_0_synth_1/design_1_zynq_ultra_ps_e_0_0.vds
+# Journal file       : /home/denjo/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_zynq_ultra_ps_e_0_0_synth_1/vivado.jou
+# Running On         : EE00077
 # Platform           : Ubuntu
 # Operating System   : Ubuntu 24.04.4 LTS
-# Processor Detail   : AMD Ryzen 7 9700X 8-Core Processor
-# CPU Frequency      : 4996.705 MHz
-# CPU Physical cores : 8
-# CPU Logical cores  : 16
-# Host memory        : 32679 MB
-# Swap memory        : 8589 MB
-# Total Virtual      : 41269 MB
-# Available Virtual  : 26966 MB
+# Processor Detail   : Intel(R) Core(TM) Ultra 5 225U
+# CPU Frequency      : 4599.953 MHz
+# CPU Physical cores : 12
+# CPU Logical cores  : 14
+# Host memory        : 7796 MB
+# Swap memory        : 8192 MB
+# Total Virtual      : 15989 MB
+# Available Virtual  : 8955 MB
 #-----------------------------------------------------------
 source design_1_zynq_ultra_ps_e_0_0.tcl -notrace
