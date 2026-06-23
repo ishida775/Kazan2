@@ -180,7 +180,7 @@ int main()
         }
     }
 
-    FILE *fp = fopen("pdtable.txt", "w");
+    FILE *fp = fopen("pdtable.hex", "w");
     // 出力
     for (int table_pri = 0;
          table_pri < (1 << table_pri_len);

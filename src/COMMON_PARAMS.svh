@@ -129,7 +129,7 @@ package COMMON_PARAMS;
   // ----------------------------------------
 
   // Active Listのサイズ(=最大in flight数)
-  localparam int unsigned ACTIVELIST_SIZE = 16;
+  localparam int unsigned ACTIVELIST_SIZE = 8;
 
 
   // 物理レジスタの数.

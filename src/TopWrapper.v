@@ -5,12 +5,8 @@
 module TopWrapper(
     // COMMON_PARAMS.svhのCLK_HZと合わせること.
     (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clock_in CLK" *)
-    (* X_INTERFACE_PARAMETER = "ASSOCIATED_BUSIF axi_dcache_port:axi_icache_port, ASSOCIATED_RESET reset_in1" *)
+    (* X_INTERFACE_PARAMETER = "ASSOCIATED_BUSIF axi_dcache_port:axi_icache_port" *)
     input wire clock_in,
-
-    (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 reset_in0 RST" *)
-    (* X_INTERFACE_PARAMETER = "POLARITY ACTIVE_HIGH" *)
-    input wire reset_in0,
 
     // axi_icache_port
     output wire axi_icache_port_awuser,
@@ -127,7 +123,7 @@ wire reset_in;
 wire resetn_in2_clean;
 
 // assign reset_in = reset_in0 | reset_in1 | !resetn_in2_clean;
-assign reset_in =  reset_in0 | !resetn_in2_clean;
+assign reset_in =  !resetn_in2_clean;
 
 
     resetn_release_debounce rrd(

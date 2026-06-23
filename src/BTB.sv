@@ -67,7 +67,7 @@ module BTB
   // --------------------------------------------------
   // パラメータ
   // --------------------------------------------------
-  localparam int unsigned NUM_OF_BTB_ENTRIES = 256;
+  localparam int unsigned NUM_OF_BTB_ENTRIES = 64;
   localparam int unsigned TAG_WIDTH = 10;
 
   // BTB

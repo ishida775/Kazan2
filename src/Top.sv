@@ -409,6 +409,12 @@ module Top (
   // よって,fifoが満タンなら,renamerでst命令のコミットを抑制する必要がある.
   logic tx_fifo_full;
 
+
+  // uartでの出力を抑制する.
+  logic stall_from_uart_debug;
+
+
+
   // ----------------------------------------------------------------------
   // flush
   // ----------------------------------------------------------------------
@@ -949,8 +955,7 @@ module Top (
 `endif
 
 
-  // uartでの出力を抑制する.
-  logic stall_from_uart_debug;
+
 
   // fpga用のメモリとの通信
   // kv260ではps側のaxi_portに接続してddr3を用いる.

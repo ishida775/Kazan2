@@ -28,7 +28,7 @@ module uart_debug
     output logic [7:0] char_from_uart,
 
     // 次の入力を受け付けない
-    logic stall_out
+    output logic stall_out
 );
 
   // -----------------------------------------------------------------
@@ -151,7 +151,7 @@ module uart_debug
 
   always_comb begin
     rts = 1'b0;
-    stall_out = !buf_empty && data_in_en;
+    stall_out = !buf_empty || data_in_en;
   end
 
 

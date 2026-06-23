@@ -1889,10 +1889,6 @@
                 "value": "axi_dcache_port:axi_icache_port",
                 "value_src": "constant"
               },
-              "ASSOCIATED_RESET": {
-                "value": "reset_in1",
-                "value_src": "constant"
-              },
               "FREQ_HZ": {
                 "value": "999990",
                 "value_src": "user_prop"
@@ -1900,16 +1896,6 @@
               "CLK_DOMAIN": {
                 "value": "design_1_zynq_ultra_ps_e_0_0_pl_clk0",
                 "value_src": "default_prop"
-              }
-            }
-          },
-          "reset_in0": {
-            "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_HIGH",
-                "value_src": "constant"
               }
             }
           },
