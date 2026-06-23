@@ -14,7 +14,6 @@
       "zynq_ultra_ps_e_0": "",
       "TopWrapper_0": "",
       "proc_sys_reset_0": "",
-      "vio_0": "",
       "axi_smc": "",
       "axi_smc_1": ""
     },
@@ -1891,7 +1890,7 @@
                 "value_src": "constant"
               },
               "ASSOCIATED_RESET": {
-                "value": "reset_in0:reset_in1",
+                "value": "reset_in1",
                 "value_src": "constant"
               },
               "FREQ_HZ": {
@@ -1905,16 +1904,6 @@
             }
           },
           "reset_in0": {
-            "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_HIGH",
-                "value_src": "constant"
-              }
-            }
-          },
-          "reset_in1": {
             "type": "rst",
             "direction": "I",
             "parameters": {
@@ -1968,13 +1957,6 @@
         "xci_name": "design_1_proc_sys_reset_0_0",
         "xci_path": "ip/design_1_proc_sys_reset_0_0/design_1_proc_sys_reset_0_0.xci",
         "inst_hier_path": "proc_sys_reset_0"
-      },
-      "vio_0": {
-        "vlnv": "xilinx.com:ip:vio:3.0",
-        "ip_revision": "26",
-        "xci_name": "design_1_vio_0_0",
-        "xci_path": "ip/design_1_vio_0_0/design_1_vio_0_0.xci",
-        "inst_hier_path": "vio_0"
       },
       "axi_smc": {
         "vlnv": "xilinx.com:ip:smartconnect:1.0",
@@ -2171,8 +2153,7 @@
       },
       "proc_sys_reset_0_peripheral_reset": {
         "ports": [
-          "proc_sys_reset_0/peripheral_reset",
-          "TopWrapper_0/reset_in0"
+          "proc_sys_reset_0/peripheral_reset"
         ]
       },
       "resetn_in2_0_1": {
@@ -2187,22 +2168,15 @@
           "TopWrapper_0/rxd"
         ]
       },
-      "vio_0_probe_out0": {
-        "ports": [
-          "vio_0/probe_out0",
-          "TopWrapper_0/reset_in1"
-        ]
-      },
       "zynq_ultra_ps_e_0_pl_clk0": {
         "ports": [
           "zynq_ultra_ps_e_0/pl_clk0",
           "proc_sys_reset_0/slowest_sync_clk",
-          "vio_0/clk",
           "zynq_ultra_ps_e_0/saxihp0_fpd_aclk",
           "zynq_ultra_ps_e_0/saxihp1_fpd_aclk",
-          "TopWrapper_0/clock_in",
           "axi_smc/aclk",
-          "axi_smc_1/aclk"
+          "axi_smc_1/aclk",
+          "TopWrapper_0/clock_in"
         ]
       },
       "zynq_ultra_ps_e_0_pl_resetn0": {

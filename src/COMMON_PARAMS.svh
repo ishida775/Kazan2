@@ -3,13 +3,13 @@
 `ifndef COMMON_PARAMS_IFDEF
 `define COMMON_PARAMS_IFDEF
 
-// `ifndef VIVADO_COMPILE
-// `define VIVADO_COMPILE
-// `endif
-
-`ifndef VERILATOR_COMPILE
-`define VERILATOR_COMPILE
+`ifndef VIVADO_COMPILE
+`define VIVADO_COMPILE
 `endif
+
+// `ifndef VERILATOR_COMPILE
+// `define VERILATOR_COMPILE
+// `endif
 
 // -----------------------------------
 // デバッグ用パラメータ

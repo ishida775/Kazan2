@@ -72,3 +72,9 @@ buildしたら,applicationファイルができているので,kv260をpcにつ�
 $ xsdb ps_dram_initializer.tcl
 を実行.こうすることで,kv260にプログラムが書き込まれる. 
 
+### pcとkv260をuartで接続する
+
+以下のようにすると,改行がうまく行く.
+```
+picocom -b 115200 --imap lfcrlf /dev/ttyUSB2
+```

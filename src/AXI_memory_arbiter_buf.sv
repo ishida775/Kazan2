@@ -10,7 +10,7 @@
 // そこら辺の差異をこのモジュールのバッファで吸収する.
 //
 // また,逐次実行するため,複数のリクエストを同時に出さない.
-// なぜなら,複数のリクエストを出すと,ps側で実行の順番が前後するから. 
+// なぜなら,複数のリクエストを出すと,ps側で実行の順番が前後するから.
 //
 
 `include "HART_DEFS.svh"
@@ -327,18 +327,22 @@ module AXI_memory_arbiter_buf
             req_to_dram.awaddr = 49'(cache_buf_r_data_strc[cache_buf_read_idx_prev.bank_idx].paddr_mig_aligned) 
                                   - 49'(ADDR_OFFSET);
             req_to_dram.awlen = 0;
-            req_to_dram.awsize = 3'b011;  // 64bitなので011.
+            if (DATA_SIZE == 8) begin
+              req_to_dram.awsize = 3'b011;  // 64bitなので011.
+            end else if (DATA_SIZE == 16) begin
+              req_to_dram.awsize = 3'b100;  // 128bitなので100.
+            end
             req_to_dram.awburst = 2'b01;  // INCR
-            req_to_dram.awlock = 0;
+            req_to_dram.awlock  = 0;
             req_to_dram.awcache = 0;
-            req_to_dram.awprot = 3'b001;
+            req_to_dram.awprot  = 3'b001;
             req_to_dram.awvalid = 1;
 
           end
           if (!during_w_data_request) begin
             // データを送信していない場合,データを送る.
             req_to_dram.wdata  = cache_buf_r_data_strc[cache_buf_read_idx_prev.bank_idx].data;
-            req_to_dram.wstrb  = 8'hff;  // 全バイト有効にする.
+            req_to_dram.wstrb  = '1;
             req_to_dram.wlast  = 1;  // 1回の転送で完結するので常に1.
             req_to_dram.wvalid = 1;
           end
@@ -353,16 +357,20 @@ module AXI_memory_arbiter_buf
             // burstの転送回数. 0=> 1beat, 1 => 2beat, 15 => 16beat
             req_to_dram.arlen = 0;
             // 1beatあたりの転送サイズ. 000 => 1Byte, 001 => 2Byte, 011 => 8Byte
-            req_to_dram.arsize = 3'b011;
+            if (DATA_SIZE == 8) begin
+              req_to_dram.arsize = 3'b011;
+            end else if (DATA_SIZE == 16) begin
+              req_to_dram.arsize = 3'b100;
+            end
             // Burstのアドレスの進み方. 00(FIXED) => 全ビート同アドレス, 01(INCR) => beatごとにアドレスが増える.
             req_to_dram.arburst = 2'b01;
             // lrscのlrに相当する.
-            req_to_dram.arlock = 0;
+            req_to_dram.arlock  = 0;
             // transactionのキャッシュ属性. 
             // arcache[0]=>
             req_to_dram.arcache = 4'b0000;
             // 保護属性.arprot[0]=>都県命令か,aprot[1]=>non-secureか,aprot[2]=>命令アクセスかどうか.
-            req_to_dram.arprot = 3'b000;
+            req_to_dram.arprot  = 3'b000;
             req_to_dram.arvalid = 1;
 
           end

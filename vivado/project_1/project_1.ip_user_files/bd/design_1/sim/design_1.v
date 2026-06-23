@@ -2,15 +2,15 @@
 //Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-//Date        : Tue Jun 23 00:31:31 2026
-//Host        : Triton running 64-bit Ubuntu 24.04.4 LTS
+//Date        : Tue Jun 23 18:41:57 2026
+//Host        : EE00077 running 64-bit Ubuntu 24.04.4 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
 //Purpose     : IP block netlist
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=6,numReposBlks=6,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=25,da_zynq_ultra_ps_e_cnt=1,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=5,numReposBlks=5,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=25,da_zynq_ultra_ps_e_cnt=1,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (btn,
     cts,
@@ -187,7 +187,6 @@ module design_1
   wire rts;
   wire rxd;
   wire txd;
-  wire [0:0]vio_0_probe_out0;
   wire zynq_ultra_ps_e_0_pl_clk0;
   wire zynq_ultra_ps_e_0_pl_resetn0;
 
@@ -275,8 +274,7 @@ module design_1
         .led0(led0),
         .led1(led1),
         .led2(led2),
-        .reset_in0(proc_sys_reset_0_peripheral_reset),
-        .reset_in1(vio_0_probe_out0),
+        .reset_in0(1'b0),
         .resetn_in2(btn),
         .rts(rts),
         .rxd(rxd),
@@ -443,10 +441,6 @@ module design_1
         .peripheral_aresetn(proc_sys_reset_0_peripheral_aresetn),
         .peripheral_reset(proc_sys_reset_0_peripheral_reset),
         .slowest_sync_clk(zynq_ultra_ps_e_0_pl_clk0));
-  design_1_vio_0_0 vio_0
-       (.clk(zynq_ultra_ps_e_0_pl_clk0),
-        .probe_in0(1'b0),
-        .probe_out0(vio_0_probe_out0));
   design_1_zynq_ultra_ps_e_0_0 zynq_ultra_ps_e_0
        (.pl_clk0(zynq_ultra_ps_e_0_pl_clk0),
         .pl_ps_irq0(1'b0),

@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="ishida" Host="Triton" Pid="406730" HostCore="16" HostMemory="31913892">
+    <Process Command="vivado" Owner="denjo" Host="EE00077" Pid="33486" HostCore="14" HostMemory="7613868">
     </Process>
 </ProcessHandle>
