@@ -7,7 +7,7 @@
   **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
   **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
   **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
-  **** Start of session at: Sun Jun 21 12:35:49 2026
+  **** Start of session at: Tue Jun 23 00:32:10 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -20,9 +20,9 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xck26'
 INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 237235
+INFO: [Synth 8-7075] Helper process launched with PID 407414
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2450.117 ; gain = 126.688 ; free physical = 2868 ; free virtual = 17779
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2449.320 ; gain = 125.688 ; free physical = 2968 ; free virtual = 18493
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'design_1_vio_0_0' [/home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_vio_0_0/synth/design_1_vio_0_0.v:49]
 INFO: [Synth 8-6155] done synthesizing module 'design_1_vio_0_0' (0#1) [/home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_vio_0_0/synth/design_1_vio_0_0.v:49]
@@ -129,18 +129,18 @@ WARNING: [Synth 8-7129] Port probe_in80[0] in module vio_v3_0_26_vio is either u
 WARNING: [Synth 8-7129] Port probe_in81[0] in module vio_v3_0_26_vio is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2534.055 ; gain = 210.625 ; free physical = 2472 ; free virtual = 17385
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2534.258 ; gain = 210.625 ; free physical = 2451 ; free virtual = 17981
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2534.055 ; gain = 210.625 ; free physical = 2456 ; free virtual = 17370
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2540.195 ; gain = 216.562 ; free physical = 2436 ; free virtual = 17963
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2534.055 ; gain = 210.625 ; free physical = 2456 ; free virtual = 17370
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2540.195 ; gain = 216.562 ; free physical = 2436 ; free virtual = 17963
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2534.055 ; gain = 0.000 ; free physical = 2440 ; free virtual = 17354
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2540.195 ; gain = 0.000 ; free physical = 2420 ; free virtual = 17948
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
@@ -153,14 +153,14 @@ INFO: [Project 1-236] Implementation specific constraints were found while readi
 Resolution: To avoid this warning, move constraints listed in [.Xil/design_1_vio_0_0_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2658.930 ; gain = 0.000 ; free physical = 1954 ; free virtual = 16873
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2656.703 ; gain = 0.000 ; free physical = 1891 ; free virtual = 17424
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2658.930 ; gain = 0.000 ; free physical = 1954 ; free virtual = 16873
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2656.703 ; gain = 0.000 ; free physical = 1891 ; free virtual = 17424
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2658.930 ; gain = 335.500 ; free physical = 1838 ; free virtual = 16758
+Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2656.703 ; gain = 333.070 ; free physical = 1761 ; free virtual = 17294
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
@@ -168,16 +168,16 @@ Start Loading Part and Timing Information
 Loading part: xck26-sfvc784-2LV-c
 INFO: [Synth 8-6742] Reading net delay rules and data
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2666.934 ; gain = 343.504 ; free physical = 1838 ; free virtual = 16758
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2664.707 ; gain = 341.074 ; free physical = 1761 ; free virtual = 17294
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2666.934 ; gain = 343.504 ; free physical = 1838 ; free virtual = 16758
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2664.707 ; gain = 341.074 ; free physical = 1759 ; free virtual = 17292
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2666.934 ; gain = 343.504 ; free physical = 1832 ; free virtual = 16754
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2664.707 ; gain = 341.074 ; free physical = 1707 ; free virtual = 17241
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -210,25 +210,25 @@ Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2666.934 ; gain = 343.504 ; free physical = 1695 ; free virtual = 16616
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2664.707 ; gain = 341.074 ; free physical = 1533 ; free virtual = 17068
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 3267.547 ; gain = 944.117 ; free physical = 294 ; free virtual = 14398
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 3268.352 ; gain = 944.719 ; free physical = 295 ; free virtual = 15699
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 3267.547 ; gain = 944.117 ; free physical = 338 ; free virtual = 14351
+Finished Timing Optimization : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 3268.352 ; gain = 944.719 ; free physical = 295 ; free virtual = 15699
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 3296.594 ; gain = 973.164 ; free physical = 257 ; free virtual = 14151
+Finished Technology Mapping : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 3297.398 ; gain = 973.766 ; free physical = 373 ; free virtual = 15640
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -283,37 +283,37 @@ WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[2] to constant 0
 WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[1] to constant 0
 WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[0] to constant 0
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 3440.406 ; gain = 1116.977 ; free physical = 293 ; free virtual = 13714
+Finished IO Insertion : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 3439.211 ; gain = 1115.578 ; free physical = 401 ; free virtual = 14487
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 3440.406 ; gain = 1116.977 ; free physical = 293 ; free virtual = 13714
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 3439.211 ; gain = 1115.578 ; free physical = 401 ; free virtual = 14487
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 3440.406 ; gain = 1116.977 ; free physical = 293 ; free virtual = 13714
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 3439.211 ; gain = 1115.578 ; free physical = 401 ; free virtual = 14487
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 3440.406 ; gain = 1116.977 ; free physical = 293 ; free virtual = 13714
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 3439.211 ; gain = 1115.578 ; free physical = 401 ; free virtual = 14487
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 3440.406 ; gain = 1116.977 ; free physical = 293 ; free virtual = 13714
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 3439.211 ; gain = 1115.578 ; free physical = 401 ; free virtual = 14487
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 3440.406 ; gain = 1116.977 ; free physical = 293 ; free virtual = 13714
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 3439.211 ; gain = 1115.578 ; free physical = 401 ; free virtual = 14487
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -338,16 +338,16 @@ Report Cell Usage:
 |7     |FDRE |   242|
 +------+-----+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 3440.406 ; gain = 1116.977 ; free physical = 293 ; free virtual = 13714
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 3439.211 ; gain = 1115.578 ; free physical = 401 ; free virtual = 14487
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 293 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 3440.406 ; gain = 992.102 ; free physical = 247 ; free virtual = 13670
-Synthesis Optimization Complete : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 3440.406 ; gain = 1116.977 ; free physical = 246 ; free virtual = 13669
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 3439.211 ; gain = 999.070 ; free physical = 359 ; free virtual = 14448
+Synthesis Optimization Complete : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 3439.211 ; gain = 1115.578 ; free physical = 359 ; free virtual = 14448
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3440.406 ; gain = 0.000 ; free physical = 396 ; free virtual = 13816
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3439.211 ; gain = 0.000 ; free physical = 399 ; free virtual = 14488
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3440.406 ; gain = 0.000 ; free physical = 526 ; free virtual = 13945
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3439.211 ; gain = 0.000 ; free physical = 361 ; free virtual = 14450
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
@@ -355,14 +355,14 @@ Synth Design complete | Checksum: d91220f5
 INFO: [Common 17-83] Releasing license: Synthesis
 19 Infos, 139 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:19 ; elapsed = 00:00:18 . Memory (MB): peak = 3440.406 ; gain = 1985.027 ; free physical = 526 ; free virtual = 13944
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2363.363; main = 2363.363; forked = 192.118
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3733.566; main = 3422.605; forked = 942.406
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3446.613 ; gain = 0.000 ; free physical = 526 ; free virtual = 13944
+synth_design: Time (s): cpu = 00:00:21 ; elapsed = 00:00:20 . Memory (MB): peak = 3439.211 ; gain = 2049.129 ; free physical = 354 ; free virtual = 14443
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2342.966; main = 2342.966; forked = 187.085
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3607.117; main = 3421.410; forked = 942.406
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3445.418 ; gain = 0.000 ; free physical = 354 ; free virtual = 14443
 INFO: [Common 17-1381] The checkpoint '/home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_vio_0_0_synth_1/design_1_vio_0_0.dcp' has been generated.
-INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_vio_0_0, cache-ID = e8fcb2a01d65c04d
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_vio_0_0, cache-ID = b69f41ca1a087834
 INFO: [Coretcl 2-1174] Renamed 6 cell refs.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3446.613 ; gain = 0.000 ; free physical = 463 ; free virtual = 13884
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3445.418 ; gain = 0.000 ; free physical = 415 ; free virtual = 14505
 INFO: [Common 17-1381] The checkpoint '/home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_vio_0_0_synth_1/design_1_vio_0_0.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_vio_0_0_utilization_synth.rpt -pb design_1_vio_0_0_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Sun Jun 21 12:36:11 2026...
+INFO: [Common 17-206] Exiting Vivado at Tue Jun 23 00:32:35 2026...

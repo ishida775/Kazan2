@@ -1,4 +1,4 @@
-# Install script for directory: /home/ishida/Documents/Kazan_tmp-master/vitis/www/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/uartps/src
+# Install script for directory: /home/ishida/Documents/Kazan2/vitis/www/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/uartps/src
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

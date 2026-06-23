@@ -226,7 +226,7 @@ module Cache
   // --------------------------------------------------------------------------
   localparam int unsigned NUM_OF_TMB_BANK = 1 << $clog2(NUM_OF_CB_READ_REQ + NUM_OF_CB_WRITE_REQ);
   localparam int unsigned TMB_BANK_IDX_WIDTH = $clog2(NUM_OF_TMB_BANK);
-  localparam int unsigned TMB_BANK_SIZE = 8;
+  localparam int unsigned TMB_BANK_SIZE = 4;
   localparam int unsigned TMB_INBANK_IDX_WIDTH = $clog2(TMB_BANK_SIZE);
 
   localparam int unsigned TMB_BANK_IDX_LSB = 0;
@@ -1499,7 +1499,7 @@ module Cache
               ),  // write_updateでtagを更新するため,isから出るwrite_updateはway_idxを予めもたせる必要があるので,idに埋め込む.
               id_sub: 0,
               generation: 0,
-              req_policy: DATA_BULK_SIZE == 8 ? READ_DOUBLE_WORD:READ_QUAD_WORD ,
+              req_policy: DATA_BULK_SIZE == 8 ? READ_DOUBLE_WORD : READ_QUAD_WORD,
               cb_req_type: READ_REQ_FROM_UPPER,
               vaddr_db_aligned: 0,  // paddr_validなのでvaddrは不要.
               paddr_valid: 1,
@@ -1561,7 +1561,7 @@ module Cache
               id: wbb_r_data_strc[wbb_bank_idx].id,
               id_sub: wbb_r_data_strc[wbb_bank_idx].id_sub,
               generation: wbb_r_data_strc[wbb_bank_idx].generation,
-              req_policy: DATA_BULK_SIZE == 8 ? WRITE_DOUBLE_WORD:WRITE_QUAD_WORD,
+              req_policy: DATA_BULK_SIZE == 8 ? WRITE_DOUBLE_WORD : WRITE_QUAD_WORD,
               cb_req_type: WRITE_REQ_FROM_UPPER,
               vaddr_db_aligned: 0,
               paddr_valid: 1,
@@ -2146,7 +2146,7 @@ module Cache
   cache_req_t write_req_prev[NUM_OF_CB_WRITE_REQ];
 
   always_ff @(posedge clock) begin
-    if(reset)begin
+    if (reset) begin
       read_req_prev  <= '{default: 0};
       write_req_prev <= '{default: 0};
     end else begin
@@ -2523,7 +2523,7 @@ module Cache
                   id: is_heads[i].id,
                   id_sub: 0,
                   generation: is_heads[i].generation,
-                  req_policy: DATA_BULK_SIZE == 8 ? WRITE_DOUBLE_WORD:WRITE_QUAD_WORD,
+                  req_policy: DATA_BULK_SIZE == 8 ? WRITE_DOUBLE_WORD : WRITE_QUAD_WORD,
                   cb_req_type: WRITE_UPDATE,
                   vaddr_db_aligned: 0,
                   paddr_valid: 1,
@@ -3228,11 +3228,16 @@ module Cache
                 ib_idx, // wbbとinvalidate_bufのidxは共通なので,res_to_wbbがどのwbbかを判別するのに使う.
                 id_sub: 0,
                 generation: 0,
-                req_policy:DATA_BULK_SIZE == 8 ? READ_DOUBLE_WORD:READ_QUAD_WORD ,
+                req_policy: DATA_BULK_SIZE == 8 ? READ_DOUBLE_WORD : READ_QUAD_WORD,
                 cb_req_type: READ_WRITE_BACK,
                 vaddr_db_aligned: 0,
                 paddr_valid: 1,
-                paddr_db_aligned: invalidate_buf[ib_idx].paddr_cl_aligned + db_in_cl_idx * DATA_BULK_SIZE,
+                paddr_db_aligned:
+                invalidate_buf[ib_idx].paddr_cl_aligned
+                +
+                db_in_cl_idx
+                *
+                DATA_BULK_SIZE,
                 byte_in_db_idx: 0,
                 satp: 0,
                 data: 0

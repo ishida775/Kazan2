@@ -1,4 +1,4 @@
-# Install script for directory: /home/ishida/Documents/Kazan_tmp-master/vitis/www/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/standalone/src/arm
+# Install script for directory: /home/ishida/Documents/Kazan2/vitis/www/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/standalone/src/arm
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -39,11 +39,11 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/ishida/Documents/Kazan_tmp-master/vitis/www/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/common/cmake_install.cmake")
+  include("/home/ishida/Documents/Kazan2/vitis/www/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/common/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/ishida/Documents/Kazan_tmp-master/vitis/www/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/ARMv8/cmake_install.cmake")
+  include("/home/ishida/Documents/Kazan2/vitis/www/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/ARMv8/cmake_install.cmake")
 endif()
 

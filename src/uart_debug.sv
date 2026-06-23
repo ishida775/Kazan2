@@ -19,13 +19,16 @@ module uart_debug
     input  logic rxd,
     output logic txd,
 
-    // 文字の主力
+    // cpuからuartに出力する文字.
     input logic data_in_en,
     input logic [BUF_SIZE-1:0] data_in,
 
     // 文字の入力
     output logic char_from_uart_valid,
-    output logic [7:0] char_from_uart
+    output logic [7:0] char_from_uart,
+
+    // 次の入力を受け付けない
+    logic stall_out
 );
 
   // -----------------------------------------------------------------
@@ -90,7 +93,6 @@ module uart_debug
     end else begin
 
       // 来たデータをバッファに入れる.
-      // emptyじゃなければ捨てていい
       if (buf_empty && data_in_en) begin
         data_buf  <= reverse_bytes(data_in);
         buf_empty <= 0;
@@ -149,6 +151,7 @@ module uart_debug
 
   always_comb begin
     rts = 1'b0;
+    stall_out = !buf_empty && data_in_en;
   end
 
 

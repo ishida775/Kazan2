@@ -52,7 +52,7 @@ rule CUSTOM_COMMAND
 # Rule for re-running cmake.
 
 rule RERUN_CMAKE
-  command = /tools/Xilinx/Vitis/2024.2/tps/lnx64/cmake-3.24.2/bin/cmake --regenerate-during-build -S/home/ishida/Documents/Kazan_tmp-master/vitis/www/platform/zynqmp_fsbl -B/home/ishida/Documents/Kazan_tmp-master/vitis/www/platform/zynqmp_fsbl/build
+  command = /tools/Xilinx/Vitis/2024.2/tps/lnx64/cmake-3.24.2/bin/cmake --regenerate-during-build -S/home/ishida/Documents/Kazan2/vitis/www/platform/zynqmp_fsbl -B/home/ishida/Documents/Kazan2/vitis/www/platform/zynqmp_fsbl/build
   description = Re-running CMake...
   generator = 1
 

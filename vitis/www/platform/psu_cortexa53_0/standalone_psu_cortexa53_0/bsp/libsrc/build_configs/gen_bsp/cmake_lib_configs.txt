@@ -1,6 +1,6 @@
 -- Configuring done
 -- Generating done
--- Build files have been written to: /home/ishida/Documents/Kazan_tmp-master/vitis/www/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp
+-- Build files have been written to: /home/ishida/Documents/Kazan2/vitis/www/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp
 -- Cache values
 // BOARD
 BOARD:STRING=kv260_som
@@ -15,7 +15,7 @@ CMAKE_INSTALL_PREFIX:PATH=/usr/local
 CMAKE_SIZE:FILEPATH=aarch64-none-elf-size
 
 // Specs file path for using CMAKE toolchain files
-CMAKE_SPECS_FILE:STRING=/home/ishida/Documents/Kazan_tmp-master/vitis/www/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/Xilinx.spec
+CMAKE_SPECS_FILE:STRING=/home/ishida/Documents/Kazan2/vitis/www/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/Xilinx.spec
 
 // Device Id
 DEVICE_ID:STRING=xck26

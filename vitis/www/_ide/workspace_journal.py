@@ -1,10 +1,10 @@
-# 2026-05-20T23:09:55.293745
+# 2026-06-23T00:52:36.965841
 import vitis
 
 client = vitis.create_client()
 client.set_workspace(path="www")
 
-platform = client.create_platform_component(name = "platform",hw_design = "$COMPONENT_LOCATION/../../../vivado/project_1/design_1_wrapper.xsa",os = "standalone",cpu = "psu_cortexa53_0",domain_name = "standalone_psu_cortexa53_0")
+platform = client.create_platform_component(name = "platform",hw_design = "$COMPONENT_LOCATION/../../../vivado/project_1/design_1_wrapper.xsa",os = "standalone",cpu = "psu_cortexa53_0",domain_name = "standalone_psu_cortexa53_0",is_pmufw_req = True)
 
 platform = client.get_component(name="platform")
 domain = platform.get_domain(name="standalone_psu_cortexa53_0")

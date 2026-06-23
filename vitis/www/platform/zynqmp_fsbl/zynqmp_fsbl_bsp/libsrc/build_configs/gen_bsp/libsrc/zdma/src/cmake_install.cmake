@@ -1,4 +1,4 @@
-# Install script for directory: /home/ishida/Documents/Kazan_tmp-master/vitis/www/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/zdma/src
+# Install script for directory: /home/ishida/Documents/Kazan2/vitis/www/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/zdma/src
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

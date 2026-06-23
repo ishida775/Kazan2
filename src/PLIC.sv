@@ -29,6 +29,8 @@ module PLIC
 
     input logic char_from_uart_valid,
     input logic [7:0] char_from_uart,
+
+    input logic stall_uart_print,
 `endif
 
     // csrとの接続.
@@ -113,6 +115,8 @@ module PLIC
 
       .char_from_uart_valid(char_from_uart_valid),
       .char_from_uart(char_from_uart),
+
+      .stall_uart_print(stall_uart_print),
 `endif
 
       .irq(irq_from_uart),

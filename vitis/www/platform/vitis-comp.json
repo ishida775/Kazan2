@@ -3,7 +3,7 @@
   "type": "PLATFORM",
   "configuration": {
     "description": "",
-    "xsa": "/home/ishida/Documents/Kazan_tmp-master/vivado/project_1/design_1_wrapper.xsa",
+    "xsa": "/home/ishida/Documents/Kazan2/vivado/project_1/design_1_wrapper.xsa",
     "xsaPathInPlatform": "platform/hw/design_1_wrapper.xsa",
     "emulationXsa": "",
     "emulationXsaPathInPlatform": "",
@@ -49,6 +49,20 @@
         "qemuData": "resources/zynqmp_fsbl/qemu",
         "qemuArgsFile": "resources/zynqmp_fsbl/qemu/qemu_args.txt",
         "pmcQemuArgsFile": "resources/zynqmp_fsbl/qemu/pmu_args.txt",
+        "isBSPGenReq": false
+      },
+      {
+        "name": "zynqmp_pmufw",
+        "displayName": "zynqmp_pmufw",
+        "processor": "psu_pmu_0",
+        "cpuType": "psu_pmu",
+        "cpuInstance": "psu_pmu_0",
+        "os": "standalone",
+        "appTemplate": "zynqmp_pmufw",
+        "isBootDomain": true,
+        "qemuData": "resources/zynqmp_pmufw/qemu",
+        "qemuArgsFile": "resources/zynqmp_pmufw/qemu/qemu_args.txt",
+        "pmcQemuArgsFile": "resources/zynqmp_pmufw/qemu/pmu_args.txt",
         "isBSPGenReq": false
       },
       {

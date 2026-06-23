@@ -24,6 +24,8 @@ module uart_device
 
     input logic char_from_uart_valid,
     input logic [7:0] char_from_uart,
+
+    input logic stall_uart_print,
 `endif
 
     output logic irq,
@@ -33,29 +35,6 @@ module uart_device
     output logic tx_fifo_full
 );
 
-  // debug
-  // (*mark_debug="true"*) device_req_t req_in_debug;
-  // always_ff @(posedge clock) begin
-  //   if (reset) begin
-  //     req_in_debug <= '0;
-  //   end else begin
-  //     req_in_debug <= req_in;
-  //   end
-  // end
-
-  // `ifdef VIVADO_COMPILE
-  //   (*mark_debug="true"*) logic char_from_uart_valid_debug;
-  //   (*mark_debug="true"*) logic char_from_uart_debug;
-  //   always_ff @(posedge clock) begin
-  //     if (reset) begin
-  //       char_from_uart_valid_debug <= 0;
-  //       char_from_uart_debug <= 0;
-  //     end else begin
-  //       char_from_uart_valid_debug <= char_from_uart_valid;
-  //       char_from_uart_debug <= char_from_uart;
-  //     end
-  //   end
-  // `endif
 
   // ------------------------------
   // パラメータ
@@ -73,21 +52,6 @@ module uart_device
   import "DPI-C" function int scan_char_verilator();
 `endif
 
-
-  // // ボタンスイッチがおされたか.
-  // logic kb_valid;
-  // // Arty s7用.
-  // // [5:2]がトグルスイッチ,[1:0]がボタンスイッチ.
-  // logic [5:0] kb_val;
-
-
-
-
-
-  //   // データ受信用レジスタ.Recieve Holding Register
-  //   logic [7:0] RHR;
-  //   // データ送信用レジスタ.
-  //   logic [7:0] THR;
 
   // Interrupt Enable Register
   // 割り込みが有効かどうか(deviceが割り込みを行うか)を管理するレジスタ.
@@ -218,7 +182,6 @@ module uart_device
   // end
 
 
-
   always_ff @(posedge clock) begin
     if (reset) begin
       // 各種レジスタ.
@@ -249,24 +212,12 @@ module uart_device
 `endif
 
     end else begin
-      // `ifdef VIVADO_COMPILE
-      //       // vivadoの場合,値を更新する
-      //       if (btn_on != 4'b0000) begin
-      //         kb_valid <= 1;
-      //         if (btn_on[0]) begin
-      //           kb_val <= {toggle_on, 2'b00};
-      //         end else if (btn_on[1]) begin
-      //           kb_val <= {toggle_on, 2'b01};
-      //         end else if (btn_on[2]) begin
-      //           kb_val <= {toggle_on, 2'b10};
-      //         end else if (btn_on[3]) begin
-      //           kb_val <= {toggle_on, 2'b11};
-      //         end
-      //       end
-      // `endif
-
       // thr_fifoの内容をprintする
-      if (thr_fifo_rp != thr_fifo_wp) begin
+      if (thr_fifo_rp != thr_fifo_wp
+`ifdef VIVADO_COMPILE
+          && !stall_uart_print
+`endif
+      ) begin
 `ifdef VERILATOR_COMPILE
         // ここでverilatorでthrfifoの内容をプリントする.
         print_char_verilator(32'(unsigned'(thr_fifo[thr_fifo_rp])));

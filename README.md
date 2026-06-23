@@ -1,12 +1,14 @@
 # Kazan
 ## 概要
- xv6をverilator上で実行することができるRV64IMAのプロセッサ。<br>
+ xv6を実行することができるRV64IMAのプロセッサ。<br>
  以下の特徴を持ちます。<br>
  - OoOな命令実行
  - 4命令同時フェッチ
  - Sv39によるアドレス変換
  - ノンブロッキングキャッシュ
  - ノンブロッキングTLB
+ - 1ld/1stのlsu
+ 
 
 ## 環境
 ```
@@ -39,12 +41,6 @@ Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 
 ```
  
-## 実行方法
- Verilatorを入れた上で以下のコマンドを実行.
-```
-$ cd src
-$ make run
-```
 
 ## xv6のコンパイル方法
  以下のコマンドでコンパイル&メモリで読み込む位置にhexファイルにして配置.
@@ -56,4 +52,23 @@ $ cp xv6-riscv-revised/kernel/kernel kernel/elf/kernel
 $ cd kernel 
 $ ./elf2hex.sh
 ```
+
+## verilator上での実行方法
+ Verilatorを入れた上で以下のコマンドを実行.
+```
+$ cd src
+$ make run
+```
+
+## kv260上での実行方法
+FPGAで実行するためには,まずbitstreamを生成後,それを含めてhardwareをexport.
+
+vivadoでplに回路を書き込む。
+
+Vitisを起動し,workspaceを任意のフォルダに指定.
+New component => platform でさっき出力したhardwareファイル(.xsa)を読み込む.
+xilffにチェックをつけて,platformをbuildした後,vitis_srcにある内容をmain.cとしてappを作成.
+buildしたら,applicationファイルができているので,kv260をpcにつないで,
+$ xsdb ps_dram_initializer.tcl
+を実行.こうすることで,kv260にプログラムが書き込まれる. 
 

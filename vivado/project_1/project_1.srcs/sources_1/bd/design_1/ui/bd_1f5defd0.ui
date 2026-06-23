@@ -1,7 +1,7 @@
 {
    "ActiveEmotionalView":"Default View",
    "Default View_ScaleFactor":"0.883883",
-   "Default View_TopLeft":"222,-198",
+   "Default View_TopLeft":"141,-225",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0 TLS
 #  -string -flagsOSRD
@@ -25,17 +25,17 @@ preplace netloc TopWrapper_0_led2 1 2 2 1020J 90 1370
 preplace netloc TopWrapper_0_rts 1 2 2 1020J -220 1400
 preplace netloc TopWrapper_0_txd 1 2 2 1010J -240 1410
 preplace netloc cts_0_1 1 0 2 20J -220 450
+preplace netloc proc_sys_reset_0_peripheral_aresetn 1 1 2 440J -100 1070
 preplace netloc proc_sys_reset_0_peripheral_reset 1 1 1 420 -110n
 preplace netloc resetn_in2_0_1 1 0 2 30J 110 460J
 preplace netloc rxd_0_1 1 0 2 40J -230 460
 preplace netloc vio_0_probe_out0 1 1 1 440 10n
 preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 3 50 -210 430 -110 1060
 preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 0 3 60 -240 N -240 1000
-preplace netloc proc_sys_reset_0_peripheral_aresetn 1 1 2 440J -100 1070
 preplace netloc TopWrapper_0_axi_dcache_port 1 2 1 1050 -40n
-preplace netloc axi_smc_M00_AXI 1 1 3 450 140 NJ 140 1350
 preplace netloc TopWrapper_0_axi_icache_port 1 2 1 1030 -160n
 preplace netloc axi_smc_1_M00_AXI 1 1 3 460 150 NJ 150 1360
+preplace netloc axi_smc_M00_AXI 1 1 3 450 140 NJ 140 1350
 levelinfo -pg 1 0 240 730 1210 1430
 pagesize -pg 1 -db -bbox -sgen -150 -450 1810 570
 "

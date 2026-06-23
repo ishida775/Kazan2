@@ -3,13 +3,13 @@
 `ifndef COMMON_PARAMS_IFDEF
 `define COMMON_PARAMS_IFDEF
 
-`ifndef VIVADO_COMPILE
-`define VIVADO_COMPILE
-`endif
-
-// `ifndef VERILATOR_COMPILE
-// `define VERILATOR_COMPILE
+// `ifndef VIVADO_COMPILE
+// `define VIVADO_COMPILE
 // `endif
+
+`ifndef VERILATOR_COMPILE
+`define VERILATOR_COMPILE
+`endif
 
 // -----------------------------------
 // デバッグ用パラメータ
@@ -88,7 +88,7 @@
 
 package COMMON_PARAMS;
 
-  localparam int unsigned CLK_HZ = 11_999_880;
+  localparam int unsigned CLK_HZ = 999_990;
 
   // --------------------------------
   // 基礎設定
@@ -129,7 +129,7 @@ package COMMON_PARAMS;
   // ----------------------------------------
 
   // Active Listのサイズ(=最大in flight数)
-  localparam int unsigned ACTIVELIST_SIZE = 32;
+  localparam int unsigned ACTIVELIST_SIZE = 16;
 
 
   // 物理レジスタの数.

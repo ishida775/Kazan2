@@ -2,7 +2,7 @@ connect
 
 targets -set -nocase -filter {name =~ "PSU"}
 
-source /home/ishida/Documents/Kazan_tmp-master/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_zynq_ultra_ps_e_0_0/psu_init.tcl
+source /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_zynq_ultra_ps_e_0_0/psu_init.tcl
 
 psu_init
 after 1000
@@ -29,7 +29,7 @@ rst -processor -clear-registers
 after 1000
 
 # ELFをロード
-dow /home/ishida/Documents/Kazan_tmp-master/vitis/www/app_component/build/app_component.elf
+dow /home/ishida/Documents/Kazan2/vitis/www/app_component/build/app_component.elf
 
 # 実行開始
 con

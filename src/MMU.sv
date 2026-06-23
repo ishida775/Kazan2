@@ -44,15 +44,15 @@ module MMU
   // ---------------------------------------------------------------------------------
 
   // ITLB
-  localparam int unsigned NUM_OF_ITLB_WAYS = 2;
+  localparam int unsigned NUM_OF_ITLB_WAYS = 1;
   localparam int unsigned NUM_OF_ITLB_SETS = 128;
 
   // DTLB
-  localparam int unsigned NUM_OF_DTLB_WAYS = 2;
+  localparam int unsigned NUM_OF_DTLB_WAYS = 1;
   localparam int unsigned NUM_OF_DTLB_SETS = 128;
 
   // L2TLB
-  localparam int unsigned NUM_OF_L2TLB_WAYS = 2;
+  localparam int unsigned NUM_OF_L2TLB_WAYS = 1;
   localparam int unsigned NUM_OF_L2TLB_SETS = 128;
 
   // -------------------------------------------------

@@ -155,9 +155,9 @@ module LSU
   // 性能調整用パラメータ.
   // 各バンクごとのldq,stqのサイズ.
   // 本当はLDQは8*4=32くらいほしいが,LUT喰うのでとりあえず4*4=16.
-  localparam int unsigned LDQ_BANK_SIZE = 8;
+  localparam int unsigned LDQ_BANK_SIZE = 4;
   localparam int unsigned STQ_BANK_SIZE = 4;
-  // fenceqだけはバンク化しないので全体のサイズ.
+  // fenceqだけはバンク化しないので全体のサイズ.8以上にしないと壊れる?
   localparam int unsigned FENCEQ_SIZE = 8;
 
 
@@ -4074,583 +4074,583 @@ module LSU
   // 1000 cycleごとに ./log/realtime_lsu.log を上書き作成する
   // endmodule の直前に貼る
   // ------------------------------------------------------------
-// `ifdef VERILATOR_COMPILE
-
-//   localparam int unsigned REALTIME_LSU_DUMP_PERIOD = 1000;
-
-//   longint unsigned realtime_lsu_cycle;
-//   int realtime_lsu_fp;
-
-//   function automatic string realtime_lsu_ld_state_name(input ld_state_t s);
-//     case (s)
-//       LD_BEFORE_ARRIVE:            return "LD_BEFORE_ARRIVE";
-//       LD_BEFORE_TLB_REQUEST:       return "LD_BEFORE_TLB_REQUEST";
-//       LD_DURING_TLB_REQUEST:       return "LD_DURING_TLB_REQUEST";
-//       LD_BEFORE_CACHE_REQUEST:     return "LD_BEFORE_CACHE_REQUEST";
-//       LD_BEFORE_CACHE_REQUEST_AMO: return "LD_BEFORE_CACHE_REQUEST_AMO";
-//       LD_BEFORE_MMIO_REQUEST:      return "LD_BEFORE_MMIO_REQUEST";
-//       LD_DURING_CACHE_REQUEST:     return "LD_DURING_CACHE_REQUEST";
-//       LD_DURING_CACHE_REQUEST_AMO: return "LD_DURING_CACHE_REQUEST_AMO";
-//       LD_DURING_MMIO_REQUEST:      return "LD_DURING_MMIO_REQUEST";
-//       LD_DONE:                     return "LD_DONE";
-//       LD_PAGE_FAULT:               return "LD_PAGE_FAULT";
-//       LD_ACCESS_FAULT:             return "LD_ACCESS_FAULT";
-//       LD_NONE:                     return "LD_NONE";
-//       default:                     return "LD_STATE_UNKNOWN";
-//     endcase
-//   endfunction
-
-//   function automatic string realtime_lsu_st_state_name(input st_state_t s);
-//     case (s)
-//       ST_BEFORE_ARRIVE:                  return "ST_BEFORE_ARRIVE";
-//       ST_BEFORE_TLB_REQUEST:             return "ST_BEFORE_TLB_REQUEST";
-//       ST_BEFORE_TLB_REQUEST_CONDITIONAL: return "ST_BEFORE_TLB_REQUEST_CONDITIONAL";
-//       ST_DURING_TLB_REQUEST:             return "ST_DURING_TLB_REQUEST";
-//       ST_DURING_TLB_REQUEST_CONDITIONAL: return "ST_DURING_TLB_REQUEST_CONDITIONAL";
-//       ST_AMO_WAITING_RS2:                return "ST_AMO_WAITING_RS2";
-//       ST_BEFORE_EXE_CONDITIONAL:         return "ST_BEFORE_EXE_CONDITIONAL";
-//       ST_BEFORE_MMIO_EXE:                return "ST_BEFORE_MMIO_EXE";
-//       ST_BEFORE_EXE:                     return "ST_BEFORE_EXE";
-//       ST_DONE:                           return "ST_DONE";
-//       ST_DONE_NO_OUT:                    return "ST_DONE_NO_OUT";
-//       ST_PAGE_FAULT:                     return "ST_PAGE_FAULT";
-//       ST_ACCESS_FAULT:                   return "ST_ACCESS_FAULT";
-//       ST_NONE:                           return "ST_NONE";
-//       default:                           return "ST_STATE_UNKNOWN";
-//     endcase
-//   endfunction
-
-//   task automatic realtime_lsu_dump_vuop_back_f(input int unsigned fp, input string name,
-//                                                input int unsigned idx, input vuop_back_t u);
-//     $fdisplay(fp, "%s[%0d]: valid=%0d opcode=%s op_addr=0x%010h al_idx=%0d", name, idx, u.valid,
-//               u.opcode.name(), u.op_addr, u.al_idx);
-//     $fdisplay(fp, "  rs1_exist=%0d rs2_exist=%0d rd_exist=%0d rs1=%0d rs2=%0d rd=%0d", u.rs1_exist,
-//               u.rs2_exist, u.rd_exist, u.rs1, u.rs2, u.rd);
-//     $fdisplay(fp, "  rs1_val=0x%016h rs2_val=0x%016h imm=0x%016h", u.rs1_val, u.rs2_val, u.imm);
-//     $fdisplay(fp, "  actual_taken=%0d actual_taken_addr=0x%010h", u.actual_taken,
-//               u.actual_taken_addr);
-//   endtask
-
-//   task automatic realtime_lsu_dump_vuop_result_f(input int unsigned fp, input string name,
-//                                                  input int unsigned idx, input vuop_result_t r);
-//     $fdisplay(fp, "%s[%0d]: valid=%0d opcode=%s op_addr=0x%010h al_idx=%0d", name, idx, r.valid,
-//               r.opcode.name(), r.op_addr, r.al_idx);
-//     $fdisplay(fp, "  rd_exist=%0d rd=%0d rd_val=0x%016h", r.rd_exist, r.rd, r.rd_val);
-//     $fdisplay(fp, "  ldst_vaddr=0x%010h ldst_paddr=0x%010h pf=%0d af=%0d", r.ldst_target_vaddr,
-//               r.ldst_target_paddr, r.is_page_fault, r.is_access_fault);
-//     $fdisplay(fp, "  actual_taken=%0d actual_taken_addr=0x%010h", r.actual_taken,
-//               r.actual_taken_addr);
-//   endtask
-
-//   task automatic realtime_lsu_dump_file(input longint unsigned cyc);
-//     realtime_lsu_fp = $fopen("./log/realtime_lsu.log", "w");
-
-//     if (realtime_lsu_fp == 0) begin
-//       $display("[REALTIME_LSU_DUMP][ERROR] cannot open ./log/realtime_lsu.log");
-//     end else begin
-//       $fdisplay(realtime_lsu_fp, "============================================================");
-//       $fdisplay(realtime_lsu_fp, "[REALTIME_LSU_DUMP] time=%0t cycle=%0d generation=0x%08h", $time,
-//                 cyc, generation);
-//       $fdisplay(realtime_lsu_fp, "------------------------------------------------------------");
-
-//       $fdisplay(
-//           realtime_lsu_fp,
-//           "global: reset=%0d flush_in=%0d stall_append_to_al=%0d stall_prev=%0d dcache_noroom=%0d",
-//           reset, flush_in, stall_append_to_al, stall_append_to_al_prev, dcache_noroom);
-
-//       $fdisplay(
-//           realtime_lsu_fp,
-//           "renamer_port: al_rp=%0d al_wp=%0d sc_mmio_exec.has_lock=%0d lock_paddr=0x%010h is_lr_w=%0d",
-//           renamer_port.al_rp, renamer_port.al_wp, renamer_port.sc_mmio_executable.has_lock,
-//           renamer_port.sc_mmio_executable.lock_paddr, renamer_port.sc_mmio_executable.is_lr_w);
-
-//       $fdisplay(realtime_lsu_fp,
-//                 "ld_spec_feedback: now_valid=%0d now_al_idx=%0d next_valid=%0d next_al_idx=%0d",
-//                 ld_speculative_feedback_valid, ld_speculative_feedback_al_idx,
-//                 ld_speculative_feedback_valid_next, ld_speculative_feedback_al_idx_next);
-
-//       $fdisplay(
-//           realtime_lsu_fp,
-//           "rr: rr_ldq_idx=%0d rr_stq_idx=%0d tlb_req_rr_base_bank_idx=%0d ldq_exe_rr_bank_idx=%0d stq_exe_rr_bank_idx=%0d rr_ldq_fault_base_bank_idx=%0d",
-//           rr_ldq_idx, rr_stq_idx, tlb_req_rr_base_bank_idx, ldq_exe_rr_bank_idx,
-//           stq_exe_rr_bank_idx, rr_ldq_fault_base_bank_idx);
-
-//       $fdisplay(realtime_lsu_fp, "");
-//       $fdisplay(realtime_lsu_fp, "==================== INPUT OPS ====================");
-
-//       for (int unsigned i = 0; i < NUM_OF_LD_ISSUE; i++) begin
-//         realtime_lsu_dump_vuop_back_f(realtime_lsu_fp, "op_ld_in", i, op_ld_in[i]);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_ST_AMO_ISSUE; i++) begin
-//         realtime_lsu_dump_vuop_back_f(realtime_lsu_fp, "op_st_amo_in", i, op_st_amo_in[i]);
-//       end
-
-//       $fdisplay(realtime_lsu_fp, "");
-//       $fdisplay(realtime_lsu_fp, "==================== OUTPUT OPS TO RENAMER ====================");
-
-//       for (int unsigned i = 0; i < NUM_OF_LD_EXE; i++) begin
-//         realtime_lsu_dump_vuop_result_f(realtime_lsu_fp, "op_ld_out", i, op_ld_out[i]);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_ST_EXE; i++) begin
-//         realtime_lsu_dump_vuop_result_f(realtime_lsu_fp, "op_st_out", i, op_st_out[i]);
-//       end
-
-//       $fdisplay(realtime_lsu_fp, "");
-//       $fdisplay(realtime_lsu_fp, "==================== RENAMER NEW/COMMIT ====================");
-
-//       for (int unsigned i = 0; i < NUM_OF_FETCH; i++) begin
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "new_instr[%0d]: valid=%0d opcode=%s al_idx=%0d op_addr=0x%010h fence(si=%0d so=%0d sr=%0d sw=%0d)",
-//             i, renamer_port.new_instr[i].valid, renamer_port.new_instr[i].opcode.name(),
-//             renamer_port.new_instr[i].al_idx, renamer_port.new_instr[i].op_addr,
-//             renamer_port.new_instr[i].si, renamer_port.new_instr[i].so,
-//             renamer_port.new_instr[i].sr, renamer_port.new_instr[i].sw);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_GRADUATE; i++) begin
-//         $fdisplay(realtime_lsu_fp, "committed_instr[%0d]: valid=%0d al_idx=%0d", i,
-//                   renamer_port.committed_instr[i].valid, renamer_port.committed_instr[i].al_idx);
-//       end
-
-//       $fdisplay(realtime_lsu_fp, "");
-//       $fdisplay(realtime_lsu_fp, "==================== LDQ STATE ====================");
-
-//       for (int unsigned b = 0; b < NUM_OF_BANK; b++) begin
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "[LDQ bank %0d] free_counter=%0d free_avail(valid=%0d idx=%0d) before_tlb(valid=%0d idx=%0d) before_cache(valid=%0d idx=%0d) before_mmio(valid=%0d idx=%0d) pf(valid=%0d idx=%0d) af(valid=%0d idx=%0d)",
-//             b, ld_free_counter[b], ldq_free_avail[b].valid, ldq_free_avail[b].ldq_idx,
-//             ldq_before_tlb_avail[b].valid, ldq_before_tlb_avail[b].ldq_idx,
-//             ldq_before_cache_req_avail[b].valid, ldq_before_cache_req_avail[b].ldq_idx,
-//             ldq_before_mmio_req_avail[b].valid, ldq_before_mmio_req_avail[b].ldq_idx,
-//             ldq_pf_avail[b].valid, ldq_pf_avail[b].ldq_idx, ldq_af_avail[b].valid,
-//             ldq_af_avail[b].ldq_idx);
-
-//         for (int unsigned i = 0; i < LDQ_BANK_SIZE; i++) begin
-//           $fdisplay(
-//               realtime_lsu_fp,
-//               "  ldq[%0d][%0d]: state=%0s(%0d) al_idx=%0d al_valid=%0d paddr=0x%010h mask=0x%02h ft(ld_blocked=%0d st_blocked=%0d) amo_to_stq(valid=%0d st_bank=%0d st_idx=%0d)",
-//               b, i, realtime_lsu_ld_state_name(ldq_state[b][i]), ldq_state[b][i],
-//               ldq_to_al_idx[b][i], al_to_ldq_idx[ldq_to_al_idx[b][i]].valid, ldq_paddr[b][i],
-//               ldq_mask[b][i], ft[ldq_to_al_idx[b][i]].ld_blocked,
-//               ft[ldq_to_al_idx[b][i]].st_blocked, amo_ldq_to_stq[b][i].valid,
-//               amo_ldq_to_stq[b][i].stq_bank_idx, amo_ldq_to_stq[b][i].stq_idx);
-//         end
-//       end
-
-//       $fdisplay(realtime_lsu_fp, "");
-//       $fdisplay(realtime_lsu_fp, "==================== STQ STATE ====================");
-
-//       for (int unsigned b = 0; b < NUM_OF_BANK; b++) begin
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "[STQ bank %0d] free_counter=%0d free_avail(valid=%0d idx=%0d) before_tlb(valid=%0d idx=%0d) before_tlb_cond(valid=%0d idx=%0d) before_exe(valid=%0d idx=%0d) before_exe_cond(valid=%0d idx=%0d) before_mmio(valid=%0d idx=%0d) pf(valid=%0d idx=%0d) af(valid=%0d idx=%0d)",
-//             b, st_free_counter[b], stq_free_avail[b].valid, stq_free_avail[b].stq_idx,
-//             stq_before_tlb_avail[b].valid, stq_before_tlb_avail[b].stq_idx,
-//             stq_before_tlb_cond_avail[b].valid, stq_before_tlb_cond_avail[b].stq_idx,
-//             stq_before_exe_avail[b].valid, stq_before_exe_avail[b].stq_idx,
-//             stq_before_exe_cond_avail[b].valid, stq_before_exe_cond_avail[b].stq_idx,
-//             stq_before_mmio_exe_avail[b].valid, stq_before_mmio_exe_avail[b].stq_idx,
-//             stq_pf_avail[b].valid, stq_pf_avail[b].stq_idx, stq_af_avail[b].valid,
-//             stq_af_avail[b].stq_idx);
-
-//         for (int unsigned i = 0; i < STQ_BANK_SIZE; i++) begin
-//           $fdisplay(
-//               realtime_lsu_fp,
-//               "  stq[%0d][%0d]: state=%0s(%0d) al_idx=%0d al_valid=%0d paddr=0x%010h mask=0x%02h ft(ld_blocked=%0d st_blocked=%0d)",
-//               b, i, realtime_lsu_st_state_name(stq_state[b][i]), stq_state[b][i],
-//               stq_to_al_idx[b][i], al_to_stq_idx[stq_to_al_idx[b][i]].valid, stq_paddr[b][i],
-//               stq_mask[b][i], ft[stq_to_al_idx[b][i]].ld_blocked,
-//               ft[stq_to_al_idx[b][i]].st_blocked);
-//         end
-//       end
-
-//       $fdisplay(realtime_lsu_fp, "");
-//       $fdisplay(realtime_lsu_fp,
-//                 "==================== AL <-> LDQ/STQ CONVERSION ====================");
-
-//       for (int unsigned i = 0; i < ACTIVELIST_SIZE; i++) begin
-//         if (al_to_ldq_idx[i].valid || al_to_stq_idx[i].valid) begin
-//           $fdisplay(
-//               realtime_lsu_fp,
-//               "al_idx[%0d]: ldq(valid=%0d bank=%0d idx=%0d) stq(valid=%0d bank=%0d idx=%0d) ft(ld_blocked=%0d st_blocked=%0d)",
-//               i, al_to_ldq_idx[i].valid, al_to_ldq_idx[i].ldq_bank_idx, al_to_ldq_idx[i].ldq_idx,
-//               al_to_stq_idx[i].valid, al_to_stq_idx[i].stq_bank_idx, al_to_stq_idx[i].stq_idx,
-//               ft[i].ld_blocked, ft[i].st_blocked);
-//         end
-//       end
-
-//       $fdisplay(realtime_lsu_fp, "");
-//       $fdisplay(realtime_lsu_fp, "==================== TLB REQ/RES ====================");
-
-//       $fdisplay(realtime_lsu_fp, "tlb_port.stall_req_to_dtlb=%0d", tlb_port.stall_req_to_dtlb);
-
-//       for (int unsigned i = 0; i < NUM_OF_LD_EXE; i++) begin
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "tlb_ld_req_info[%0d]: now(valid=%0d bank=%0d ldq_idx=%0d) prev(valid=%0d bank=%0d ldq_idx=%0d)",
-//             i, tlb_ld_req_info[i].valid, tlb_ld_req_info[i].bank_idx, tlb_ld_req_info[i].ldq_idx,
-//             tlb_ld_req_info_prev[i].valid, tlb_ld_req_info_prev[i].bank_idx,
-//             tlb_ld_req_info_prev[i].ldq_idx);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_ST_EXE; i++) begin
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "tlb_st_req_info[%0d]: now(valid=%0d bank=%0d stq_idx=%0d) prev(valid=%0d bank=%0d stq_idx=%0d)",
-//             i, tlb_st_req_info[i].valid, tlb_st_req_info[i].bank_idx, tlb_st_req_info[i].stq_idx,
-//             tlb_st_req_info_prev[i].valid, tlb_st_req_info_prev[i].bank_idx,
-//             tlb_st_req_info_prev[i].stq_idx);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_DTLB_REQ; i++) begin
-//         $fdisplay(realtime_lsu_fp,
-//                   "tlb_req[%0d]: valid=%0d id=%0d id_sub=%0d gen=0x%08h vaddr=0x%010h", i,
-//                   tlb_port.req[i].valid, tlb_port.req[i].id, tlb_port.req[i].id_sub,
-//                   tlb_port.req[i].generation, tlb_port.req[i].vaddr);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_DTLB_RES; i++) begin
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "tlb_res[%0d]: valid=%0d id=%0d id_sub=%0d gen=0x%08h vaddr=0x%010h paddr=0x%010h pf=%0d pte_a=%0d pte_d=%0d pma_type=%0d",
-//             i, tlb_port.res[i].valid, tlb_port.res[i].id, tlb_port.res[i].id_sub,
-//             tlb_port.res[i].generation, tlb_port.res[i].vaddr, tlb_port.res[i].paddr,
-//             tlb_port.res[i].is_page_fault, tlb_port.res[i].pte_a, tlb_port.res[i].pte_d,
-//             tlb_port.res[i].pma_type);
-//       end
-
-//       $fdisplay(realtime_lsu_fp, "");
-//       $fdisplay(realtime_lsu_fp, "==================== DCACHE REQ/RES ====================");
-
-//       for (int unsigned i = 0; i < NUM_OF_LD_EXE; i++) begin
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "req_to_dcache_ld[%0d]: valid=%0d id=%0d gen=0x%08h type=%0d paddr_valid=%0d paddr_dw=0x%010h byte_idx=%0d data=0x%016h",
-//             i, req_to_dcache_ld[i].valid, req_to_dcache_ld[i].id, req_to_dcache_ld[i].generation,
-//             req_to_dcache_ld[i].cb_req_type, req_to_dcache_ld[i].paddr_valid,
-//             req_to_dcache_ld[i].paddr_db_aligned, req_to_dcache_ld[i].byte_in_db_idx,
-//             req_to_dcache_ld[i].data);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_ST_EXE; i++) begin
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "req_to_dcache_st[%0d]: valid=%0d id=%0d gen=0x%08h type=%0d paddr_valid=%0d paddr_dw=0x%010h byte_idx=%0d data=0x%016h",
-//             i, req_to_dcache_st[i].valid, req_to_dcache_st[i].id, req_to_dcache_st[i].generation,
-//             req_to_dcache_st[i].cb_req_type, req_to_dcache_st[i].paddr_valid,
-//             req_to_dcache_st[i].paddr_db_aligned, req_to_dcache_st[i].byte_in_db_idx,
-//             req_to_dcache_st[i].data);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_CACHE_REQ; i++) begin
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "req_to_dcache_next[%0d]: valid=%0d id=%0d gen=0x%08h type=%0d paddr_valid=%0d paddr_dw=0x%010h byte_idx=%0d data=0x%016h",
-//             i, req_to_dcache_next[i].valid, req_to_dcache_next[i].id,
-//             req_to_dcache_next[i].generation, req_to_dcache_next[i].cb_req_type,
-//             req_to_dcache_next[i].paddr_valid, req_to_dcache_next[i].paddr_db_aligned,
-//             req_to_dcache_next[i].byte_in_db_idx, req_to_dcache_next[i].data);
-
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "req_to_dcache_reg[%0d]:  valid=%0d id=%0d gen=0x%08h type=%0d paddr_valid=%0d paddr_dw=0x%010h byte_idx=%0d data=0x%016h",
-//             i, req_to_dcache[i].valid, req_to_dcache[i].id, req_to_dcache[i].generation,
-//             req_to_dcache[i].cb_req_type, req_to_dcache[i].paddr_valid,
-//             req_to_dcache[i].paddr_db_aligned, req_to_dcache[i].byte_in_db_idx,
-//             req_to_dcache[i].data);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_CACHE_RES; i++) begin
-//         $fdisplay(realtime_lsu_fp,
-//                   "res_from_dcache[%0d]:      valid=%0d id=%0d gen=0x%08h data=0x%016h", i,
-//                   res_from_dcache[i].valid, res_from_dcache[i].id, res_from_dcache[i].generation,
-//                   res_from_dcache[i].data);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "res_from_dcache_prev[%0d]: valid=%0d id=%0d gen=0x%08h data=0x%016h", i,
-//                   res_from_dcache_prev[i].valid, res_from_dcache_prev[i].id,
-//                   res_from_dcache_prev[i].generation, res_from_dcache_prev[i].data);
-//       end
-
-//       $fdisplay(realtime_lsu_fp, "");
-//       $fdisplay(realtime_lsu_fp, "==================== MMIO REQ/RES ====================");
-
-//       $fdisplay(realtime_lsu_fp,
-//                 "req_to_clint_ld: valid=%0d id=%0d paddr=0x%010h is_write=%0d data=0x%016h",
-//                 req_to_clint_ld.valid, req_to_clint_ld.id, req_to_clint_ld.paddr,
-//                 req_to_clint_ld.is_write, req_to_clint_ld.data);
-//       $fdisplay(realtime_lsu_fp,
-//                 "req_to_clint_st: valid=%0d id=%0d paddr=0x%010h is_write=%0d data=0x%016h",
-//                 req_to_clint_st.valid, req_to_clint_st.id, req_to_clint_st.paddr,
-//                 req_to_clint_st.is_write, req_to_clint_st.data);
-//       $fdisplay(realtime_lsu_fp,
-//                 "req_to_plic_ld:  valid=%0d id=%0d paddr=0x%010h is_write=%0d data=0x%016h",
-//                 req_to_plic_ld.valid, req_to_plic_ld.id, req_to_plic_ld.paddr,
-//                 req_to_plic_ld.is_write, req_to_plic_ld.data);
-//       $fdisplay(realtime_lsu_fp,
-//                 "req_to_plic_st:  valid=%0d id=%0d paddr=0x%010h is_write=%0d data=0x%016h",
-//                 req_to_plic_st.valid, req_to_plic_st.id, req_to_plic_st.paddr,
-//                 req_to_plic_st.is_write, req_to_plic_st.data);
-
-//       $fdisplay(realtime_lsu_fp,
-//                 "req_to_clint:    valid=%0d id=%0d paddr=0x%010h is_write=%0d data=0x%016h",
-//                 req_to_clint.valid, req_to_clint.id, req_to_clint.paddr, req_to_clint.is_write,
-//                 req_to_clint.data);
-//       $fdisplay(realtime_lsu_fp,
-//                 "req_to_plic:     valid=%0d id=%0d paddr=0x%010h is_write=%0d data=0x%016h",
-//                 req_to_plic.valid, req_to_plic.id, req_to_plic.paddr, req_to_plic.is_write,
-//                 req_to_plic.data);
-
-//       $fdisplay(realtime_lsu_fp, "res_from_clint:  valid=%0d id=%0d data=0x%016h",
-//                 res_from_clint.valid, res_from_clint.id, res_from_clint.data);
-//       $fdisplay(realtime_lsu_fp, "res_from_plic:   valid=%0d id=%0d data=0x%016h",
-//                 res_from_plic.valid, res_from_plic.id, res_from_plic.data);
-//       $fdisplay(realtime_lsu_fp, "mmio_res:        valid=%0d id=%0d data=0x%016h used=%0d",
-//                 mmio_res.valid, mmio_res.id, mmio_res.data, mmio_res_used);
-//       $fdisplay(realtime_lsu_fp, "mmio_res_prev:   valid=%0d id=%0d data=0x%016h",
-//                 mmio_res_prev.valid, mmio_res_prev.id, mmio_res_prev.data);
-
-//       $fdisplay(realtime_lsu_fp, "");
-//       $fdisplay(realtime_lsu_fp, "==================== LD EXEC / OUT INFO ====================");
-
-//       for (int unsigned i = 0; i < NUM_OF_LD_EXE; i++) begin
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "executed_ld_info[%0d]: now(valid=%0d bank=%0d ldq_idx=%0d) prev(valid=%0d bank=%0d ldq_idx=%0d)",
-//             i, executed_ld_info[i].valid, executed_ld_info[i].ldq_bank_idx,
-//             executed_ld_info[i].ldq_idx, executed_ld_info_prev[i].valid,
-//             executed_ld_info_prev[i].ldq_bank_idx, executed_ld_info_prev[i].ldq_idx);
-
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "ld_op_out_info[%0d]: now(valid=%0d bank=%0d ldq_idx=%0d from=%s) prev(valid=%0d bank=%0d ldq_idx=%0d from=%s)",
-//             i, ld_op_out_info[i].valid, ld_op_out_info[i].ldq_bank_idx, ld_op_out_info[i].ldq_idx,
-//             ld_op_out_info[i].ld_from_where.name(), ld_op_out_info_prev[i].valid,
-//             ld_op_out_info_prev[i].ldq_bank_idx, ld_op_out_info_prev[i].ldq_idx,
-//             ld_op_out_info_prev[i].ld_from_where.name());
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "ldq_done_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d next=%0s(%0d)", i,
-//                   ldq_done_update[i].valid, ldq_done_update[i].ldq_bank_idx,
-//                   ldq_done_update[i].ldq_idx, realtime_lsu_ld_state_name(
-//                   ldq_done_update[i].next_state), ldq_done_update[i].next_state);
-//       end
-
-//       $fdisplay(realtime_lsu_fp, "");
-//       $fdisplay(realtime_lsu_fp,
-//                 "==================== ST EXEC / COMMIT TO DCACHE ====================");
-
-//       for (int unsigned i = 0; i < NUM_OF_ST_EXE; i++) begin
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "st_exe_info[%0d]: now(valid=%0d bank=%0d stq_idx=%0d type=%s is_sc=%0d sc_success=%0d) prev(valid=%0d bank=%0d stq_idx=%0d type=%s is_sc=%0d sc_success=%0d)",
-//             i, st_exe_info[i].valid, st_exe_info[i].bank_idx, st_exe_info[i].stq_idx,
-//             st_exe_info[i].st_exe_type.name(), st_exe_info[i].is_sc, st_exe_info[i].sc_success,
-//             st_exe_info_prev[i].valid, st_exe_info_prev[i].bank_idx, st_exe_info_prev[i].stq_idx,
-//             st_exe_info_prev[i].st_exe_type.name(), st_exe_info_prev[i].is_sc,
-//             st_exe_info_prev[i].sc_success);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "stq_exe_done_update[%0d]: valid=%0d bank=%0d stq_idx=%0d next=%0s(%0d)", i,
-//                   stq_exe_done_update[i].valid, stq_exe_done_update[i].stq_bank_idx,
-//                   stq_exe_done_update[i].stq_idx, realtime_lsu_st_state_name(
-//                   stq_exe_done_update[i].next_state), stq_exe_done_update[i].next_state);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_ST_CACHE_REQ; i++) begin
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "st_ent_to_dcache[%0d]: now(valid=%0d bank=%0d stq_idx=%0d) prev(valid=%0d bank=%0d stq_idx=%0d)",
-//             i, st_ent_to_dcache[i].valid, st_ent_to_dcache[i].stq_bank_idx,
-//             st_ent_to_dcache[i].stq_idx, st_ent_to_dcache_prev[i].valid,
-//             st_ent_to_dcache_prev[i].stq_bank_idx, st_ent_to_dcache_prev[i].stq_idx);
-//       end
-
-//       $fdisplay(realtime_lsu_fp, "");
-//       $fdisplay(realtime_lsu_fp, "==================== STATE UPDATE SIGNALS ====================");
-
-//       for (int unsigned i = 0; i < NUM_OF_FETCH; i++) begin
-//         $fdisplay(realtime_lsu_fp,
-//                   "ldq_alloc_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d next=%0s(%0d)", i,
-//                   ldq_alloc_update[i].valid, ldq_alloc_update[i].ldq_bank_idx,
-//                   ldq_alloc_update[i].ldq_idx, realtime_lsu_ld_state_name(
-//                   ldq_alloc_update[i].next_state), ldq_alloc_update[i].next_state);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "stq_alloc_update[%0d]: valid=%0d bank=%0d stq_idx=%0d next=%0s(%0d)", i,
-//                   stq_alloc_update[i].valid, stq_alloc_update[i].stq_bank_idx,
-//                   stq_alloc_update[i].stq_idx, realtime_lsu_st_state_name(
-//                   stq_alloc_update[i].next_state), stq_alloc_update[i].next_state);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "al_ldq_conv_new[%0d]: valid=%0d al_idx=%0d bank=%0d ldq_idx=%0d", i,
-//                   al_ldq_conv_new[i].valid, al_ldq_conv_new[i].al_idx, al_ldq_conv_new[i].bank_idx,
-//                   al_ldq_conv_new[i].ldq_idx);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "al_stq_conv_new[%0d]: valid=%0d al_idx=%0d bank=%0d stq_idx=%0d", i,
-//                   al_stq_conv_new[i].valid, al_stq_conv_new[i].al_idx, al_stq_conv_new[i].bank_idx,
-//                   al_stq_conv_new[i].stq_idx);
-
-//         $fdisplay(
-//             realtime_lsu_fp,
-//             "amo_ldq_to_stq_new[%0d]: valid=%0d ld_bank=%0d ld_idx=%0d st_bank=%0d st_idx=%0d", i,
-//             amo_ldq_to_stq_new[i].valid, amo_ldq_to_stq_new[i].ldq_bank_idx,
-//             amo_ldq_to_stq_new[i].ldq_idx, amo_ldq_to_stq_new[i].stq_bank_idx,
-//             amo_ldq_to_stq_new[i].stq_idx);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_LD_ISSUE + NUM_OF_ST_AMO_ISSUE; i++) begin
-//         $fdisplay(realtime_lsu_fp,
-//                   "ldq_op_in_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d next=%0s(%0d)", i,
-//                   ldq_op_in_update[i].valid, ldq_op_in_update[i].ldq_bank_idx,
-//                   ldq_op_in_update[i].ldq_idx, realtime_lsu_ld_state_name(
-//                   ldq_op_in_update[i].next_state), ldq_op_in_update[i].next_state);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "ldq_paddr_update_op_in[%0d]: valid=%0d bank=%0d ldq_idx=%0d paddr=0x%010h", i,
-//                   ldq_paddr_update_op_in[i].valid, ldq_paddr_update_op_in[i].ldq_bank_idx,
-//                   ldq_paddr_update_op_in[i].ldq_idx, ldq_paddr_update_op_in[i].paddr);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "ldq_mask_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d mask=0x%02h", i,
-//                   ldq_mask_update[i].valid, ldq_mask_update[i].ldq_bank_idx,
-//                   ldq_mask_update[i].ldq_idx, ldq_mask_update[i].mask);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_ST_AMO_ISSUE; i++) begin
-//         $fdisplay(realtime_lsu_fp,
-//                   "stq_op_in_update[%0d]: valid=%0d bank=%0d stq_idx=%0d next=%0s(%0d)", i,
-//                   stq_op_in_update[i].valid, stq_op_in_update[i].stq_bank_idx,
-//                   stq_op_in_update[i].stq_idx, realtime_lsu_st_state_name(
-//                   stq_op_in_update[i].next_state), stq_op_in_update[i].next_state);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "stq_paddr_update_op_in[%0d]: valid=%0d bank=%0d stq_idx=%0d paddr=0x%010h", i,
-//                   stq_paddr_update_op_in[i].valid, stq_paddr_update_op_in[i].stq_bank_idx,
-//                   stq_paddr_update_op_in[i].stq_idx, stq_paddr_update_op_in[i].paddr);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "stq_mask_update[%0d]: valid=%0d bank=%0d stq_idx=%0d mask=0x%02h", i,
-//                   stq_mask_update[i].valid, stq_mask_update[i].stq_bank_idx,
-//                   stq_mask_update[i].stq_idx, stq_mask_update[i].mask);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_LD_EXE; i++) begin
-//         $fdisplay(realtime_lsu_fp,
-//                   "ldq_tlb_req_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d next=%0s(%0d)", i,
-//                   ldq_tlb_req_update[i].valid, ldq_tlb_req_update[i].ldq_bank_idx,
-//                   ldq_tlb_req_update[i].ldq_idx, realtime_lsu_ld_state_name(
-//                   ldq_tlb_req_update[i].next_state), ldq_tlb_req_update[i].next_state);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "ldq_req_out_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d next=%0s(%0d)", i,
-//                   ldq_req_out_update[i].valid, ldq_req_out_update[i].ldq_bank_idx,
-//                   ldq_req_out_update[i].ldq_idx, realtime_lsu_ld_state_name(
-//                   ldq_req_out_update[i].next_state), ldq_req_out_update[i].next_state);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_ST_EXE; i++) begin
-//         $fdisplay(realtime_lsu_fp,
-//                   "stq_tlb_req_update[%0d]: valid=%0d bank=%0d stq_idx=%0d next=%0s(%0d)", i,
-//                   stq_tlb_req_update[i].valid, stq_tlb_req_update[i].stq_bank_idx,
-//                   stq_tlb_req_update[i].stq_idx, realtime_lsu_st_state_name(
-//                   stq_tlb_req_update[i].next_state), stq_tlb_req_update[i].next_state);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_DTLB_RES; i++) begin
-//         $fdisplay(realtime_lsu_fp,
-//                   "ldq_tlb_res_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d next=%0s(%0d)", i,
-//                   ldq_tlb_res_update[i].valid, ldq_tlb_res_update[i].ldq_bank_idx,
-//                   ldq_tlb_res_update[i].ldq_idx, realtime_lsu_ld_state_name(
-//                   ldq_tlb_res_update[i].next_state), ldq_tlb_res_update[i].next_state);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "stq_tlb_res_update[%0d]: valid=%0d bank=%0d stq_idx=%0d next=%0s(%0d)", i,
-//                   stq_tlb_res_update[i].valid, stq_tlb_res_update[i].stq_bank_idx,
-//                   stq_tlb_res_update[i].stq_idx, realtime_lsu_st_state_name(
-//                   stq_tlb_res_update[i].next_state), stq_tlb_res_update[i].next_state);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "ldq_paddr_update_dtlb[%0d]: valid=%0d bank=%0d ldq_idx=%0d paddr=0x%010h", i,
-//                   ldq_paddr_update_dtlb[i].valid, ldq_paddr_update_dtlb[i].ldq_bank_idx,
-//                   ldq_paddr_update_dtlb[i].ldq_idx, ldq_paddr_update_dtlb[i].paddr);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "stq_paddr_update_dtlb[%0d]: valid=%0d bank=%0d stq_idx=%0d paddr=0x%010h", i,
-//                   stq_paddr_update_dtlb[i].valid, stq_paddr_update_dtlb[i].stq_bank_idx,
-//                   stq_paddr_update_dtlb[i].stq_idx, stq_paddr_update_dtlb[i].paddr);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_CACHE_RES; i++) begin
-//         $fdisplay(realtime_lsu_fp,
-//                   "stq_amo_get_rs2_update[%0d]: valid=%0d bank=%0d stq_idx=%0d next=%0s(%0d)", i,
-//                   stq_amo_get_rs2_update[i].valid, stq_amo_get_rs2_update[i].stq_bank_idx,
-//                   stq_amo_get_rs2_update[i].stq_idx, realtime_lsu_st_state_name(
-//                   stq_amo_get_rs2_update[i].next_state), stq_amo_get_rs2_update[i].next_state);
-//       end
-
-//       for (int unsigned i = 0; i < NUM_OF_GRADUATE; i++) begin
-//         $fdisplay(realtime_lsu_fp,
-//                   "ldq_delete_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d next=%0s(%0d)", i,
-//                   ldq_delete_update[i].valid, ldq_delete_update[i].ldq_bank_idx,
-//                   ldq_delete_update[i].ldq_idx, realtime_lsu_ld_state_name(
-//                   ldq_delete_update[i].next_state), ldq_delete_update[i].next_state);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "stq_delete_update[%0d]: valid=%0d bank=%0d stq_idx=%0d next=%0s(%0d)", i,
-//                   stq_delete_update[i].valid, stq_delete_update[i].stq_bank_idx,
-//                   stq_delete_update[i].stq_idx, realtime_lsu_st_state_name(
-//                   stq_delete_update[i].next_state), stq_delete_update[i].next_state);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "al_ldq_conv_del[%0d]: valid=%0d al_idx=%0d bank=%0d ldq_idx=%0d", i,
-//                   al_ldq_conv_del[i].valid, al_ldq_conv_del[i].al_idx, al_ldq_conv_del[i].bank_idx,
-//                   al_ldq_conv_del[i].ldq_idx);
-
-//         $fdisplay(realtime_lsu_fp,
-//                   "al_stq_conv_del[%0d]: valid=%0d al_idx=%0d bank=%0d stq_idx=%0d", i,
-//                   al_stq_conv_del[i].valid, al_stq_conv_del[i].al_idx, al_stq_conv_del[i].bank_idx,
-//                   al_stq_conv_del[i].stq_idx);
-//       end
-
-//       $fdisplay(realtime_lsu_fp, "");
-//       $fdisplay(realtime_lsu_fp, "==================== FENCEQ ====================");
-
-//       $fdisplay(
-//           realtime_lsu_fp,
-//           "fenceq_rp=%0d fenceq_wp=%0d noei_fenceq=%0d num_of_new_fence=%0d num_of_del_fence=%0d",
-//           fenceq_rp, fenceq_wp, noei_fenceq, num_of_new_fence, num_of_del_fence);
-
-//       for (int unsigned i = 0; i < FENCEQ_SIZE; i++) begin
-//         $fdisplay(
-//             realtime_lsu_fp, "fenceq[%0d]: valid=%0d al_idx=%0d block_suc_ld=%0d block_suc_st=%0d",
-//             i, fenceq[i].valid, fenceq[i].al_idx, fenceq[i].block_suc_ld, fenceq[i].block_suc_st);
-//       end
-
-//       $fdisplay(realtime_lsu_fp, "============================================================");
-//       $fflush(realtime_lsu_fp);
-//       $fclose(realtime_lsu_fp);
-//     end
-//   endtask
-
-//   always @(posedge clock) begin
-//     if (reset) begin
-//       realtime_lsu_cycle <= 0;
-//     end else begin
-//       realtime_lsu_cycle <= realtime_lsu_cycle + 1;
-
-//       if (((realtime_lsu_cycle + 1) % 64'(REALTIME_LSU_DUMP_PERIOD)) == 0) begin
-//         realtime_lsu_dump_file(realtime_lsu_cycle + 1);
-//       end
-//     end
-//   end
-
-// `endif
+  // `ifdef VERILATOR_COMPILE
+
+  //   localparam int unsigned REALTIME_LSU_DUMP_PERIOD = 1000;
+
+  //   longint unsigned realtime_lsu_cycle;
+  //   int realtime_lsu_fp;
+
+  //   function automatic string realtime_lsu_ld_state_name(input ld_state_t s);
+  //     case (s)
+  //       LD_BEFORE_ARRIVE:            return "LD_BEFORE_ARRIVE";
+  //       LD_BEFORE_TLB_REQUEST:       return "LD_BEFORE_TLB_REQUEST";
+  //       LD_DURING_TLB_REQUEST:       return "LD_DURING_TLB_REQUEST";
+  //       LD_BEFORE_CACHE_REQUEST:     return "LD_BEFORE_CACHE_REQUEST";
+  //       LD_BEFORE_CACHE_REQUEST_AMO: return "LD_BEFORE_CACHE_REQUEST_AMO";
+  //       LD_BEFORE_MMIO_REQUEST:      return "LD_BEFORE_MMIO_REQUEST";
+  //       LD_DURING_CACHE_REQUEST:     return "LD_DURING_CACHE_REQUEST";
+  //       LD_DURING_CACHE_REQUEST_AMO: return "LD_DURING_CACHE_REQUEST_AMO";
+  //       LD_DURING_MMIO_REQUEST:      return "LD_DURING_MMIO_REQUEST";
+  //       LD_DONE:                     return "LD_DONE";
+  //       LD_PAGE_FAULT:               return "LD_PAGE_FAULT";
+  //       LD_ACCESS_FAULT:             return "LD_ACCESS_FAULT";
+  //       LD_NONE:                     return "LD_NONE";
+  //       default:                     return "LD_STATE_UNKNOWN";
+  //     endcase
+  //   endfunction
+
+  //   function automatic string realtime_lsu_st_state_name(input st_state_t s);
+  //     case (s)
+  //       ST_BEFORE_ARRIVE:                  return "ST_BEFORE_ARRIVE";
+  //       ST_BEFORE_TLB_REQUEST:             return "ST_BEFORE_TLB_REQUEST";
+  //       ST_BEFORE_TLB_REQUEST_CONDITIONAL: return "ST_BEFORE_TLB_REQUEST_CONDITIONAL";
+  //       ST_DURING_TLB_REQUEST:             return "ST_DURING_TLB_REQUEST";
+  //       ST_DURING_TLB_REQUEST_CONDITIONAL: return "ST_DURING_TLB_REQUEST_CONDITIONAL";
+  //       ST_AMO_WAITING_RS2:                return "ST_AMO_WAITING_RS2";
+  //       ST_BEFORE_EXE_CONDITIONAL:         return "ST_BEFORE_EXE_CONDITIONAL";
+  //       ST_BEFORE_MMIO_EXE:                return "ST_BEFORE_MMIO_EXE";
+  //       ST_BEFORE_EXE:                     return "ST_BEFORE_EXE";
+  //       ST_DONE:                           return "ST_DONE";
+  //       ST_DONE_NO_OUT:                    return "ST_DONE_NO_OUT";
+  //       ST_PAGE_FAULT:                     return "ST_PAGE_FAULT";
+  //       ST_ACCESS_FAULT:                   return "ST_ACCESS_FAULT";
+  //       ST_NONE:                           return "ST_NONE";
+  //       default:                           return "ST_STATE_UNKNOWN";
+  //     endcase
+  //   endfunction
+
+  //   task automatic realtime_lsu_dump_vuop_back_f(input int unsigned fp, input string name,
+  //                                                input int unsigned idx, input vuop_back_t u);
+  //     $fdisplay(fp, "%s[%0d]: valid=%0d opcode=%s op_addr=0x%010h al_idx=%0d", name, idx, u.valid,
+  //               u.opcode.name(), u.op_addr, u.al_idx);
+  //     $fdisplay(fp, "  rs1_exist=%0d rs2_exist=%0d rd_exist=%0d rs1=%0d rs2=%0d rd=%0d", u.rs1_exist,
+  //               u.rs2_exist, u.rd_exist, u.rs1, u.rs2, u.rd);
+  //     $fdisplay(fp, "  rs1_val=0x%016h rs2_val=0x%016h imm=0x%016h", u.rs1_val, u.rs2_val, u.imm);
+  //     $fdisplay(fp, "  actual_taken=%0d actual_taken_addr=0x%010h", u.actual_taken,
+  //               u.actual_taken_addr);
+  //   endtask
+
+  //   task automatic realtime_lsu_dump_vuop_result_f(input int unsigned fp, input string name,
+  //                                                  input int unsigned idx, input vuop_result_t r);
+  //     $fdisplay(fp, "%s[%0d]: valid=%0d opcode=%s op_addr=0x%010h al_idx=%0d", name, idx, r.valid,
+  //               r.opcode.name(), r.op_addr, r.al_idx);
+  //     $fdisplay(fp, "  rd_exist=%0d rd=%0d rd_val=0x%016h", r.rd_exist, r.rd, r.rd_val);
+  //     $fdisplay(fp, "  ldst_vaddr=0x%010h ldst_paddr=0x%010h pf=%0d af=%0d", r.ldst_target_vaddr,
+  //               r.ldst_target_paddr, r.is_page_fault, r.is_access_fault);
+  //     $fdisplay(fp, "  actual_taken=%0d actual_taken_addr=0x%010h", r.actual_taken,
+  //               r.actual_taken_addr);
+  //   endtask
+
+  //   task automatic realtime_lsu_dump_file(input longint unsigned cyc);
+  //     realtime_lsu_fp = $fopen("./log/realtime_lsu.log", "w");
+
+  //     if (realtime_lsu_fp == 0) begin
+  //       $display("[REALTIME_LSU_DUMP][ERROR] cannot open ./log/realtime_lsu.log");
+  //     end else begin
+  //       $fdisplay(realtime_lsu_fp, "============================================================");
+  //       $fdisplay(realtime_lsu_fp, "[REALTIME_LSU_DUMP] time=%0t cycle=%0d generation=0x%08h", $time,
+  //                 cyc, generation);
+  //       $fdisplay(realtime_lsu_fp, "------------------------------------------------------------");
+
+  //       $fdisplay(
+  //           realtime_lsu_fp,
+  //           "global: reset=%0d flush_in=%0d stall_append_to_al=%0d stall_prev=%0d dcache_noroom=%0d",
+  //           reset, flush_in, stall_append_to_al, stall_append_to_al_prev, dcache_noroom);
+
+  //       $fdisplay(
+  //           realtime_lsu_fp,
+  //           "renamer_port: al_rp=%0d al_wp=%0d sc_mmio_exec.has_lock=%0d lock_paddr=0x%010h is_lr_w=%0d",
+  //           renamer_port.al_rp, renamer_port.al_wp, renamer_port.sc_mmio_executable.has_lock,
+  //           renamer_port.sc_mmio_executable.lock_paddr, renamer_port.sc_mmio_executable.is_lr_w);
+
+  //       $fdisplay(realtime_lsu_fp,
+  //                 "ld_spec_feedback: now_valid=%0d now_al_idx=%0d next_valid=%0d next_al_idx=%0d",
+  //                 ld_speculative_feedback_valid, ld_speculative_feedback_al_idx,
+  //                 ld_speculative_feedback_valid_next, ld_speculative_feedback_al_idx_next);
+
+  //       $fdisplay(
+  //           realtime_lsu_fp,
+  //           "rr: rr_ldq_idx=%0d rr_stq_idx=%0d tlb_req_rr_base_bank_idx=%0d ldq_exe_rr_bank_idx=%0d stq_exe_rr_bank_idx=%0d rr_ldq_fault_base_bank_idx=%0d",
+  //           rr_ldq_idx, rr_stq_idx, tlb_req_rr_base_bank_idx, ldq_exe_rr_bank_idx,
+  //           stq_exe_rr_bank_idx, rr_ldq_fault_base_bank_idx);
+
+  //       $fdisplay(realtime_lsu_fp, "");
+  //       $fdisplay(realtime_lsu_fp, "==================== INPUT OPS ====================");
+
+  //       for (int unsigned i = 0; i < NUM_OF_LD_ISSUE; i++) begin
+  //         realtime_lsu_dump_vuop_back_f(realtime_lsu_fp, "op_ld_in", i, op_ld_in[i]);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_ST_AMO_ISSUE; i++) begin
+  //         realtime_lsu_dump_vuop_back_f(realtime_lsu_fp, "op_st_amo_in", i, op_st_amo_in[i]);
+  //       end
+
+  //       $fdisplay(realtime_lsu_fp, "");
+  //       $fdisplay(realtime_lsu_fp, "==================== OUTPUT OPS TO RENAMER ====================");
+
+  //       for (int unsigned i = 0; i < NUM_OF_LD_EXE; i++) begin
+  //         realtime_lsu_dump_vuop_result_f(realtime_lsu_fp, "op_ld_out", i, op_ld_out[i]);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_ST_EXE; i++) begin
+  //         realtime_lsu_dump_vuop_result_f(realtime_lsu_fp, "op_st_out", i, op_st_out[i]);
+  //       end
+
+  //       $fdisplay(realtime_lsu_fp, "");
+  //       $fdisplay(realtime_lsu_fp, "==================== RENAMER NEW/COMMIT ====================");
+
+  //       for (int unsigned i = 0; i < NUM_OF_FETCH; i++) begin
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "new_instr[%0d]: valid=%0d opcode=%s al_idx=%0d op_addr=0x%010h fence(si=%0d so=%0d sr=%0d sw=%0d)",
+  //             i, renamer_port.new_instr[i].valid, renamer_port.new_instr[i].opcode.name(),
+  //             renamer_port.new_instr[i].al_idx, renamer_port.new_instr[i].op_addr,
+  //             renamer_port.new_instr[i].si, renamer_port.new_instr[i].so,
+  //             renamer_port.new_instr[i].sr, renamer_port.new_instr[i].sw);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_GRADUATE; i++) begin
+  //         $fdisplay(realtime_lsu_fp, "committed_instr[%0d]: valid=%0d al_idx=%0d", i,
+  //                   renamer_port.committed_instr[i].valid, renamer_port.committed_instr[i].al_idx);
+  //       end
+
+  //       $fdisplay(realtime_lsu_fp, "");
+  //       $fdisplay(realtime_lsu_fp, "==================== LDQ STATE ====================");
+
+  //       for (int unsigned b = 0; b < NUM_OF_BANK; b++) begin
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "[LDQ bank %0d] free_counter=%0d free_avail(valid=%0d idx=%0d) before_tlb(valid=%0d idx=%0d) before_cache(valid=%0d idx=%0d) before_mmio(valid=%0d idx=%0d) pf(valid=%0d idx=%0d) af(valid=%0d idx=%0d)",
+  //             b, ld_free_counter[b], ldq_free_avail[b].valid, ldq_free_avail[b].ldq_idx,
+  //             ldq_before_tlb_avail[b].valid, ldq_before_tlb_avail[b].ldq_idx,
+  //             ldq_before_cache_req_avail[b].valid, ldq_before_cache_req_avail[b].ldq_idx,
+  //             ldq_before_mmio_req_avail[b].valid, ldq_before_mmio_req_avail[b].ldq_idx,
+  //             ldq_pf_avail[b].valid, ldq_pf_avail[b].ldq_idx, ldq_af_avail[b].valid,
+  //             ldq_af_avail[b].ldq_idx);
+
+  //         for (int unsigned i = 0; i < LDQ_BANK_SIZE; i++) begin
+  //           $fdisplay(
+  //               realtime_lsu_fp,
+  //               "  ldq[%0d][%0d]: state=%0s(%0d) al_idx=%0d al_valid=%0d paddr=0x%010h mask=0x%02h ft(ld_blocked=%0d st_blocked=%0d) amo_to_stq(valid=%0d st_bank=%0d st_idx=%0d)",
+  //               b, i, realtime_lsu_ld_state_name(ldq_state[b][i]), ldq_state[b][i],
+  //               ldq_to_al_idx[b][i], al_to_ldq_idx[ldq_to_al_idx[b][i]].valid, ldq_paddr[b][i],
+  //               ldq_mask[b][i], ft[ldq_to_al_idx[b][i]].ld_blocked,
+  //               ft[ldq_to_al_idx[b][i]].st_blocked, amo_ldq_to_stq[b][i].valid,
+  //               amo_ldq_to_stq[b][i].stq_bank_idx, amo_ldq_to_stq[b][i].stq_idx);
+  //         end
+  //       end
+
+  //       $fdisplay(realtime_lsu_fp, "");
+  //       $fdisplay(realtime_lsu_fp, "==================== STQ STATE ====================");
+
+  //       for (int unsigned b = 0; b < NUM_OF_BANK; b++) begin
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "[STQ bank %0d] free_counter=%0d free_avail(valid=%0d idx=%0d) before_tlb(valid=%0d idx=%0d) before_tlb_cond(valid=%0d idx=%0d) before_exe(valid=%0d idx=%0d) before_exe_cond(valid=%0d idx=%0d) before_mmio(valid=%0d idx=%0d) pf(valid=%0d idx=%0d) af(valid=%0d idx=%0d)",
+  //             b, st_free_counter[b], stq_free_avail[b].valid, stq_free_avail[b].stq_idx,
+  //             stq_before_tlb_avail[b].valid, stq_before_tlb_avail[b].stq_idx,
+  //             stq_before_tlb_cond_avail[b].valid, stq_before_tlb_cond_avail[b].stq_idx,
+  //             stq_before_exe_avail[b].valid, stq_before_exe_avail[b].stq_idx,
+  //             stq_before_exe_cond_avail[b].valid, stq_before_exe_cond_avail[b].stq_idx,
+  //             stq_before_mmio_exe_avail[b].valid, stq_before_mmio_exe_avail[b].stq_idx,
+  //             stq_pf_avail[b].valid, stq_pf_avail[b].stq_idx, stq_af_avail[b].valid,
+  //             stq_af_avail[b].stq_idx);
+
+  //         for (int unsigned i = 0; i < STQ_BANK_SIZE; i++) begin
+  //           $fdisplay(
+  //               realtime_lsu_fp,
+  //               "  stq[%0d][%0d]: state=%0s(%0d) al_idx=%0d al_valid=%0d paddr=0x%010h mask=0x%02h ft(ld_blocked=%0d st_blocked=%0d)",
+  //               b, i, realtime_lsu_st_state_name(stq_state[b][i]), stq_state[b][i],
+  //               stq_to_al_idx[b][i], al_to_stq_idx[stq_to_al_idx[b][i]].valid, stq_paddr[b][i],
+  //               stq_mask[b][i], ft[stq_to_al_idx[b][i]].ld_blocked,
+  //               ft[stq_to_al_idx[b][i]].st_blocked);
+  //         end
+  //       end
+
+  //       $fdisplay(realtime_lsu_fp, "");
+  //       $fdisplay(realtime_lsu_fp,
+  //                 "==================== AL <-> LDQ/STQ CONVERSION ====================");
+
+  //       for (int unsigned i = 0; i < ACTIVELIST_SIZE; i++) begin
+  //         if (al_to_ldq_idx[i].valid || al_to_stq_idx[i].valid) begin
+  //           $fdisplay(
+  //               realtime_lsu_fp,
+  //               "al_idx[%0d]: ldq(valid=%0d bank=%0d idx=%0d) stq(valid=%0d bank=%0d idx=%0d) ft(ld_blocked=%0d st_blocked=%0d)",
+  //               i, al_to_ldq_idx[i].valid, al_to_ldq_idx[i].ldq_bank_idx, al_to_ldq_idx[i].ldq_idx,
+  //               al_to_stq_idx[i].valid, al_to_stq_idx[i].stq_bank_idx, al_to_stq_idx[i].stq_idx,
+  //               ft[i].ld_blocked, ft[i].st_blocked);
+  //         end
+  //       end
+
+  //       $fdisplay(realtime_lsu_fp, "");
+  //       $fdisplay(realtime_lsu_fp, "==================== TLB REQ/RES ====================");
+
+  //       $fdisplay(realtime_lsu_fp, "tlb_port.stall_req_to_dtlb=%0d", tlb_port.stall_req_to_dtlb);
+
+  //       for (int unsigned i = 0; i < NUM_OF_LD_EXE; i++) begin
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "tlb_ld_req_info[%0d]: now(valid=%0d bank=%0d ldq_idx=%0d) prev(valid=%0d bank=%0d ldq_idx=%0d)",
+  //             i, tlb_ld_req_info[i].valid, tlb_ld_req_info[i].bank_idx, tlb_ld_req_info[i].ldq_idx,
+  //             tlb_ld_req_info_prev[i].valid, tlb_ld_req_info_prev[i].bank_idx,
+  //             tlb_ld_req_info_prev[i].ldq_idx);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_ST_EXE; i++) begin
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "tlb_st_req_info[%0d]: now(valid=%0d bank=%0d stq_idx=%0d) prev(valid=%0d bank=%0d stq_idx=%0d)",
+  //             i, tlb_st_req_info[i].valid, tlb_st_req_info[i].bank_idx, tlb_st_req_info[i].stq_idx,
+  //             tlb_st_req_info_prev[i].valid, tlb_st_req_info_prev[i].bank_idx,
+  //             tlb_st_req_info_prev[i].stq_idx);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_DTLB_REQ; i++) begin
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "tlb_req[%0d]: valid=%0d id=%0d id_sub=%0d gen=0x%08h vaddr=0x%010h", i,
+  //                   tlb_port.req[i].valid, tlb_port.req[i].id, tlb_port.req[i].id_sub,
+  //                   tlb_port.req[i].generation, tlb_port.req[i].vaddr);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_DTLB_RES; i++) begin
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "tlb_res[%0d]: valid=%0d id=%0d id_sub=%0d gen=0x%08h vaddr=0x%010h paddr=0x%010h pf=%0d pte_a=%0d pte_d=%0d pma_type=%0d",
+  //             i, tlb_port.res[i].valid, tlb_port.res[i].id, tlb_port.res[i].id_sub,
+  //             tlb_port.res[i].generation, tlb_port.res[i].vaddr, tlb_port.res[i].paddr,
+  //             tlb_port.res[i].is_page_fault, tlb_port.res[i].pte_a, tlb_port.res[i].pte_d,
+  //             tlb_port.res[i].pma_type);
+  //       end
+
+  //       $fdisplay(realtime_lsu_fp, "");
+  //       $fdisplay(realtime_lsu_fp, "==================== DCACHE REQ/RES ====================");
+
+  //       for (int unsigned i = 0; i < NUM_OF_LD_EXE; i++) begin
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "req_to_dcache_ld[%0d]: valid=%0d id=%0d gen=0x%08h type=%0d paddr_valid=%0d paddr_dw=0x%010h byte_idx=%0d data=0x%016h",
+  //             i, req_to_dcache_ld[i].valid, req_to_dcache_ld[i].id, req_to_dcache_ld[i].generation,
+  //             req_to_dcache_ld[i].cb_req_type, req_to_dcache_ld[i].paddr_valid,
+  //             req_to_dcache_ld[i].paddr_db_aligned, req_to_dcache_ld[i].byte_in_db_idx,
+  //             req_to_dcache_ld[i].data);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_ST_EXE; i++) begin
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "req_to_dcache_st[%0d]: valid=%0d id=%0d gen=0x%08h type=%0d paddr_valid=%0d paddr_dw=0x%010h byte_idx=%0d data=0x%016h",
+  //             i, req_to_dcache_st[i].valid, req_to_dcache_st[i].id, req_to_dcache_st[i].generation,
+  //             req_to_dcache_st[i].cb_req_type, req_to_dcache_st[i].paddr_valid,
+  //             req_to_dcache_st[i].paddr_db_aligned, req_to_dcache_st[i].byte_in_db_idx,
+  //             req_to_dcache_st[i].data);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_CACHE_REQ; i++) begin
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "req_to_dcache_next[%0d]: valid=%0d id=%0d gen=0x%08h type=%0d paddr_valid=%0d paddr_dw=0x%010h byte_idx=%0d data=0x%016h",
+  //             i, req_to_dcache_next[i].valid, req_to_dcache_next[i].id,
+  //             req_to_dcache_next[i].generation, req_to_dcache_next[i].cb_req_type,
+  //             req_to_dcache_next[i].paddr_valid, req_to_dcache_next[i].paddr_db_aligned,
+  //             req_to_dcache_next[i].byte_in_db_idx, req_to_dcache_next[i].data);
+
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "req_to_dcache_reg[%0d]:  valid=%0d id=%0d gen=0x%08h type=%0d paddr_valid=%0d paddr_dw=0x%010h byte_idx=%0d data=0x%016h",
+  //             i, req_to_dcache[i].valid, req_to_dcache[i].id, req_to_dcache[i].generation,
+  //             req_to_dcache[i].cb_req_type, req_to_dcache[i].paddr_valid,
+  //             req_to_dcache[i].paddr_db_aligned, req_to_dcache[i].byte_in_db_idx,
+  //             req_to_dcache[i].data);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_CACHE_RES; i++) begin
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "res_from_dcache[%0d]:      valid=%0d id=%0d gen=0x%08h data=0x%016h", i,
+  //                   res_from_dcache[i].valid, res_from_dcache[i].id, res_from_dcache[i].generation,
+  //                   res_from_dcache[i].data);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "res_from_dcache_prev[%0d]: valid=%0d id=%0d gen=0x%08h data=0x%016h", i,
+  //                   res_from_dcache_prev[i].valid, res_from_dcache_prev[i].id,
+  //                   res_from_dcache_prev[i].generation, res_from_dcache_prev[i].data);
+  //       end
+
+  //       $fdisplay(realtime_lsu_fp, "");
+  //       $fdisplay(realtime_lsu_fp, "==================== MMIO REQ/RES ====================");
+
+  //       $fdisplay(realtime_lsu_fp,
+  //                 "req_to_clint_ld: valid=%0d id=%0d paddr=0x%010h is_write=%0d data=0x%016h",
+  //                 req_to_clint_ld.valid, req_to_clint_ld.id, req_to_clint_ld.paddr,
+  //                 req_to_clint_ld.is_write, req_to_clint_ld.data);
+  //       $fdisplay(realtime_lsu_fp,
+  //                 "req_to_clint_st: valid=%0d id=%0d paddr=0x%010h is_write=%0d data=0x%016h",
+  //                 req_to_clint_st.valid, req_to_clint_st.id, req_to_clint_st.paddr,
+  //                 req_to_clint_st.is_write, req_to_clint_st.data);
+  //       $fdisplay(realtime_lsu_fp,
+  //                 "req_to_plic_ld:  valid=%0d id=%0d paddr=0x%010h is_write=%0d data=0x%016h",
+  //                 req_to_plic_ld.valid, req_to_plic_ld.id, req_to_plic_ld.paddr,
+  //                 req_to_plic_ld.is_write, req_to_plic_ld.data);
+  //       $fdisplay(realtime_lsu_fp,
+  //                 "req_to_plic_st:  valid=%0d id=%0d paddr=0x%010h is_write=%0d data=0x%016h",
+  //                 req_to_plic_st.valid, req_to_plic_st.id, req_to_plic_st.paddr,
+  //                 req_to_plic_st.is_write, req_to_plic_st.data);
+
+  //       $fdisplay(realtime_lsu_fp,
+  //                 "req_to_clint:    valid=%0d id=%0d paddr=0x%010h is_write=%0d data=0x%016h",
+  //                 req_to_clint.valid, req_to_clint.id, req_to_clint.paddr, req_to_clint.is_write,
+  //                 req_to_clint.data);
+  //       $fdisplay(realtime_lsu_fp,
+  //                 "req_to_plic:     valid=%0d id=%0d paddr=0x%010h is_write=%0d data=0x%016h",
+  //                 req_to_plic.valid, req_to_plic.id, req_to_plic.paddr, req_to_plic.is_write,
+  //                 req_to_plic.data);
+
+  //       $fdisplay(realtime_lsu_fp, "res_from_clint:  valid=%0d id=%0d data=0x%016h",
+  //                 res_from_clint.valid, res_from_clint.id, res_from_clint.data);
+  //       $fdisplay(realtime_lsu_fp, "res_from_plic:   valid=%0d id=%0d data=0x%016h",
+  //                 res_from_plic.valid, res_from_plic.id, res_from_plic.data);
+  //       $fdisplay(realtime_lsu_fp, "mmio_res:        valid=%0d id=%0d data=0x%016h used=%0d",
+  //                 mmio_res.valid, mmio_res.id, mmio_res.data, mmio_res_used);
+  //       $fdisplay(realtime_lsu_fp, "mmio_res_prev:   valid=%0d id=%0d data=0x%016h",
+  //                 mmio_res_prev.valid, mmio_res_prev.id, mmio_res_prev.data);
+
+  //       $fdisplay(realtime_lsu_fp, "");
+  //       $fdisplay(realtime_lsu_fp, "==================== LD EXEC / OUT INFO ====================");
+
+  //       for (int unsigned i = 0; i < NUM_OF_LD_EXE; i++) begin
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "executed_ld_info[%0d]: now(valid=%0d bank=%0d ldq_idx=%0d) prev(valid=%0d bank=%0d ldq_idx=%0d)",
+  //             i, executed_ld_info[i].valid, executed_ld_info[i].ldq_bank_idx,
+  //             executed_ld_info[i].ldq_idx, executed_ld_info_prev[i].valid,
+  //             executed_ld_info_prev[i].ldq_bank_idx, executed_ld_info_prev[i].ldq_idx);
+
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "ld_op_out_info[%0d]: now(valid=%0d bank=%0d ldq_idx=%0d from=%s) prev(valid=%0d bank=%0d ldq_idx=%0d from=%s)",
+  //             i, ld_op_out_info[i].valid, ld_op_out_info[i].ldq_bank_idx, ld_op_out_info[i].ldq_idx,
+  //             ld_op_out_info[i].ld_from_where.name(), ld_op_out_info_prev[i].valid,
+  //             ld_op_out_info_prev[i].ldq_bank_idx, ld_op_out_info_prev[i].ldq_idx,
+  //             ld_op_out_info_prev[i].ld_from_where.name());
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "ldq_done_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d next=%0s(%0d)", i,
+  //                   ldq_done_update[i].valid, ldq_done_update[i].ldq_bank_idx,
+  //                   ldq_done_update[i].ldq_idx, realtime_lsu_ld_state_name(
+  //                   ldq_done_update[i].next_state), ldq_done_update[i].next_state);
+  //       end
+
+  //       $fdisplay(realtime_lsu_fp, "");
+  //       $fdisplay(realtime_lsu_fp,
+  //                 "==================== ST EXEC / COMMIT TO DCACHE ====================");
+
+  //       for (int unsigned i = 0; i < NUM_OF_ST_EXE; i++) begin
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "st_exe_info[%0d]: now(valid=%0d bank=%0d stq_idx=%0d type=%s is_sc=%0d sc_success=%0d) prev(valid=%0d bank=%0d stq_idx=%0d type=%s is_sc=%0d sc_success=%0d)",
+  //             i, st_exe_info[i].valid, st_exe_info[i].bank_idx, st_exe_info[i].stq_idx,
+  //             st_exe_info[i].st_exe_type.name(), st_exe_info[i].is_sc, st_exe_info[i].sc_success,
+  //             st_exe_info_prev[i].valid, st_exe_info_prev[i].bank_idx, st_exe_info_prev[i].stq_idx,
+  //             st_exe_info_prev[i].st_exe_type.name(), st_exe_info_prev[i].is_sc,
+  //             st_exe_info_prev[i].sc_success);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "stq_exe_done_update[%0d]: valid=%0d bank=%0d stq_idx=%0d next=%0s(%0d)", i,
+  //                   stq_exe_done_update[i].valid, stq_exe_done_update[i].stq_bank_idx,
+  //                   stq_exe_done_update[i].stq_idx, realtime_lsu_st_state_name(
+  //                   stq_exe_done_update[i].next_state), stq_exe_done_update[i].next_state);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_ST_CACHE_REQ; i++) begin
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "st_ent_to_dcache[%0d]: now(valid=%0d bank=%0d stq_idx=%0d) prev(valid=%0d bank=%0d stq_idx=%0d)",
+  //             i, st_ent_to_dcache[i].valid, st_ent_to_dcache[i].stq_bank_idx,
+  //             st_ent_to_dcache[i].stq_idx, st_ent_to_dcache_prev[i].valid,
+  //             st_ent_to_dcache_prev[i].stq_bank_idx, st_ent_to_dcache_prev[i].stq_idx);
+  //       end
+
+  //       $fdisplay(realtime_lsu_fp, "");
+  //       $fdisplay(realtime_lsu_fp, "==================== STATE UPDATE SIGNALS ====================");
+
+  //       for (int unsigned i = 0; i < NUM_OF_FETCH; i++) begin
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "ldq_alloc_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d next=%0s(%0d)", i,
+  //                   ldq_alloc_update[i].valid, ldq_alloc_update[i].ldq_bank_idx,
+  //                   ldq_alloc_update[i].ldq_idx, realtime_lsu_ld_state_name(
+  //                   ldq_alloc_update[i].next_state), ldq_alloc_update[i].next_state);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "stq_alloc_update[%0d]: valid=%0d bank=%0d stq_idx=%0d next=%0s(%0d)", i,
+  //                   stq_alloc_update[i].valid, stq_alloc_update[i].stq_bank_idx,
+  //                   stq_alloc_update[i].stq_idx, realtime_lsu_st_state_name(
+  //                   stq_alloc_update[i].next_state), stq_alloc_update[i].next_state);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "al_ldq_conv_new[%0d]: valid=%0d al_idx=%0d bank=%0d ldq_idx=%0d", i,
+  //                   al_ldq_conv_new[i].valid, al_ldq_conv_new[i].al_idx, al_ldq_conv_new[i].bank_idx,
+  //                   al_ldq_conv_new[i].ldq_idx);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "al_stq_conv_new[%0d]: valid=%0d al_idx=%0d bank=%0d stq_idx=%0d", i,
+  //                   al_stq_conv_new[i].valid, al_stq_conv_new[i].al_idx, al_stq_conv_new[i].bank_idx,
+  //                   al_stq_conv_new[i].stq_idx);
+
+  //         $fdisplay(
+  //             realtime_lsu_fp,
+  //             "amo_ldq_to_stq_new[%0d]: valid=%0d ld_bank=%0d ld_idx=%0d st_bank=%0d st_idx=%0d", i,
+  //             amo_ldq_to_stq_new[i].valid, amo_ldq_to_stq_new[i].ldq_bank_idx,
+  //             amo_ldq_to_stq_new[i].ldq_idx, amo_ldq_to_stq_new[i].stq_bank_idx,
+  //             amo_ldq_to_stq_new[i].stq_idx);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_LD_ISSUE + NUM_OF_ST_AMO_ISSUE; i++) begin
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "ldq_op_in_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d next=%0s(%0d)", i,
+  //                   ldq_op_in_update[i].valid, ldq_op_in_update[i].ldq_bank_idx,
+  //                   ldq_op_in_update[i].ldq_idx, realtime_lsu_ld_state_name(
+  //                   ldq_op_in_update[i].next_state), ldq_op_in_update[i].next_state);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "ldq_paddr_update_op_in[%0d]: valid=%0d bank=%0d ldq_idx=%0d paddr=0x%010h", i,
+  //                   ldq_paddr_update_op_in[i].valid, ldq_paddr_update_op_in[i].ldq_bank_idx,
+  //                   ldq_paddr_update_op_in[i].ldq_idx, ldq_paddr_update_op_in[i].paddr);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "ldq_mask_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d mask=0x%02h", i,
+  //                   ldq_mask_update[i].valid, ldq_mask_update[i].ldq_bank_idx,
+  //                   ldq_mask_update[i].ldq_idx, ldq_mask_update[i].mask);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_ST_AMO_ISSUE; i++) begin
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "stq_op_in_update[%0d]: valid=%0d bank=%0d stq_idx=%0d next=%0s(%0d)", i,
+  //                   stq_op_in_update[i].valid, stq_op_in_update[i].stq_bank_idx,
+  //                   stq_op_in_update[i].stq_idx, realtime_lsu_st_state_name(
+  //                   stq_op_in_update[i].next_state), stq_op_in_update[i].next_state);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "stq_paddr_update_op_in[%0d]: valid=%0d bank=%0d stq_idx=%0d paddr=0x%010h", i,
+  //                   stq_paddr_update_op_in[i].valid, stq_paddr_update_op_in[i].stq_bank_idx,
+  //                   stq_paddr_update_op_in[i].stq_idx, stq_paddr_update_op_in[i].paddr);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "stq_mask_update[%0d]: valid=%0d bank=%0d stq_idx=%0d mask=0x%02h", i,
+  //                   stq_mask_update[i].valid, stq_mask_update[i].stq_bank_idx,
+  //                   stq_mask_update[i].stq_idx, stq_mask_update[i].mask);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_LD_EXE; i++) begin
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "ldq_tlb_req_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d next=%0s(%0d)", i,
+  //                   ldq_tlb_req_update[i].valid, ldq_tlb_req_update[i].ldq_bank_idx,
+  //                   ldq_tlb_req_update[i].ldq_idx, realtime_lsu_ld_state_name(
+  //                   ldq_tlb_req_update[i].next_state), ldq_tlb_req_update[i].next_state);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "ldq_req_out_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d next=%0s(%0d)", i,
+  //                   ldq_req_out_update[i].valid, ldq_req_out_update[i].ldq_bank_idx,
+  //                   ldq_req_out_update[i].ldq_idx, realtime_lsu_ld_state_name(
+  //                   ldq_req_out_update[i].next_state), ldq_req_out_update[i].next_state);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_ST_EXE; i++) begin
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "stq_tlb_req_update[%0d]: valid=%0d bank=%0d stq_idx=%0d next=%0s(%0d)", i,
+  //                   stq_tlb_req_update[i].valid, stq_tlb_req_update[i].stq_bank_idx,
+  //                   stq_tlb_req_update[i].stq_idx, realtime_lsu_st_state_name(
+  //                   stq_tlb_req_update[i].next_state), stq_tlb_req_update[i].next_state);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_DTLB_RES; i++) begin
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "ldq_tlb_res_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d next=%0s(%0d)", i,
+  //                   ldq_tlb_res_update[i].valid, ldq_tlb_res_update[i].ldq_bank_idx,
+  //                   ldq_tlb_res_update[i].ldq_idx, realtime_lsu_ld_state_name(
+  //                   ldq_tlb_res_update[i].next_state), ldq_tlb_res_update[i].next_state);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "stq_tlb_res_update[%0d]: valid=%0d bank=%0d stq_idx=%0d next=%0s(%0d)", i,
+  //                   stq_tlb_res_update[i].valid, stq_tlb_res_update[i].stq_bank_idx,
+  //                   stq_tlb_res_update[i].stq_idx, realtime_lsu_st_state_name(
+  //                   stq_tlb_res_update[i].next_state), stq_tlb_res_update[i].next_state);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "ldq_paddr_update_dtlb[%0d]: valid=%0d bank=%0d ldq_idx=%0d paddr=0x%010h", i,
+  //                   ldq_paddr_update_dtlb[i].valid, ldq_paddr_update_dtlb[i].ldq_bank_idx,
+  //                   ldq_paddr_update_dtlb[i].ldq_idx, ldq_paddr_update_dtlb[i].paddr);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "stq_paddr_update_dtlb[%0d]: valid=%0d bank=%0d stq_idx=%0d paddr=0x%010h", i,
+  //                   stq_paddr_update_dtlb[i].valid, stq_paddr_update_dtlb[i].stq_bank_idx,
+  //                   stq_paddr_update_dtlb[i].stq_idx, stq_paddr_update_dtlb[i].paddr);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_CACHE_RES; i++) begin
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "stq_amo_get_rs2_update[%0d]: valid=%0d bank=%0d stq_idx=%0d next=%0s(%0d)", i,
+  //                   stq_amo_get_rs2_update[i].valid, stq_amo_get_rs2_update[i].stq_bank_idx,
+  //                   stq_amo_get_rs2_update[i].stq_idx, realtime_lsu_st_state_name(
+  //                   stq_amo_get_rs2_update[i].next_state), stq_amo_get_rs2_update[i].next_state);
+  //       end
+
+  //       for (int unsigned i = 0; i < NUM_OF_GRADUATE; i++) begin
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "ldq_delete_update[%0d]: valid=%0d bank=%0d ldq_idx=%0d next=%0s(%0d)", i,
+  //                   ldq_delete_update[i].valid, ldq_delete_update[i].ldq_bank_idx,
+  //                   ldq_delete_update[i].ldq_idx, realtime_lsu_ld_state_name(
+  //                   ldq_delete_update[i].next_state), ldq_delete_update[i].next_state);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "stq_delete_update[%0d]: valid=%0d bank=%0d stq_idx=%0d next=%0s(%0d)", i,
+  //                   stq_delete_update[i].valid, stq_delete_update[i].stq_bank_idx,
+  //                   stq_delete_update[i].stq_idx, realtime_lsu_st_state_name(
+  //                   stq_delete_update[i].next_state), stq_delete_update[i].next_state);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "al_ldq_conv_del[%0d]: valid=%0d al_idx=%0d bank=%0d ldq_idx=%0d", i,
+  //                   al_ldq_conv_del[i].valid, al_ldq_conv_del[i].al_idx, al_ldq_conv_del[i].bank_idx,
+  //                   al_ldq_conv_del[i].ldq_idx);
+
+  //         $fdisplay(realtime_lsu_fp,
+  //                   "al_stq_conv_del[%0d]: valid=%0d al_idx=%0d bank=%0d stq_idx=%0d", i,
+  //                   al_stq_conv_del[i].valid, al_stq_conv_del[i].al_idx, al_stq_conv_del[i].bank_idx,
+  //                   al_stq_conv_del[i].stq_idx);
+  //       end
+
+  //       $fdisplay(realtime_lsu_fp, "");
+  //       $fdisplay(realtime_lsu_fp, "==================== FENCEQ ====================");
+
+  //       $fdisplay(
+  //           realtime_lsu_fp,
+  //           "fenceq_rp=%0d fenceq_wp=%0d noei_fenceq=%0d num_of_new_fence=%0d num_of_del_fence=%0d",
+  //           fenceq_rp, fenceq_wp, noei_fenceq, num_of_new_fence, num_of_del_fence);
+
+  //       for (int unsigned i = 0; i < FENCEQ_SIZE; i++) begin
+  //         $fdisplay(
+  //             realtime_lsu_fp, "fenceq[%0d]: valid=%0d al_idx=%0d block_suc_ld=%0d block_suc_st=%0d",
+  //             i, fenceq[i].valid, fenceq[i].al_idx, fenceq[i].block_suc_ld, fenceq[i].block_suc_st);
+  //       end
+
+  //       $fdisplay(realtime_lsu_fp, "============================================================");
+  //       $fflush(realtime_lsu_fp);
+  //       $fclose(realtime_lsu_fp);
+  //     end
+  //   endtask
+
+  //   always @(posedge clock) begin
+  //     if (reset) begin
+  //       realtime_lsu_cycle <= 0;
+  //     end else begin
+  //       realtime_lsu_cycle <= realtime_lsu_cycle + 1;
+
+  //       if (((realtime_lsu_cycle + 1) % 64'(REALTIME_LSU_DUMP_PERIOD)) == 0) begin
+  //         realtime_lsu_dump_file(realtime_lsu_cycle + 1);
+  //       end
+  //     end
+  //   end
+
+  // `endif
 
 
 

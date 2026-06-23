@@ -1,6 +1,6 @@
 sdt: hw_artifacts/psu_cortexa53_0_baremetal.dts
 family: ZynqMP
-path: /home/ishida/Documents/Kazan_tmp-master/vitis/www/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp
+path: /home/ishida/Documents/Kazan2/vitis/www/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp
 config: None
 os: standalone
 os_info:

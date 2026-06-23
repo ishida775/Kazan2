@@ -9,8 +9,6 @@
 module Top (
 
 `ifdef VIVADO_COMPILE
-
-
     // pmod出力
     output logic rts,
     input  logic cts,
@@ -21,101 +19,99 @@ module Top (
     output logic led1,
     output logic led2,
 
-
-
     // axi_icache_port
-    output axi_icache_port_awuser,
-    output axi_icache_port_aruser,
+    output logic axi_icache_port_awuser,
+    output logic axi_icache_port_aruser,
 
-    output [5:0] axi_icache_port_awid,
-    output [48:0] axi_icache_port_awaddr,
-    output [7:0] axi_icache_port_awlen,
-    output [2:0] axi_icache_port_awsize,
-    output [1:0] axi_icache_port_awburst,
-    output axi_icache_port_awlock,
-    output [3:0] axi_icache_port_awcache,
-    output [2:0] axi_icache_port_awprot,
-    output axi_icache_port_awvalid,
-    input axi_icache_port_awready,
+    output logic [ 5:0] axi_icache_port_awid,
+    output logic [48:0] axi_icache_port_awaddr,
+    output logic [ 7:0] axi_icache_port_awlen,
+    output logic [ 2:0] axi_icache_port_awsize,
+    output logic [ 1:0] axi_icache_port_awburst,
+    output logic        axi_icache_port_awlock,
+    output logic [ 3:0] axi_icache_port_awcache,
+    output logic [ 2:0] axi_icache_port_awprot,
+    output logic        axi_icache_port_awvalid,
+    input  logic        axi_icache_port_awready,
 
-    output [127:0] axi_icache_port_wdata,
-    output [15:0] axi_icache_port_wstrb,
-    output axi_icache_port_wlast,
-    output axi_icache_port_wvalid,
-    input axi_icache_port_wready,
+    output logic [127:0] axi_icache_port_wdata,
+    output logic [ 15:0] axi_icache_port_wstrb,
+    output logic         axi_icache_port_wlast,
+    output logic         axi_icache_port_wvalid,
+    input  logic         axi_icache_port_wready,
 
-    input [5:0] axi_icache_port_bid,
-    input [1:0] axi_icache_port_bresp,
-    input axi_icache_port_bvalid,
-    output axi_icache_port_bready,
+    input  logic [5:0] axi_icache_port_bid,
+    input  logic [1:0] axi_icache_port_bresp,
+    input  logic       axi_icache_port_bvalid,
+    output logic       axi_icache_port_bready,
 
-    output [5:0] axi_icache_port_arid,
-    output [48:0] axi_icache_port_araddr,
-    output [7:0] axi_icache_port_arlen,
-    output [2:0] axi_icache_port_arsize,
-    output [1:0] axi_icache_port_arburst,
-    output axi_icache_port_arlock,
-    output [3:0] axi_icache_port_arcache,
-    output [2:0] axi_icache_port_arprot,
-    output axi_icache_port_arvalid,
-    input axi_icache_port_arready,
+    output logic [ 5:0] axi_icache_port_arid,
+    output logic [48:0] axi_icache_port_araddr,
+    output logic [ 7:0] axi_icache_port_arlen,
+    output logic [ 2:0] axi_icache_port_arsize,
+    output logic [ 1:0] axi_icache_port_arburst,
+    output logic        axi_icache_port_arlock,
+    output logic [ 3:0] axi_icache_port_arcache,
+    output logic [ 2:0] axi_icache_port_arprot,
+    output logic        axi_icache_port_arvalid,
+    input  logic        axi_icache_port_arready,
 
-    input [5:0] axi_icache_port_rid,
-    input [127:0] axi_icache_port_rdata,
-    input [1:0] axi_icache_port_rresp,
-    input axi_icache_port_rlast,
-    input axi_icache_port_rvalid,
-    output axi_icache_port_rready,
+    input  logic [  5:0] axi_icache_port_rid,
+    input  logic [127:0] axi_icache_port_rdata,
+    input  logic [  1:0] axi_icache_port_rresp,
+    input  logic         axi_icache_port_rlast,
+    input  logic         axi_icache_port_rvalid,
+    output logic         axi_icache_port_rready,
 
-    output [3:0] axi_icache_port_awqos,
-    output [3:0] axi_icache_port_arqos,
+    output logic [3:0] axi_icache_port_awqos,
+    output logic [3:0] axi_icache_port_arqos,
 
-    // axi_dcachee_port
-    output axi_dcache_port_awuser,
-    output axi_dcache_port_aruser,
+    // axi_dcache_port
+    output logic axi_dcache_port_awuser,
+    output logic axi_dcache_port_aruser,
 
-    output [5:0] axi_dcache_port_awid,
-    output [48:0] axi_dcache_port_awaddr,
-    output [7:0] axi_dcache_port_awlen,
-    output [2:0] axi_dcache_port_awsize,
-    output [1:0] axi_dcache_port_awburst,
-    output axi_dcache_port_awlock,
-    output [3:0] axi_dcache_port_awcache,
-    output [2:0] axi_dcache_port_awprot,
-    output axi_dcache_port_awvalid,
-    input axi_dcache_port_awready,
+    output logic [ 5:0] axi_dcache_port_awid,
+    output logic [48:0] axi_dcache_port_awaddr,
+    output logic [ 7:0] axi_dcache_port_awlen,
+    output logic [ 2:0] axi_dcache_port_awsize,
+    output logic [ 1:0] axi_dcache_port_awburst,
+    output logic        axi_dcache_port_awlock,
+    output logic [ 3:0] axi_dcache_port_awcache,
+    output logic [ 2:0] axi_dcache_port_awprot,
+    output logic        axi_dcache_port_awvalid,
+    input  logic        axi_dcache_port_awready,
 
-    output [63:0] axi_dcache_port_wdata,
-    output [7:0] axi_dcache_port_wstrb,
-    output axi_dcache_port_wlast,
-    output axi_dcache_port_wvalid,
-    input axi_dcache_port_wready,
+    output logic [63:0] axi_dcache_port_wdata,
+    output logic [ 7:0] axi_dcache_port_wstrb,
+    output logic        axi_dcache_port_wlast,
+    output logic        axi_dcache_port_wvalid,
+    input  logic        axi_dcache_port_wready,
 
-    input [5:0] axi_dcache_port_bid,
-    input [1:0] axi_dcache_port_bresp,
-    input axi_dcache_port_bvalid,
-    output axi_dcache_port_bready,
+    input  logic [5:0] axi_dcache_port_bid,
+    input  logic [1:0] axi_dcache_port_bresp,
+    input  logic       axi_dcache_port_bvalid,
+    output logic       axi_dcache_port_bready,
 
-    output [5:0] axi_dcache_port_arid,
-    output [48:0] axi_dcache_port_araddr,
-    output [7:0] axi_dcache_port_arlen,
-    output [2:0] axi_dcache_port_arsize,
-    output [1:0] axi_dcache_port_arburst,
-    output axi_dcache_port_arlock,
-    output [3:0] axi_dcache_port_arcache,
-    output [2:0] axi_dcache_port_arprot,
-    output axi_dcache_port_arvalid,
-    input axi_dcache_port_arready,
+    output logic [ 5:0] axi_dcache_port_arid,
+    output logic [48:0] axi_dcache_port_araddr,
+    output logic [ 7:0] axi_dcache_port_arlen,
+    output logic [ 2:0] axi_dcache_port_arsize,
+    output logic [ 1:0] axi_dcache_port_arburst,
+    output logic        axi_dcache_port_arlock,
+    output logic [ 3:0] axi_dcache_port_arcache,
+    output logic [ 2:0] axi_dcache_port_arprot,
+    output logic        axi_dcache_port_arvalid,
+    input  logic        axi_dcache_port_arready,
 
-    input [5:0] axi_dcache_port_rid,
-    input [63:0] axi_dcache_port_rdata,
-    input [1:0] axi_dcache_port_rresp,
-    input axi_dcache_port_rlast,
-    input axi_dcache_port_rvalid,
-    output axi_dcache_port_rready,
+    input  logic [ 5:0] axi_dcache_port_rid,
+    input  logic [63:0] axi_dcache_port_rdata,
+    input  logic [ 1:0] axi_dcache_port_rresp,
+    input  logic        axi_dcache_port_rlast,
+    input  logic        axi_dcache_port_rvalid,
+    output logic        axi_dcache_port_rready,
 
-    output [3:0] axi_dcache_port_awqos,
-    output [3:0] axi_dcache_port_arqos,
+    output logic [3:0] axi_dcache_port_awqos,
+    output logic [3:0] axi_dcache_port_arqos,
 `endif
 
 `ifdef VERILATOR_COMPILE
@@ -146,6 +142,7 @@ module Top (
   // -----------------------------------------------------------------
   // uart接続
   // -----------------------------------------------------------------
+  // 変えるな.
   localparam int unsigned DEBUG_BUF_SIZE = 8;
   (*mark_debug="true"*) logic data_print_en;
   (*mark_debug="true"*) logic [DEBUG_BUF_SIZE-1:0] data_print;
@@ -912,6 +909,7 @@ module Top (
 
       .char_from_uart_valid(char_from_uart_valid),
       .char_from_uart(char_from_uart),
+      .stall_uart_print(stall_from_uart_debug),
 `endif
       .csr_port(csr_plic_port),
       .tx_fifo_full(tx_fifo_full)
@@ -949,6 +947,10 @@ module Top (
       .dump_mm(dump_mm)
   );
 `endif
+
+
+  // uartでの出力を抑制する.
+  logic stall_from_uart_debug;
 
   // fpga用のメモリとの通信
   // kv260ではps側のaxi_portに接続してddr3を用いる.
@@ -1123,7 +1125,8 @@ module Top (
       .data_in_en(data_print_en),
       .data_in(data_print),
       .char_from_uart_valid(char_from_uart_valid),
-      .char_from_uart(char_from_uart)
+      .char_from_uart(char_from_uart),
+      .stall_out(stall_from_uart_debug)
   );
   // iacacheとdramとの接続
   AXI_memory_arbiter_buf #(
