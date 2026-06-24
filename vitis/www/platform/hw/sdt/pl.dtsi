@@ -9,7 +9,7 @@
 			compatible = "xlnx,fclk";
 			status = "okay";
 			assigned-clocks = <&zynqmp_clk 71>;
-			assigned-clock-rates = <11999880>;
+			assigned-clock-rates = <17856964>;
 			#clock-cells = <0>;
 			clock-output-names = "fabric_clk";
 			clocks = <&zynqmp_clk 71>;

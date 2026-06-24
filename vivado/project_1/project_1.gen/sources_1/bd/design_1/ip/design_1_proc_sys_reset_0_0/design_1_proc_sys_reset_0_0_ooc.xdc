@@ -52,6 +52,6 @@
 # #########################################################
 
 
-create_clock -period 83.334 -name slowest_sync_clk [get_ports slowest_sync_clk]
+create_clock -period 56.001 -name slowest_sync_clk [get_ports slowest_sync_clk]
 
 
