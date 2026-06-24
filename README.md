@@ -78,3 +78,10 @@ $ xsdb ps_dram_initializer.tcl
 ```
 picocom -b 115200 --imap lfcrlf /dev/ttyUSB2
 ```
+
+
+## kv260でのqspiへの書き込み
+```
+bootgen -arch zynqmp -image qspi_boot.bif -o BOOT.BIN -w on
+```
+を実行して,webuiからkv260に入って書き込む. 
