@@ -56,7 +56,8 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "design_1_TopWrapper_0_0_synth_1" START { ROLLUP_AUTO }
-set_param bd.open.in_stealth_mode 2
+set_param chipscope.maxJobs 4
+set_param xicom.use_bs_reader 1
 set_param project.vivado.isBlockSynthRun true
 OPTRACE "Creating in-memory project" START { }
 set_param ips.modRefOverrideMrefDirPath /home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/mref
@@ -118,7 +119,6 @@ read_verilog -library xil_defaultlib -sv {
   /home/ishida/Documents/Kazan2/src/LVTRAM.sv
   /home/ishida/Documents/Kazan2/src/LVTRAM_MASKED.sv
   /home/ishida/Documents/Kazan2/src/MMU.sv
-  /home/ishida/Documents/Kazan2/src/MainMemory.sv
   /home/ishida/Documents/Kazan2/src/PCBypass.sv
   /home/ishida/Documents/Kazan2/src/PLIC.sv
   /home/ishida/Documents/Kazan2/src/PageWalker.sv

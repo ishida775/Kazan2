@@ -3,8 +3,8 @@
 # SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
 # IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
 # SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
-# Start of session at: Wed Jun 24 01:27:06 2026
-# Process ID         : 410403
+# Start of session at: Wed Jun 24 09:13:56 2026
+# Process ID         : 129846
 # Current directory  : /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_TopWrapper_0_0_synth_1
 # Command line       : vivado -log design_1_TopWrapper_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_TopWrapper_0_0.tcl
 # Log file           : /home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_TopWrapper_0_0_synth_1/design_1_TopWrapper_0_0.vds
@@ -13,13 +13,13 @@
 # Platform           : Ubuntu
 # Operating System   : Ubuntu 24.04.4 LTS
 # Processor Detail   : AMD Ryzen 7 9700X 8-Core Processor
-# CPU Frequency      : 5404.273 MHz
+# CPU Frequency      : 5411.578 MHz
 # CPU Physical cores : 8
 # CPU Logical cores  : 16
 # Host memory        : 32679 MB
 # Swap memory        : 8589 MB
 # Total Virtual      : 41269 MB
-# Available Virtual  : 31672 MB
+# Available Virtual  : 32860 MB
 #-----------------------------------------------------------
 source design_1_TopWrapper_0_0.tcl -notrace
 INFO: [IP_Flow 19-234] Refreshing IP repositories
@@ -32,12 +32,11 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xck26'
 INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 410522
+INFO: [Synth 8-7075] Helper process launched with PID 130013
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2468.789 ; gain = 127.688 ; free physical = 11831 ; free virtual = 28764
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2469.000 ; gain = 127.688 ; free physical = 15924 ; free virtual = 31456
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-10636] default field of an assignment pattern cannot contain another assignment pattern [/home/ishida/Documents/Kazan2/src/CacheCB.sv:1101]
-WARNING: [Synth 8-10180] variable 'fp' must explicitly be declared as automatic or static [/home/ishida/Documents/Kazan2/src/MainMemory.sv:129]
 INFO: [Synth 8-6157] synthesizing module 'design_1_TopWrapper_0_0' [/home/ishida/Documents/Kazan2/vivado/project_1/project_1.gen/sources_1/bd/design_1/ip/design_1_TopWrapper_0_0/synth/design_1_TopWrapper_0_0.v:53]
 INFO: [Synth 8-6157] synthesizing module 'TopWrapper' [/home/ishida/Documents/Kazan2/src/TopWrapper.v:5]
 INFO: [Synth 8-6157] synthesizing module 'resetn_release_debounce' [/home/ishida/Documents/Kazan2/src/resetn_release_debounce.sv:4]
@@ -167,7 +166,7 @@ INFO: [Synth 8-6157] synthesizing module 'ArithmeticUnit' [/home/ishida/Document
 INFO: [Synth 8-6157] synthesizing module 'ALU' [/home/ishida/Documents/Kazan2/src/ALU.sv:10]
 INFO: [Synth 8-6155] done synthesizing module 'ALU' (0#1) [/home/ishida/Documents/Kazan2/src/ALU.sv:10]
 INFO: [Synth 8-6157] synthesizing module 'Divider' [/home/ishida/Documents/Kazan2/src/Divider.sv:18]
-INFO: [Synth 8-3876] $readmem data file 'pdtable.hex' is read successfully [/home/ishida/Documents/Kazan2/src/Divider.sv:83]
+INFO: [Synth 8-3876] $readmem data file 'pdtable.txt' is read successfully [/home/ishida/Documents/Kazan2/src/Divider.sv:83]
 INFO: [Synth 8-226] default block is never used [/home/ishida/Documents/Kazan2/src/Divider.sv:395]
 INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/home/ishida/Documents/Kazan2/src/Divider.sv:480]
 INFO: [Synth 8-6155] done synthesizing module 'Divider' (0#1) [/home/ishida/Documents/Kazan2/src/Divider.sv:18]
@@ -923,32 +922,32 @@ WARNING: [Synth 8-7129] Port csr_port\.menvcfg_rdata[58] in module CLINT is eith
 WARNING: [Synth 8-7129] Port csr_port\.menvcfg_rdata[57] in module CLINT is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 3817.266 ; gain = 1476.164 ; free physical = 10254 ; free virtual = 27215
+Finished RTL Elaboration : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 3816.477 ; gain = 1475.164 ; free physical = 14614 ; free virtual = 30163
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:22 ; elapsed = 00:00:24 . Memory (MB): peak = 3817.266 ; gain = 1476.164 ; free physical = 10262 ; free virtual = 27223
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3816.477 ; gain = 1475.164 ; free physical = 14668 ; free virtual = 30217
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:22 ; elapsed = 00:00:24 . Memory (MB): peak = 3817.266 ; gain = 1476.164 ; free physical = 10262 ; free virtual = 27223
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3816.477 ; gain = 1475.164 ; free physical = 14668 ; free virtual = 30217
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 3817.266 ; gain = 0.000 ; free physical = 10419 ; free virtual = 27381
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 3820.477 ; gain = 0.000 ; free physical = 14700 ; free virtual = 30249
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4122.020 ; gain = 0.000 ; free physical = 10308 ; free virtual = 27266
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4122.066 ; gain = 1.000 ; free physical = 14503 ; free virtual = 30052
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.72 . Memory (MB): peak = 4229.754 ; gain = 95.812 ; free physical = 10137 ; free virtual = 27099
+Constraint Validation Runtime : Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.68 . Memory (MB): peak = 4228.801 ; gain = 94.812 ; free physical = 14344 ; free virtual = 29894
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:45 ; elapsed = 00:00:42 . Memory (MB): peak = 4229.754 ; gain = 1888.652 ; free physical = 7659 ; free virtual = 24621
+Finished Constraint Validation : Time (s): cpu = 00:00:44 ; elapsed = 00:00:41 . Memory (MB): peak = 4228.801 ; gain = 1887.488 ; free physical = 11842 ; free virtual = 27392
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
@@ -956,13 +955,13 @@ Start Loading Part and Timing Information
 Loading part: xck26-sfvc784-2LV-c
 INFO: [Synth 8-6742] Reading net delay rules and data
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:45 ; elapsed = 00:00:42 . Memory (MB): peak = 4237.758 ; gain = 1896.656 ; free physical = 7658 ; free virtual = 24620
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:44 ; elapsed = 00:00:41 . Memory (MB): peak = 4236.805 ; gain = 1895.492 ; free physical = 11841 ; free virtual = 27391
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:45 ; elapsed = 00:00:42 . Memory (MB): peak = 4237.758 ; gain = 1896.656 ; free physical = 7658 ; free virtual = 24620
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:44 ; elapsed = 00:00:41 . Memory (MB): peak = 4236.805 ; gain = 1895.492 ; free physical = 11834 ; free virtual = 27384
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'div_state_reg' in module 'Divider'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'PageWalker'
@@ -1031,7 +1030,7 @@ INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"ram_1r1
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'rx_state_reg' using encoding 'sequential' in module 'uart_debug'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:01:25 ; elapsed = 00:01:22 . Memory (MB): peak = 4241.844 ; gain = 1900.742 ; free physical = 5339 ; free virtual = 22323
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:01:22 ; elapsed = 00:01:19 . Memory (MB): peak = 4240.891 ; gain = 1899.578 ; free physical = 9561 ; free virtual = 25136
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -1774,6 +1773,7 @@ INFO: [Synth 8-4471] merging register 'g_read_port_idx[1].g_write_port_idx[0].g_
 INFO: [Synth 8-4471] merging register 'g_read_port_idx[1].g_write_port_idx[0].g_bram.dualport_ram/w_en_prev_reg' into 'g_read_port_idx[0].g_write_port_idx[0].g_bram.dualport_ram/w_en_prev_reg' [/home/ishida/Documents/Kazan2/src/ram_1r1w_bram.sv:54]
 INFO: [Synth 8-4471] merging register 'g_read_port_idx[1].g_write_port_idx[0].g_bram.dualport_ram/w_ram_idx_prev_reg[6:0]' into 'g_read_port_idx[0].g_write_port_idx[0].g_bram.dualport_ram/w_ram_idx_prev_reg[6:0]' [/home/ishida/Documents/Kazan2/src/ram_1r1w_bram.sv:55]
 INFO: [Synth 8-4471] merging register 'g_read_port_idx[1].g_write_port_idx[0].g_bram.dualport_ram/w_data_prev_reg[43:0]' into 'g_read_port_idx[0].g_write_port_idx[0].g_bram.dualport_ram/w_data_prev_reg[43:0]' [/home/ishida/Documents/Kazan2/src/ram_1r1w_bram.sv:56]
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 WARNING: [Synth 8-12182] Small sized RAM "l2tlb/\genblk1[0].tlb_info /g_read_port_idx[0].g_write_port_idx[0].g_bram.dualport_ram/g_uram.ram_reg" will be implemented using URAM because of explicit ram_style = "ultra" attribute.
 INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"l2tlb/\genblk1[0].tlb_info /g_read_port_idx[0].g_write_port_idx[0].g_bram.dualport_ram/g_uram.ram_reg"'.
 WARNING: [Synth 8-12182] Small sized RAM "l2tlb/\genblk1[0].tlb_info /g_read_port_idx[1].g_write_port_idx[0].g_bram.dualport_ram/g_uram.ram_reg" will be implemented using URAM because of explicit ram_style = "ultra" attribute.
@@ -1790,6 +1790,7 @@ WARNING: [Synth 8-12182] Small sized RAM "l2tlb/\genblk2[0].tlb_data /g_read_por
 INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"l2tlb/\genblk2[0].tlb_data /g_read_port_idx[0].g_write_port_idx[0].g_bram.dualport_ram/g_uram.ram_reg"'.
 WARNING: [Synth 8-12182] Small sized RAM "l2tlb/\genblk2[0].tlb_data /g_read_port_idx[1].g_write_port_idx[0].g_bram.dualport_ram/g_uram.ram_reg" will be implemented using URAM because of explicit ram_style = "ultra" attribute.
 INFO: [Synth 8-5780] Default cascade height of 1 will be used for URAM '"l2tlb/\genblk2[0].tlb_data /g_read_port_idx[1].g_write_port_idx[0].g_bram.dualport_ram/g_uram.ram_reg"'.
+INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (\pw/level1_pte_paddr_reg[2] )
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (\pw/level0_pte_paddr_reg[2] )
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (l2tlb/\pb_reqin_resout_reg[1][0][is_page_fault] )
@@ -2029,14 +2030,16 @@ INFO: [Synth 8-5546] ROM "internal_idx8" won't be mapped to RAM because it is to
 INFO: [Synth 8-5546] ROM "internal_idx8" won't be mapped to RAM because it is too sparse
 INFO: [Synth 8-5546] ROM "get_read_mask" won't be mapped to RAM because it is too sparse
 INFO: [Common 17-14] Message 'Synth 8-3917' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
-INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Common 17-14] Message 'Synth 8-3917' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Common 17-14] Message 'Synth 8-12182' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Common 17-14] Message 'Synth 8-5780' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 WARNING: [Synth 8-3936] Found unconnected internal register 'gen_cache_buf[0].cache_buf/w_data_prev_reg' and it is trimmed from '155' to '154' bits. [/home/ishida/Documents/Kazan2/src/ram_1r1w_bram.sv:56]
 WARNING: [Synth 8-3936] Found unconnected internal register 'gen_cache_buf[0].cache_buf/g_bram.r_data_tmp_reg' and it is trimmed from '155' to '154' bits. [/home/ishida/Documents/Kazan2/src/ram_1r1w_bram.sv:82]
 INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:13 ; elapsed = 00:02:10 . Memory (MB): peak = 4253.770 ; gain = 1912.668 ; free physical = 2086 ; free virtual = 19075
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:12 ; elapsed = 00:02:09 . Memory (MB): peak = 4252.816 ; gain = 1911.504 ; free physical = 6396 ; free virtual = 21986
 ---------------------------------------------------------------------------------
  Sort Area is ALU p_1_out_0 : 0 0 : 2701 10833 : Used 1 time 0
  Sort Area is ALU p_1_out_0 : 0 1 : 2710 10833 : Used 1 time 0
@@ -2365,13 +2368,13 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:04:28 ; elapsed = 00:02:20 . Memory (MB): peak = 4323.680 ; gain = 1982.578 ; free physical = 3375 ; free virtual = 20365
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:04:34 ; elapsed = 00:02:19 . Memory (MB): peak = 4322.727 ; gain = 1981.414 ; free physical = 7486 ; free virtual = 23077
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:04:42 ; elapsed = 00:02:34 . Memory (MB): peak = 4323.680 ; gain = 1982.578 ; free physical = 3369 ; free virtual = 20359
+Finished Timing Optimization : Time (s): cpu = 00:04:48 ; elapsed = 00:02:34 . Memory (MB): peak = 4322.727 ; gain = 1981.414 ; free physical = 7484 ; free virtual = 23074
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-6057] Memory: "g_read_port_idx[0].g_write_port_idx[0].g_bram.dualport_ram/g_uram.ram_reg" defined in module: "\inst/top /mmu/l1itlb/\genblk1[0].tlb_info " implemented as Ultra-Ram has no pipeline registers. It is recommended to use pipeline registers to achieve high performance.
 WARNING: [Synth 8-6057] Memory: "g_read_port_idx[1].g_write_port_idx[0].g_bram.dualport_ram/g_uram.ram_reg" defined in module: "\inst/top /mmu/l1itlb/\genblk1[0].tlb_info " implemented as Ultra-Ram has no pipeline registers. It is recommended to use pipeline registers to achieve high performance.
@@ -2700,7 +2703,6 @@ INFO: [Synth 8-7052] The timing for the instance inst/top/renamer/i_9/al_result/
 INFO: [Synth 8-7052] The timing for the instance inst/top/renamer/i_9/al_result/g_read_port_idx[3].g_write_port_idx[4].g_bram.dualport_ram/g_bram.ram_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance inst/top/renamer/i_9/al_result/g_read_port_idx[3].g_write_port_idx[4].g_bram.dualport_ram/g_bram.ram_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance inst/top/renamer/i_9/al_result/g_read_port_idx[3].g_write_port_idx[4].g_bram.dualport_ram/g_bram.ram_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
-INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 INFO: [Synth 8-7067] Removed DRAM instance inst/top/mmu/l1itlb/genblk2[0].tlb_data/g_read_port_idx[0].g_write_port_idx[0].g_bram.dualport_ram/g_uram.ram_reg_64_127_42_43 from module TLB_tempName due to constant propagation
 INFO: [Synth 8-7067] Removed DRAM instance inst/top/mmu/l1itlb/genblk2[0].tlb_data/g_read_port_idx[0].g_write_port_idx[0].g_bram.dualport_ram/g_uram.ram_reg_0_63_42_43 from module TLB_tempName due to constant propagation
 INFO: [Synth 8-7067] Removed DRAM instance inst/top/mmu/l1itlb/genblk2[0].tlb_data/g_read_port_idx[1].g_write_port_idx[0].g_bram.dualport_ram/g_uram.ram_reg_64_127_42_43 from module TLB_tempName due to constant propagation
@@ -2760,7 +2762,7 @@ INFO: [Synth 8-7067] Removed DRAM instance inst/top/intprf/phyreg/g_read_port_id
 INFO: [Common 17-14] Message 'Synth 8-3333' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 INFO: [Synth 8-7067] Removed DRAM instance inst/top/intprf/phyreg/g_read_port_idx[0].g_write_port_idx[3].g_bram.dualport_ram/g_uram.ram_reg_0_63_63_63 from module INTPRF_tempName due to constant propagation
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:04:54 ; elapsed = 00:02:46 . Memory (MB): peak = 4335.605 ; gain = 1994.504 ; free physical = 318 ; free virtual = 17187
+Finished Technology Mapping : Time (s): cpu = 00:05:01 ; elapsed = 00:02:47 . Memory (MB): peak = 4334.652 ; gain = 1993.340 ; free physical = 4195 ; free virtual = 19809
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -2778,37 +2780,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:05:03 ; elapsed = 00:02:55 . Memory (MB): peak = 4335.605 ; gain = 1994.504 ; free physical = 341 ; free virtual = 17210
+Finished IO Insertion : Time (s): cpu = 00:05:10 ; elapsed = 00:02:56 . Memory (MB): peak = 4334.652 ; gain = 1993.340 ; free physical = 4192 ; free virtual = 19807
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:05:03 ; elapsed = 00:02:56 . Memory (MB): peak = 4335.605 ; gain = 1994.504 ; free physical = 341 ; free virtual = 17210
+Finished Renaming Generated Instances : Time (s): cpu = 00:05:11 ; elapsed = 00:02:56 . Memory (MB): peak = 4334.652 ; gain = 1993.340 ; free physical = 4192 ; free virtual = 19807
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:05:06 ; elapsed = 00:02:59 . Memory (MB): peak = 4335.605 ; gain = 1994.504 ; free physical = 341 ; free virtual = 17209
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:05:14 ; elapsed = 00:02:59 . Memory (MB): peak = 4334.652 ; gain = 1993.340 ; free physical = 4206 ; free virtual = 19821
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:05:07 ; elapsed = 00:02:59 . Memory (MB): peak = 4335.605 ; gain = 1994.504 ; free physical = 338 ; free virtual = 17207
+Finished Renaming Generated Ports : Time (s): cpu = 00:05:15 ; elapsed = 00:03:00 . Memory (MB): peak = 4334.652 ; gain = 1993.340 ; free physical = 4208 ; free virtual = 19823
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:05:10 ; elapsed = 00:03:03 . Memory (MB): peak = 4335.605 ; gain = 1994.504 ; free physical = 343 ; free virtual = 17212
+Finished Handling Custom Attributes : Time (s): cpu = 00:05:18 ; elapsed = 00:03:04 . Memory (MB): peak = 4334.652 ; gain = 1993.340 ; free physical = 4224 ; free virtual = 19838
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:05:10 ; elapsed = 00:03:03 . Memory (MB): peak = 4335.605 ; gain = 1994.504 ; free physical = 343 ; free virtual = 17212
+Finished Renaming Generated Nets : Time (s): cpu = 00:05:18 ; elapsed = 00:03:04 . Memory (MB): peak = 4334.652 ; gain = 1993.340 ; free physical = 4224 ; free virtual = 19839
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -2878,18 +2880,18 @@ Report Cell Usage:
 |29    |FDSE            |   525|
 +------+----------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:05:11 ; elapsed = 00:03:03 . Memory (MB): peak = 4335.605 ; gain = 1994.504 ; free physical = 346 ; free virtual = 17215
+Finished Writing Synthesis Report : Time (s): cpu = 00:05:18 ; elapsed = 00:03:04 . Memory (MB): peak = 4334.652 ; gain = 1993.340 ; free physical = 4224 ; free virtual = 19839
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 2445 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:04:54 ; elapsed = 00:02:53 . Memory (MB): peak = 4335.605 ; gain = 1582.016 ; free physical = 10584 ; free virtual = 27453
-Synthesis Optimization Complete : Time (s): cpu = 00:05:11 ; elapsed = 00:03:05 . Memory (MB): peak = 4335.605 ; gain = 1994.504 ; free physical = 10611 ; free virtual = 27455
+Synthesis finished with 0 errors, 0 critical warnings and 2503 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:05:02 ; elapsed = 00:02:57 . Memory (MB): peak = 4334.652 ; gain = 1581.016 ; free physical = 14457 ; free virtual = 30072
+Synthesis Optimization Complete : Time (s): cpu = 00:05:19 ; elapsed = 00:03:09 . Memory (MB): peak = 4334.652 ; gain = 1993.340 ; free physical = 14486 ; free virtual = 30075
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00.77 ; elapsed = 00:00:00.77 . Memory (MB): peak = 4335.605 ; gain = 0.000 ; free physical = 10628 ; free virtual = 27472
+Netlist sorting complete. Time (s): cpu = 00:00:00.77 ; elapsed = 00:00:00.77 . Memory (MB): peak = 4334.652 ; gain = 0.000 ; free physical = 14495 ; free virtual = 30084
 INFO: [Netlist 29-17] Analyzing 5598 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4335.605 ; gain = 0.000 ; free physical = 10649 ; free virtual = 27493
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4334.652 ; gain = 0.000 ; free physical = 14496 ; free virtual = 30085
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 954 instances were transformed.
   DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 16 instances
@@ -2902,14 +2904,14 @@ INFO: [Project 1-111] Unisim Transformation Summary:
 
 Synth Design complete | Checksum: 79348e73
 INFO: [Common 17-83] Releasing license: Synthesis
-943 Infos, 652 Warnings, 0 Critical Warnings and 0 Errors encountered.
+946 Infos, 651 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:05:26 ; elapsed = 00:03:19 . Memory (MB): peak = 4335.605 ; gain = 2847.902 ; free physical = 10649 ; free virtual = 27493
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 11864.609; main = 3406.482; forked = 8709.263
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 20489.387; main = 4331.691; forked = 16239.535
+synth_design: Time (s): cpu = 00:05:34 ; elapsed = 00:03:23 . Memory (MB): peak = 4334.652 ; gain = 2880.082 ; free physical = 14495 ; free virtual = 30085
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 11717.703; main = 3400.232; forked = 8553.302
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 20327.379; main = 4330.738; forked = 16078.480
 INFO: [Coretcl 2-1174] Renamed 282 cell refs.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.28 ; elapsed = 00:00:00.1 . Memory (MB): peak = 4335.605 ; gain = 0.000 ; free physical = 10613 ; free virtual = 27475
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.33 ; elapsed = 00:00:00.12 . Memory (MB): peak = 4334.652 ; gain = 0.000 ; free physical = 14477 ; free virtual = 30085
 INFO: [Common 17-1381] The checkpoint '/home/ishida/Documents/Kazan2/vivado/project_1/project_1.runs/design_1_TopWrapper_0_0_synth_1/design_1_TopWrapper_0_0.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_TopWrapper_0_0_utilization_synth.rpt -pb design_1_TopWrapper_0_0_utilization_synth.pb
-write_vhdl: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 4335.605 ; gain = 0.000 ; free physical = 9172 ; free virtual = 26222
-INFO: [Common 17-206] Exiting Vivado at Wed Jun 24 01:30:39 2026...
+write_vhdl: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 4334.652 ; gain = 0.000 ; free physical = 12560 ; free virtual = 28370
+INFO: [Common 17-206] Exiting Vivado at Wed Jun 24 09:17:34 2026...

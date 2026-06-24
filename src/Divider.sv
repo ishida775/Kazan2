@@ -80,7 +80,7 @@ module Divider
   logic [(1<<PD_TABLE_D_LEN)-1:0][3:0] pdtableh[1<<PD_TABLE_PRI_LEN];
 
   initial begin
-    $readmemh("pdtable.hex", pdtableh);
+    $readmemh("pdtable.txt", pdtableh);
     for (int unsigned pri_idx = 0; pri_idx < (1 << PD_TABLE_PRI_LEN); pri_idx++) begin
       for (int unsigned d_idx = 0; d_idx < (1 << PD_TABLE_D_LEN); d_idx++) begin
         pdtable[d_idx][pri_idx] = pdtableh[pri_idx][(1<<PD_TABLE_D_LEN)-1-d_idx][RADIX_BASIS-1:0];
