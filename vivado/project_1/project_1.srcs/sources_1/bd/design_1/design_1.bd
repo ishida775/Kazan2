@@ -731,10 +731,10 @@
             "value": "IOPLL"
           },
           "PSU__CRL_APB__PL0_REF_CTRL__ACT_FREQMHZ": {
-            "value": "0.999990"
+            "value": "11.999880"
           },
           "PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ": {
-            "value": "1"
+            "value": "12"
           },
           "PSU__CRL_APB__PL0_REF_CTRL__SRCSEL": {
             "value": "IOPLL"
@@ -1259,7 +1259,7 @@
                 "value_src": "constant"
               },
               "FREQ_HZ": {
-                "value": "999990",
+                "value": "11999880",
                 "value_src": "user_prop"
               },
               "ID_WIDTH": {
@@ -1576,7 +1576,7 @@
                 "value_src": "constant"
               },
               "FREQ_HZ": {
-                "value": "999990",
+                "value": "11999880",
                 "value_src": "user_prop"
               },
               "ID_WIDTH": {
@@ -1890,7 +1890,7 @@
                 "value_src": "constant"
               },
               "FREQ_HZ": {
-                "value": "999990",
+                "value": "11999880",
                 "value_src": "user_prop"
               },
               "CLK_DOMAIN": {

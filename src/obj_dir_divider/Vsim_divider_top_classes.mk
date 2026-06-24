@@ -12,7 +12,7 @@ VM_TIMING = 0
 # Coverage output mode?  0/1 (from --coverage)
 VM_COVERAGE = 0
 # Parallel builds?  0/1 (from --output-split)
-VM_PARALLEL_BUILDS = 0
+VM_PARALLEL_BUILDS = 1
 # Tracing output mode?  0/1 (from --trace/--trace-fst)
 VM_TRACE = 0
 # Tracing output mode in VCD format?  0/1 (from --trace)
@@ -33,6 +33,7 @@ VM_CLASSES_SLOW += \
 	Vsim_divider_top___024root__Slow \
 	Vsim_divider_top___024root__DepSet_hde613aa2__0__Slow \
 	Vsim_divider_top___024root__DepSet_he0be1ff8__0__Slow \
+	Vsim_divider_top___024root__DepSet_he0be1ff8__1__Slow \
 
 # Generated support classes, fast-path, compile with highest optimization
 VM_SUPPORT_FAST += \

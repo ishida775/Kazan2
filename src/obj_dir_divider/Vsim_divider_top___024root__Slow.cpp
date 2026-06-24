@@ -10,12 +10,8 @@ void Vsim_divider_top___024root___ctor_var_reset(Vsim_divider_top___024root* vlS
 
 Vsim_divider_top___024root::Vsim_divider_top___024root(Vsim_divider_top__Syms* symsp, const char* v__name)
     : VerilatedModule{v__name}
-    , __Vm_mtaskstate_43(1U)
-    , __Vm_mtaskstate_21(1U)
-    , __Vm_mtaskstate_24(1U)
-    , __Vm_mtaskstate_25(1U)
-    , __Vm_mtaskstate_27(1U)
-    , __Vm_mtaskstate_40(5U)
+    , __Vm_mtaskstate_39(6U)
+    , __Vm_mtaskstate_42(1U)
     , __Vm_mtaskstate_final__nba(2U)
     , vlSymsp{symsp}
  {

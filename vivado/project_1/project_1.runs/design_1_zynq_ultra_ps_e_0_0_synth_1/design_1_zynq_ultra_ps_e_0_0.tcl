@@ -56,10 +56,13 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "design_1_zynq_ultra_ps_e_0_0_synth_1" START { ROLLUP_AUTO }
+set_param power.BramSDPPropagationFix 1
 set_param chipscope.maxJobs 4
-set_param tcl.collectionResultDisplayLimit 0
 set_param xicom.use_bs_reader 1
 set_param bd.open.in_stealth_mode 2
+set_param power.enableUnconnectedCarry8PinPower 1
+set_param power.enableCarry8RouteBelPower 1
+set_param power.enableLutRouteBelPower 1
 set_param project.vivado.isBlockSynthRun true
 set_msg_config -msgmgr_mode ooc_run
 OPTRACE "Creating in-memory project" START { }

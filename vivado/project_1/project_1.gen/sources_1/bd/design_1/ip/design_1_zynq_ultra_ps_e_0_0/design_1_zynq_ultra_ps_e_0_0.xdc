@@ -18,7 +18,7 @@
 ############################################################################
 # Clock constraints                                                        #
 ############################################################################
-create_clock -name clk_pl_0 -period "1000.01" [get_pins "PS8_i/PLCLK[0]"]
+create_clock -name clk_pl_0 -period "83.334" [get_pins "PS8_i/PLCLK[0]"]
 
 
 

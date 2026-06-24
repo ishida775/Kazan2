@@ -3941,7 +3941,7 @@
                         compatible = "xlnx,fclk";
                         status = "okay";
                         assigned-clocks = <&zynqmp_clk 0x47>;
-                        assigned-clock-rates = <0xf4236>;
+                        assigned-clock-rates = <0xb71a88>;
                         #clock-cells = <0x0>;
                         clock-output-names = "fabric_clk";
                         clocks = <&zynqmp_clk 0x47>;

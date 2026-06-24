@@ -9,16 +9,16 @@
 Vsim_divider_top::Vsim_divider_top(VerilatedContext* _vcontextp__, const char* _vcname__)
     : VerilatedModel{*_vcontextp__}
     , vlSymsp{new Vsim_divider_top__Syms(contextp(), _vcname__, this)}
-    , reset{vlSymsp->TOP.reset}
+    , resp_value{vlSymsp->TOP.resp_value}
     , req_valid{vlSymsp->TOP.req_valid}
     , req_opcode{vlSymsp->TOP.req_opcode}
     , req_rs1{vlSymsp->TOP.req_rs1}
     , req_rs2{vlSymsp->TOP.req_rs2}
-    , stall_out{vlSymsp->TOP.stall_out}
     , resp_valid{vlSymsp->TOP.resp_valid}
     , resp_opcode{vlSymsp->TOP.resp_opcode}
-    , resp_value{vlSymsp->TOP.resp_value}
+    , stall_out{vlSymsp->TOP.stall_out}
     , flush_in{vlSymsp->TOP.flush_in}
+    , reset{vlSymsp->TOP.reset}
     , clock{vlSymsp->TOP.clock}
     , rootp{&(vlSymsp->TOP)}
 {
